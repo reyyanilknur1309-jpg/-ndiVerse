@@ -3,7 +3,8 @@
   const ANAHTAR = "indieverse_gonderiler";
   const AD_ANAHTAR = "indieverse_ad";
   const ben = IV.oyuncuId();
-  const EMOJILER = ["❤️", "🔥", "👏", "🐉"];
+  const EMOJILER = ["kalp", "ates", "parilti", "ejder"];
+  const TEPKI_AD = { kalp: "Su Kalbi", ates: "Ejder Alevi", parilti: "Kristal Yıldız", ejder: "Su Ejderi" };
   const SAYFA = 8;
 
   const form = document.getElementById("gonderiFormu");
@@ -30,31 +31,7 @@
 
   /* ---------- Veri ---------- */
   function ornekler() {
-    const s = Date.now();
-    return [
-      {
-        id: "p1", kisi: "Deniz", tur: "yorum", oyun: "Kayıp Prenses", puan: 5,
-        metin: "Saray bölümündeki ses tasarımı ürpertici! Bence yılın en iyi indie korku demosu. #korku #prenses",
-        zaman: s - 3 * 3600000, begeniler: ["a1", "a2", "a3"],
-        yorumlar: [{ kisi: "Mert", metin: "Ben de çok sevdim, ikinci bölümü bekliyorum!", zaman: s - 2 * 3600000 }],
-        sahip: "x1"
-      },
-      {
-        id: "p2", kisi: "Elif", tur: "oneri", oyun: "Bulut Atlayıcı", puan: 0,
-        metin: "Rahatlamak isteyenlere öneririm: kısa, tatlı ve hiç zorlamıyor. #cozy #platform",
-        zaman: s - 5 * 3600000, begeniler: ["a1", "a2"], yorumlar: [], sahip: "x2"
-      },
-      {
-        id: "p3", kisi: "Mavi Ejder Oyunları", tur: "paylasim", oyun: "Ejderha Yolu", puan: 0,
-        metin: "Yeni demo yayında! Balığınızı hızlandırın, ejderhaya dönüşsün 🐉 Geri bildirimlerinizi bekliyoruz. #demo #ejderha",
-        zaman: s - 26 * 3600000, begeniler: ["a1", "a2", "a3", "a4"], yorumlar: [], sahip: "x3"
-      },
-      {
-        id: "p4", kisi: "Cem", tur: "oneri", oyun: "Gece Vardiyası", puan: 0,
-        metin: "Dedektif oyunlarını sevenler kaçırmasın, hikâye çok sürükleyici. #dedektif #piksel",
-        zaman: s - 30 * 3600000, begeniler: ["a1"], yorumlar: [], sahip: "x4"
-      }
-    ];
+    return [];
   }
 
   function normalle(g) {
@@ -95,7 +72,8 @@
       .replace(/(^|\s)#([\p{L}\p{N}_]+)/gu,
         (t, b, e) => b + '<a href="#" class="hashtag" data-etiket="' + e + '">#' + e + "</a>")
       .replace(/(^|\s)@([\p{L}\p{N}_.-]+)/gu,
-        (t, b, e) => b + '<span class="mention">@' + e + "</span>");
+        (t, b, e) => b + '<span class="mention">@' + e + "</span>")
+      .replace(/\|\|([^|]+)\|\|/g, '<span class="spoiler" tabindex="0" title="Görmek için tıkla">$1</span>');
   }
   function uyari(baslik, metin) {
     IV.bildir("<b>" + IV.temiz(baslik) + "</b><span>" + IV.temiz(metin) + "</span>", "uyari");
@@ -120,7 +98,7 @@
   function kartHtml(g) {
     const sv = IV.yazarRozet(g.kisi);
     const harf = IV.temiz((Array.from(String(g.kisi).trim())[0] || "?").toUpperCase());
-    const turEtiket = { yorum: "💬 Yorum", oneri: "💡 Öneri", paylasim: "📢 Paylaşım" }[g.tur] || "📢 Paylaşım";
+    const turEtiket = { yorum: "Yorum", oneri: "Öneri", paylasim: "Paylaşım" }[g.tur] || "Paylaşım";
     const kendi = benimMi(g);
     const me = kullanici();
     const takipte = me && IV.takipEdilenler(me).includes(IV.kucuk(g.kisi));
@@ -134,30 +112,30 @@
     let oyun = "";
     if (oyunObj) {
       const p = IV.ortalama(oyunObj);
-      oyun = '<a class="g-oyunkart" href="oyun.html?id=' + encodeURIComponent(oyunObj.id) + '"><b>🎮 ' + IV.temiz(oyunObj.ad) + yildiz +
+      oyun = '<a class="g-oyunkart" href="oyun.html?id=' + encodeURIComponent(oyunObj.id) + '"><b>' + IV.temiz(oyunObj.ad) + yildiz +
         "</b><span>" + IV.temiz(oyunObj.studyo) + " · " + (p.adet ? p.ort.toFixed(1) + " ★ (" + p.adet + " oy)" : "henüz oy yok") + "</span></a>";
     } else if (g.oyun) {
-      oyun = '<div><span class="etiket durum">🎮 ' + IV.temiz(g.oyun) + "</span>" + yildiz + "</div>";
+      oyun = '<div><span class="etiket durum">' + IV.temiz(g.oyun) + "</span>" + yildiz + "</div>";
     }
 
     const kim = kimlik();
     const tepkiler = EMOJILER.map(e => {
       const n = g.tepkiler[e].length, a = g.tepkiler[e].includes(kim);
       return '<button type="button" class="tepki' + (a ? " aktif" : "") + '" data-tepki="' + e + '" data-id="' + g.id +
-        '" aria-pressed="' + a + '" aria-label="' + e + ' tepkisi">' + e + (n ? " <span>" + n + "</span>" : "") + "</button>";
+        '" aria-pressed="' + a + '" aria-label="' + (TEPKI_AD[e] || e) + '" title="' + (TEPKI_AD[e] || e) + '"><img class="sticker-ikon" src="img/sticker-' + e + '.png" alt="' + (TEPKI_AD[e] || e) + '">' + (n ? " <span>" + n + "</span>" : "") + "</button>";
     }).join("");
 
     const hedef = yanitHedef[g.id];
     const yanitUyari = hedef
       ? '<p class="yanit-uyari">↩ @' + IV.temiz(hedef.kisi) + ' kişisine yanıt veriyorsun <button type="button" class="link-btn" data-yanit-iptal="' + g.id + '">Vazgeç</button></p>' : "";
-    const sil = kendi ? '<button type="button" class="ikincil" data-sil="' + g.id + '" aria-label="Paylaşımı sil">🗑️</button>' : "";
+    const sil = kendi ? '<button type="button" class="ikincil" data-sil="' + g.id + '" aria-label="Paylaşımı sil">Sil</button>' : "";
 
     return `
       <article class="gonderi" data-id="${g.id}">
         <div class="g-ust">
           <div class="avatar${sv ? " cerceveli" : ""}" style="background:${renk(g.kisi)};${sv ? "--r:" + sv.renk : ""}">${harf}</div>
           <div>
-            <div class="g-ad"><b>${IV.temiz(g.kisi)}</b>${sv ? '<img class="g-rozet" src="' + IV.rozetUrl(sv, true) + '" alt="" title="' + IV.temiz(sv.ad) + '">' : ""}${takipBtn}</div>
+            <div class="g-ad"><button type="button" class="kisi-link" data-profil="${IV.temiz(g.kisi)}">${IV.temiz(g.kisi)}</button>${sv ? '<img class="g-rozet" src="' + IV.rozetUrl(sv, true) + '" alt="" title="' + IV.temiz(sv.ad) + '">' : ""}${takipBtn}</div>
             <div class="studyo">${sv ? IV.temiz(sv.ad) + " · " : ""}${zamanOnce(g.zaman)}</div>
           </div>
           <span class="etiket durum g-tur">${turEtiket}</span>
@@ -166,7 +144,7 @@
         <p class="g-metin">${metinHtml(g.metin)}</p>
         <div class="g-tepkiler">
           ${tepkiler}
-          <button type="button" class="tepki" data-yorum-ac="${g.id}" aria-expanded="${acikYorumlar.has(g.id)}">💬 ${g.yorumlar.length}</button>
+          <button type="button" class="tepki" data-yorum-ac="${g.id}" aria-expanded="${acikYorumlar.has(g.id)}">${IV.ikon("sohbet", 14)} ${g.yorumlar.length}</button>
           ${sil}
         </div>
         <div class="g-yorumlar" ${acikYorumlar.has(g.id) ? "" : "hidden"}>
@@ -207,7 +185,7 @@
         ? "Takip ettiklerinin paylaşımı burada görünür. Bir gönderideki “＋ Takip et” düğmesiyle başla."
         : 'Takip akışı için <a href="uye.html">giriş yap</a>.';
     }
-    return "Henüz burada bir şey yok. İlk paylaşımı sen yap! 🐉";
+    return "Henüz burada bir şey yok. İlk paylaşımı sen yap! ";
   }
 
   function cizAkis() {
@@ -228,10 +206,10 @@
 
   function cizBildirim() {
     const me = kullanici();
-    if (!me) { bildirimKutu.innerHTML = '<h3>🔔 Bildirimler</h3><p><a href="uye.html">Giriş yap</a>, gönderine gelen tepkileri ve yanıtları burada gör.</p>'; return; }
+    if (!me) { bildirimKutu.innerHTML = '<h3>' + IV.ikon('zil', 15) + ' Bildirimler</h3><p><a href="uye.html">Giriş yap</a>, gönderine gelen tepkileri ve yanıtları burada gör.</p>'; return; }
     const l = IV.bildirimler(me);
     const yeni = l.filter(x => !x.o).length;
-    bildirimKutu.innerHTML = "<h3>🔔 Bildirimler" + (yeni ? " (" + yeni + ")" : "") + "</h3>" +
+    bildirimKutu.innerHTML = "<h3>" + IV.ikon("zil", 15) + " Bildirimler" + (yeni ? " (" + yeni + ")" : "") + "</h3>" +
       (l.length
         ? l.slice(0, 6).map(x => '<div class="bildirim-item' + (x.o ? "" : " yeni") + '">' + IV.temiz(x.m) + " <small>· " + zamanOnce(x.z) + "</small></div>").join("") +
           (yeni ? '<p style="margin-top:8px;"><button type="button" class="ikincil mini" data-okundu="1">Hepsini okundu say</button></p>' : "")
@@ -240,12 +218,12 @@
 
   function cizLider() {
     const me = kullanici();
-    liderKutu.innerHTML = "<h3>🏆 Haftanın XP Liderleri</h3><ol class=\"lider\">" +
+    liderKutu.innerHTML = "<h3>" + IV.ikon("kupa", 15) + " Haftanın XP Liderleri</h3><ol class=\"lider\">" +
       IV.liderler(5).map((x, k) => {
         const sv = IV.seviyeBul(x.toplam, x.ad).sv;
-        return '<li class="' + (me && IV.kucuk(me) === IV.kucuk(x.ad) ? "ben" : "") + '"><span class="sira">' + (["🥇", "🥈", "🥉"][k] || k + 1) +
+        return '<li class="' + (me && IV.kucuk(me) === IV.kucuk(x.ad) ? "ben" : "") + '"><span class="sira">' + ((k + 1) + ".") +
           '</span><img src="' + IV.rozetUrl(sv, true) + '" alt=""><span>' + IV.temiz(x.ad) + '</span><span class="xp">' + x.hafta + " XP</span></li>";
-      }).join("") + "</ol><p style=\"margin-top:8px;\">Son 7 günde kazanılan XP. Açılan hesaplar dışındakiler örnek kullanıcılardır.</p>";
+      }).join("") + "</ol><p style=\"margin-top:8px;\">Son 7 günde aktif üyelerin kazandığı XP sıralaması.</p>";
   }
 
   function cizYan() {
@@ -269,7 +247,7 @@
       .sort((a, b) => IV.agirlikliPuan(b.o) - IV.agirlikliPuan(a.o))
       .slice(0, 5);
     enIyiler.innerHTML = iyiler.map(x =>
-      '<li><a href="oyun.html?id=' + encodeURIComponent(x.o.id) + '"><b>' + IV.temiz(x.o.ad) + "</b></a> ⭐ " + x.p.ort.toFixed(1) + " (" + x.p.adet + " oy)</li>").join("");
+      '<li><a href="oyun.html?id=' + encodeURIComponent(x.o.id) + '"><b>' + IV.temiz(x.o.ad) + "</b></a> ★ " + x.p.ort.toFixed(1) + " (" + x.p.adet + " oy)</li>").join("");
 
     const yorumSayisi = tum.reduce((t, g) => t + g.yorumlar.length, 0);
     const tepkiSayisi = tum.reduce((t, g) => t + g.begeniler.length, 0);
@@ -353,7 +331,9 @@
     document.getElementById("akis-alani").scrollIntoView({ behavior: "smooth" });
   }
 
-  akis.addEventListener("click", e => {
+  akis.addEventListener("click", async e => {
+    const pr = e.target.closest("[data-profil]");
+    if (pr && IV.miniProfilAc) { IV.miniProfilAc(pr.dataset.profil); return; }
     const tag = e.target.closest("[data-etiket]");
     if (tag) { e.preventDefault(); etiketeGit(tag.dataset.etiket); return; }
 
@@ -377,7 +357,7 @@
         IV.xpKazan("tepki", g.id + emoji);
         if (!benimMi(g)) {
           IV.xpEkle(g.kisi, "begeni", g.id + ":" + IV.kucuk(me));
-          IV.bildirimEkle(g.kisi, me + " gönderine " + emoji + " bıraktı.");
+          IV.bildirimEkle(g.kisi, me + " gönderine tepki bıraktı.");
         }
       } else if (i < 0) {
         IV.xpKazan("tepki", g.id + emoji);
@@ -419,7 +399,7 @@
 
     const sil = e.target.closest("[data-sil]");
     if (sil) {
-      if (!confirm("Bu paylaşımı silmek istediğine emin misin?")) return;
+      const onay = IV.onay ? await IV.onay("Bu paylaşımı silmek istediğine emin misin?", { baslik: "Paylaşımı Sil", onayYazi: "Sil", tehlikeli: true }) : confirm("Bu paylaşımı silmek istediğine emin misin?"); if (!onay) return;
       kaydet(getir().filter(x => x.id !== sil.dataset.sil));
       ciz();
     }
@@ -466,7 +446,7 @@
   takipSekme.type = "button";
   takipSekme.className = "sekme";
   takipSekme.dataset.sekme = "takip";
-  takipSekme.textContent = "👥 Takip";
+  takipSekme.textContent = "Takip";
   const akisSekme = sekmeler.querySelector('[data-sekme="akis"]');
   if (akisSekme) akisSekme.after(takipSekme); else sekmeler.prepend(takipSekme);
 
@@ -496,13 +476,32 @@
     ciz();
   });
 
+  /* Bugünün Sorusu sohbet başlatıcı */
+  if (IV.gununSorusu && form) {
+    const soru = IV.gununSorusu();
+    const gs = document.createElement("div");
+    gs.id = "gununSorusuKart";
+    gs.className = "gunun-sorusu";
+    gs.innerHTML =
+      '<div><span class="etiket durum">' + IV.ikon("ampul", 13) + ' Bugünün Sorusu</span>' +
+      '<p>' + IV.temiz(soru) + '</p></div>' +
+      '<button type="button" class="ikincil mini" id="gsCevaplaBtn">Cevapla</button>';
+    form.parentNode.insertBefore(gs, form);
+    gs.querySelector("#gsCevaplaBtn").addEventListener("click", () => {
+      form.tur.value = "paylasim";
+      puanAlani.hidden = true;
+      form.metin.value = "#GününSorusu ";
+      form.metin.focus();
+    });
+  }
+
   /* ---------- Başlat ---------- */
   form.kisi.value = kayitliAd();
   form.kisi.readOnly = !!kullanici();
   form.insertAdjacentHTML("afterbegin",
     '<p class="puan-bilgi">' + (kullanici()
-      ? "💡 Giriş yaptın: paylaşım +4, yorum +2 XP (50+ karakter ekstra +2 XP ve Kombo Çarpanı!)."
-      : '💡 <a href="uye.html">Giriş yaparsan</a> paylaşımların ve yorumların çarpanlı XP kazandırır.') + "</p>");
+      ? "Giriş yaptın: paylaşım +4, yorum +2 XP (50+ karakter ekstra +2 XP ve Kombo Çarpanı!)."
+      : '<a href="uye.html">Giriş yaparsan</a> paylaşımların ve yorumların çarpanlı XP kazandırır.') + "</p>");
   puanAlani.hidden = form.tur.value !== "yorum";
   oyunListesiDoldur();
   ciz();

@@ -1,205 +1,384 @@
 /* ================= Profil sayfası (v3) =================
-   Gelişmiş seviye barı (I-II-III kademe, seri/kombo çarpanı,
-   evrim şartları, 3 uzmanlık dalı), evrim yolculuğu, günlük
-   görevler, seri, başarımlar, favoriler, sıralama ve XP geçmişi.
+ Gelişmiş seviye barı (I-II-III kademe, seri/kombo çarpanı,
+ evrim şartları, 3 uzmanlık dalı), evrim yolculuğu, günlük
+ görevler, seri, başarımlar, favoriler, sıralama ve XP geçmişi.
 ======================================================== */
 (function () {
-  const profil = document.getElementById("profil");
-  const profilAlan = document.getElementById("profil-alan");
-  const basarimAlan = document.getElementById("basarim-alan");
-  const favoriAlan = document.getElementById("favori-alan");
-  const basarimlar = document.getElementById("basarimlar");
-  const basarimOzet = document.getElementById("basarimOzet");
-  const favoriler = document.getElementById("favoriler");
+ const profil = document.getElementById("profil");
+ const profilAlan = document.getElementById("profil-alan");
+ const basarimAlan = document.getElementById("basarim-alan");
+ const favoriAlan = document.getElementById("favori-alan");
+ const basarimlar = document.getElementById("basarimlar");
+ const basarimOzet = document.getElementById("basarimOzet");
+ const favoriler = document.getElementById("favoriler");
 
-  const kullanici = IV.oturum();
-  if (!kullanici || !IV.hesapBul(kullanici)) {
-    profil.innerHTML = '<div class="bos-mesaj">Profilini görmek için <a href="uye.html">giriş yap ya da üye ol</a>. 🐟</div>';
-    basarimAlan.hidden = true;
-    favoriAlan.hidden = true;
-    return;
-  }
-  const hesap = IV.hesapBul(kullanici) || {};
+ const kullanici = IV.oturum();
+ if (!kullanici || !IV.hesapBul(kullanici)) {
+ profil.innerHTML = '<div class="bos-mesaj">Profilini görmek için <a href="uye.html">giriş yap ya da üye ol</a>. </div>';
+ basarimAlan.hidden = true;
+ favoriAlan.hidden = true;
+ return;
+ }
+ const hesap = IV.hesapBul(kullanici) || {};
 
-  function yeniBolum(id, hedef, konum) {
-    const s = document.createElement("section");
-    s.id = id;
-    hedef.insertAdjacentElement(konum, s);
-    return s;
-  }
-  const yolAlan = yeniBolum("yolculuk-alan", profilAlan, "afterend");
-  const gorevAlan = yeniBolum("gorev-alan", yolAlan, "afterend");
-  const liderAlan = yeniBolum("lider-alan", favoriAlan, "afterend");
-  const gecmisAlan = yeniBolum("gecmis-alan", liderAlan, "afterend");
+ function yeniBolum(id, hedef, konum) {
+ const s = document.createElement("section");
+ s.id = id;
+ hedef.insertAdjacentElement(konum, s);
+ return s;
+ }
+ const yolAlan = yeniBolum("yolculuk-alan", profilAlan, "afterend");
+ const ayricalikAlan = yeniBolum("ayricalik-alan", yolAlan, "afterend");
+ const gorevAlan = yeniBolum("gorev-alan", ayricalikAlan, "afterend");
 
-  function renk(ad) {
-    let h = 0;
-    for (const c of String(ad)) h = (h * 31 + c.charCodeAt(0)) % 360;
-    return "hsl(" + h + ", 65%, 45%)";
-  }
-  function zamanOnce(ts) {
-    const dk = Math.floor((Date.now() - ts) / 60000);
-    if (dk < 1) return "şimdi";
-    if (dk < 60) return dk + " dk önce";
-    const sa = Math.floor(dk / 60);
-    if (sa < 24) return sa + " saat önce";
-    return Math.floor(sa / 24) + " gün önce";
-  }
+ function ayricalikCiz() {
+ const d = IV.ayricalikDurumu(kullanici);
+ const seciliUnvan = IV.unvanGetir(kullanici);
+ const unvanKutu = d.unvanAcik ? `
+ <div class="unvan-secici">
+ <label for="unvanSec"><b>Özel Profil Unvanın:</b></label>
+ <select id="unvanSec">
+ <option value="">Unvan yok</option>
+ ${IV.UNVANLAR.map(u => `<option value="${IV.temiz(u)}" ${seciliUnvan === u ? "selected" : ""}>${IV.temiz(u)}</option>`).join("")}
+ </select>
+ </div>` : '<p class="puan-bilgi">Özel profil unvanı <b>Çatlak Yumurta</b> (40 XP) seviyesinde açılır.</p>';
 
-  /* ---------- Profil kartı + v3 Seviye Barı ---------- */
-  function profilCiz() {
+ ayricalikAlan.innerHTML = `
+ <h2>${IV.ikon("rozet", 20)} Seviye Ayrıcalıkları</h2>
+ <p>Evrim atladıkça hesabında açılan gerçek özellikler ve oy gücü (${d.oyAgirligi}×).</p>
+ ${unvanKutu}
+ <div class="ayricalik-izgara">
+ ${d.liste.map(a => `
+ <div class="ayricalik-kart ${a.acik ? "acik" : "kilitli"}">
+ <div class="ayr-ust">
+ <span>${a.acik ? IV.ikon("onay", 14) : IV.ikon("kilit", 14)} <b>${IV.temiz(a.ad)}</b></span>
+ <small>${IV.temiz(IV.seviyeler[a.seviye].ad)}</small>
+ </div>
+ <p class="puan-bilgi">${IV.temiz(a.aciklama)}</p>
+ </div>`).join("")}
+ </div>`;
+ const uSec = ayricalikAlan.querySelector("#unvanSec");
+ if (uSec) {
+ uSec.addEventListener("change", () => {
+ IV.unvanKaydet(kullanici, uSec.value);
+ profilCiz();
+ });
+ }
+ }
+ const rafAlan = yeniBolum("raf-alan", favoriAlan, "beforebegin");
+ const liderAlan = yeniBolum("lider-alan", favoriAlan, "afterend");
+ const gecmisAlan = yeniBolum("gecmis-alan", liderAlan, "afterend");
+ const yedekAlan = yeniBolum("yedek-alan", gecmisAlan, "afterend");
+ yedekAlan.innerHTML = `
+ <h2> Veri Yedekleme & Araçlar</h2>
+ <p>Hesabın, XP geçmişin, başarımların ve eklediğin oyunlar bu tarayıcıda saklanır. İstersen tek tıkla JSON yedeği alabilir ya da başka bir tarayıcıya aktarabilirsin.</p>
+ <div class="yedek-aksiyon">
+ <button type="button" id="veriIndirBtn">⬇ JSON Yedek İndir</button>
+ <label class="buton ikincil-buton" for="veriYukleInput" style="cursor:pointer;">⬆ JSON Yedek Yükle</label>
+ <input type="file" id="veriYukleInput" accept=".json,application/json" hidden>
+ <button type="button" id="ozetPngBtn">Özet Kartımı PNG İndir</button>
+      <button type="button" class="ikincil" id="profilTurBtn"> Site Turunu Başlat</button>
+ </div>`;
+ yedekAlan.querySelector("#veriIndirBtn").addEventListener("click", () => IV.veriIndir && IV.veriIndir());
+ yedekAlan.querySelector("#veriYukleInput").addEventListener("change", e => {
+ const d = e.target.files && e.target.files[0];
+ if (d && IV.veriYukle) IV.veriYukle(d);
+ });
+ 
+  /* ---------- İndirilebilir PNG "IndieVerse Özet Kartı" (Saf Canvas 2D) ---------- */
+  function ozetKartIndir() {
+    const c = document.createElement("canvas");
+    c.width = 1200;
+    c.height = 630;
+    const ctx = c.getContext("2d");
     const ist = IV.kullaniciIstatistik(kullanici);
     const o = IV.seviyeOzet(ist.puan, kullanici);
-    const sv = o.sv;
-    const harf = IV.temiz((Array.from(kullanici)[0] || "?").toUpperCase());
     const seri = IV.seri(kullanici);
-    const ilgiler = (hesap.ilgi || []).map(t =>
-      '<span class="etiket">' + IV.temiz(IV.turler[t] || t) + "</span>").join("");
-    const ozellikler = sv.ozellikler.map(x => '<span class="etiket durum">' + IV.temiz(x) + "</span>").join("");
+    const dallar = IV.uzmanliklar(kullanici);
+    const unvan = IV.unvanGetir(kullanici);
 
-    profil.innerHTML = `
-      <div class="yan-kutu">
-        <div class="rozet-ortala"><img class="rozet-buyuk" src="${IV.rozetUrl(sv)}" alt="${IV.temiz(sv.ad)}"></div>
-        <div class="profil-ust">
-          <div class="avatar buyuk cerceveli" style="background:${renk(kullanici)};--r:${sv.renk}">${harf}</div>
-          <div>
-            <b>${IV.temiz(kullanici)}</b>
-            <div class="studyo">${hesap.rol === "gelistirici" ? "🛠️ Geliştirici" : "🎮 Oyuncu"} · 🔥 ${seri.seri} günlük seri</div>
-          </div>
-        </div>
-        <p class="seviye-satir"><b>Sv. ${o.seviyeNo} · ${IV.temiz(sv.ad)} ${o.kademeRoma}</b> · ${ist.puan} XP</p>
-        <p class="seviye-slogan">“${IV.temiz(sv.slogan)}”</p>
-        <div class="etiketler" style="margin-bottom:12px;">${ozellikler}</div>
-        ${IV.xpBarHtml(ist.puan, kullanici, { detayli: true })}
-        <p class="puan-bilgi" style="margin-top:12px;">📝 ${ist.paylasim} paylaşım · 💬 ${ist.yorum} yorum · ❤️ ${ist.begeni} tepki · ⭐ ${ist.puanlanan} oyun puanı · 🎯 ${ist.detayPuan} detaylı puanlama</p>
-        <div class="etiketler" style="margin-top:10px;">${ilgiler}</div>
-        <p style="margin-top:14px;"><button type="button" class="ikincil" id="cikisBtn">Çıkış Yap</button></p>
-      </div>`;
+    // Arka plan degrade
+    const bg = ctx.createLinearGradient(0, 0, 1200, 630);
+    bg.addColorStop(0, "#050b24");
+    bg.addColorStop(0.55, "#0d1b4a");
+    bg.addColorStop(1, "#1a1346");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1200, 630);
+
+    // Yıldızlar
+    for (let i = 0; i < 65; i++) {
+      ctx.fillStyle = "rgba(190,225,255," + (0.2 + (i % 5) * 0.14) + ")";
+      ctx.beginPath();
+      ctx.arc((i * 197) % 1200, (i * 113) % 630, 1 + (i % 3) * 0.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Dış çerçeve
+    ctx.strokeStyle = o.sv.renk || "#4cc9ff";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(28, 28, 1144, 574);
+
+    // Marka başlığı
+    ctx.fillStyle = "#8ae0ff";
+    ctx.font = "700 22px 'Segoe UI', sans-serif";
+    ctx.fillText("INDIEVERSE · OYUNCU ÖZET KARTI", 72, 86);
+
+    // Kullanıcı adı ve unvan
+    ctx.fillStyle = "#f1f5ff";
+    ctx.font = "800 58px 'Segoe UI', sans-serif";
+    ctx.fillText(kullanici, 72, 162);
+
+    ctx.fillStyle = "#9db4dd";
+    ctx.font = "600 24px 'Segoe UI', sans-serif";
+    const altSatir = (hesap.rol === "gelistirici" ? "Geliştirici" : "Oyuncu") +
+      (unvan ? " · " + unvan : "") + " · " + seri.seri + " Günlük Seri";
+    ctx.fillText(altSatir, 72, 204);
+
+    // Seviye ve XP
+    ctx.fillStyle = o.sv.renk || "#4cc9ff";
+    ctx.font = "700 32px 'Segoe UI', sans-serif";
+    ctx.fillText("Sv. " + o.seviyeNo + " · " + o.sv.ad + " " + o.kademeRoma + "  (" + ist.puan + " XP)", 72, 272);
+
+    // XP Çubuğu
+    ctx.fillStyle = "rgba(255,255,255,0.12)";
+    ctx.fillRect(72, 294, 660, 18);
+    ctx.fillStyle = o.sv.renk || "#4cc9ff";
+    ctx.fillRect(72, 294, Math.max(12, 660 * (o.yuzde / 100)), 18);
+
+    // 3 Uzmanlık Dalı
+    dallar.forEach((d, idx) => {
+      const y = 368 + idx * 54;
+      ctx.fillStyle = "#e8f0ff";
+      ctx.font = "600 20px 'Segoe UI', sans-serif";
+      ctx.fillText(d.ad + " (" + d.rutbe + " · " + d.xp + " XP)", 72, y);
+      ctx.fillStyle = "rgba(255,255,255,0.12)";
+      ctx.fillRect(72, y + 12, 660, 10);
+      ctx.fillStyle = d.renk;
+      ctx.fillRect(72, y + 12, Math.max(8, 660 * (d.yuzde / 100)), 10);
+    });
+
+    // Alt slogan
+    ctx.fillStyle = "#9db4dd";
+    ctx.font = "italic 20px Georgia, serif";
+    ctx.fillText("“Yeterince hızlı yüzersen ejderhaya dönüşürsün.”", 72, 566);
+
+    function indir() {
+      const a = document.createElement("a");
+      a.download = "indieverse-ozet-" + IV.kucuk(kullanici) + ".png";
+      a.href = c.toDataURL("image/png");
+      a.click();
+      if (IV.ses) IV.ses("basari");
+      IV.bildir("<b>Özet Kartı İndirildi</b><span>PNG profil kartın bilgisayarına kaydedildi.</span>", "xp");
+    }
+
+    // Sağ tarafa evrim rozetini çiz
+    const img = new Image();
+    img.onload = () => {
+      ctx.drawImage(img, 820, 155, 290, 290);
+      indir();
+    };
+    img.onerror = indir;
+    img.src = IV.rozetUrl(o.sv);
   }
 
-  /* ---------- Evrim yolculuğu ---------- */
-  function yolCiz() {
-    const puan = IV.xpToplam(kullanici);
-    yolAlan.innerHTML = `
-      <h2>🐉 Evrim yolculuğu</h2>
-      <p>Yedi formun hepsi burada. Her form I, II, III kademelerinden geçer; yeni forma dönüşmek için hem XP eşiği hem evrim şartı gerekir.</p>
-      ${IV.yolculukHtml(puan, kullanici)}
-      <p class="puan-bilgi" style="margin-top:6px;">XP ve Çarpan Kuralları:</p>
-      <div class="xp-kurallar">
-        <span class="etiket durum">🚀 Oyun yayınla +8</span>
-        <span class="etiket durum">📝 Paylaşım +4</span>
-        <span class="etiket durum">📌 Ekip ilanı +4</span>
-        <span class="etiket durum">⭐ Oyun puanı +3</span>
-        <span class="etiket durum">🎯 4 Kriter Kritik +3</span>
-        <span class="etiket durum">💬 Yorum +2</span>
-        <span class="etiket durum">✨ 50+ krk inceleme +2</span>
-        <span class="etiket durum">✅ Görev +5</span>
-        <span class="etiket durum">🔥 Seri Çarpanı 2×</span>
-        <span class="etiket durum">⚡ Kombo Çarpanı 1.5×</span>
-      </div>
-      <p class="puan-bilgi" style="margin-top:8px;">Aynı gün farklı eylemler yaptıkça Kombo Çarpanın yükselir; spam olmasın diye günlük limitler uygulanır.</p>`;
-  }
+  yedekAlan.querySelector("#ozetPngBtn").addEventListener("click", ozetKartIndir);
+  yedekAlan.querySelector("#profilTurBtn").addEventListener("click", () => IV.turBaslat && IV.turBaslat());
 
-  /* ---------- Görevler ve seri ---------- */
-  function gorevCiz() {
-    const gorevler = IV.gunlukGorevler(kullanici);
-    const seri = IV.seri(kullanici);
-    const carpan = IV.carpanBilgi(kullanici);
-    const giris = new Set(IV.xpListe(kullanici).filter(x => x.t === "giris").map(x => IV.gun(x.z)));
-    const gunAd = ["Pz", "Pt", "Sa", "Ça", "Pe", "Cu", "Ct"];
-    const noktalar = Array.from({ length: 7 }, (_, k) => {
-      const ts = Date.now() - (6 - k) * 864e5;
-      return '<span class="' + (giris.has(IV.gun(ts)) ? "var" : "") + '" title="' + IV.gun(ts) + '">' + gunAd[new Date(ts).getDay()] + "</span>";
-    }).join("");
+ function renk(ad) {
+ let h = 0;
+ for (const c of String(ad)) h = (h * 31 + c.charCodeAt(0)) % 360;
+ return "hsl(" + h + ", 65%, 45%)";
+ }
+ function zamanOnce(ts) {
+ const dk = Math.floor((Date.now() - ts) / 60000);
+ if (dk < 1) return "şimdi";
+ if (dk < 60) return dk + " dk önce";
+ const sa = Math.floor(dk / 60);
+ if (sa < 24) return sa + " saat önce";
+ return Math.floor(sa / 24) + " gün önce";
+ }
 
-    gorevAlan.innerHTML = `
-      <div class="iki-sutun">
-        <div>
-          <h2>🎯 Bugünün görevleri</h2>
-          <p>Her görev +5 XP verir. Yarın yeni görevler gelir.</p>
-          ${gorevler.map(g => `
-            <div class="gorev ${g.tamam ? "tamam" : ""}">
-              <div class="gorev-ust"><b>${g.tamam ? "✅ " : ""}${IV.temiz(g.ad)}</b><span class="odul">${g.tamam ? "Alındı" : "+5 XP"}</span></div>
-              <div class="cubuk"><div style="width:${Math.round(g.say / g.hedef * 100)}%"></div></div>
-              <small class="puan-bilgi">${g.say} / ${g.hedef}</small>
-            </div>`).join("")}
-        </div>
-        <div class="yan-kutu seri-kutu">
-          <h3>🔥 Giriş serisi & Çarpan</h3>
-          <div class="seri-sayi">${seri.seri}<small class="puan-bilgi"> gün (×${carpan.seriCarpan})</small></div>
-          <p class="puan-bilgi">En uzun seri: ${seri.enUzun} gün. Aktif toplam çarpanın: <b>×${carpan.toplam}</b>.</p>
-          <div class="seri-noktalar" aria-label="Son 7 gün">${noktalar}</div>
-        </div>
-      </div>`;
-  }
+ /* ---------- Profil kartı + v3 Seviye Barı ---------- */
+ function profilCiz() {
+ const ist = IV.kullaniciIstatistik(kullanici);
+ const o = IV.seviyeOzet(ist.puan, kullanici);
+ const sv = o.sv;
+ const harf = IV.temiz((Array.from(kullanici)[0] || "?").toUpperCase());
+ const seri = IV.seri(kullanici);
+ const ilgiler = (hesap.ilgi || []).map(t =>
+ '<span class="etiket">' + IV.temiz(IV.turler[t] || t) + "</span>").join("");
+ const ozellikler = sv.ozellikler.map(x => '<span class="etiket durum">' + IV.temiz(x) + "</span>").join("");
 
-  /* ---------- Başarımlar ---------- */
-  function basarimCiz() {
-    const B = window.IVBasarim;
-    if (!B) return;
-    const d = B.durum(kullanici);
-    let acilan = 0;
-    basarimlar.innerHTML = B.liste.map(b => {
-      const deger = Math.min(b.deger(d), b.hedef);
-      const tamam = deger >= b.hedef;
-      if (tamam) acilan++;
-      return `
-        <div class="basarim-kart ${tamam ? "acik" : "kilitli"}">
-          <span class="b-ikon">${tamam ? b.ikon : "🔒"}</span>
-          <b>${IV.temiz(b.ad)}</b>
-          <p class="puan-bilgi">${IV.temiz(b.aciklama)}</p>
-          <div class="ilerleme"><div style="width:${Math.round(deger / b.hedef * 100)}%"></div></div>
-          <small class="puan-bilgi">${deger} / ${b.hedef}</small>
-        </div>`;
-    }).join("");
-    basarimOzet.textContent = acilan + " / " + B.liste.length + " başarım açıldı.";
-  }
+ profil.innerHTML = `
+ <div class="yan-kutu">
+ <div class="rozet-ortala"><img class="rozet-buyuk" src="${IV.rozetUrl(sv)}" alt="${IV.temiz(sv.ad)}"></div>
+ <div class="profil-ust">
+ <div class="avatar-kap"><div class="avatar buyuk cerceveli" style="background:${renk(kullanici)};--r:${sv.renk}">${harf}</div>${IV.ayricalikDurumu(kullanici).baloncukCerceve ? `<img class="avatar-baloncuk" src="img/cerceve-baloncuk.png" alt="Baloncuk çerçevesi">` : ""}</div>
+ <div>
+ <b>${IV.temiz(kullanici)}</b>
+ <div class="studyo">${hesap.rol === "gelistirici" ? "Geliştirici" : "Oyuncu"}${IV.unvanGetir(kullanici) ? " · " + IV.temiz(IV.unvanGetir(kullanici)) : ""} · ${seri.seri} günlük seri</div>
+ </div>
+ </div>
+ <p class="seviye-satir"><b>Sv. ${o.seviyeNo} · ${IV.temiz(sv.ad)} ${o.kademeRoma}</b> · ${ist.puan} XP</p>
+ <p class="seviye-slogan">“${IV.temiz(sv.slogan)}”</p>
+ <div class="etiketler" style="margin-bottom:12px;">${ozellikler}</div>
+ ${IV.xpBarHtml(ist.puan, kullanici, { detayli: true })}
+ <p class="puan-bilgi" style="margin-top:12px;"> ${ist.paylasim} paylaşım · ${ist.yorum} yorum · ${ist.begeni} tepki · ${IV.ikon("yildiz", 14)} ${ist.puanlanan} oyun puanı · ${ist.detayPuan} detaylı puanlama</p>
+ <div class="etiketler" style="margin-top:10px;">${ilgiler}</div>
+ <p style="margin-top:14px;"><button type="button" class="ikincil" id="cikisBtn">Çıkış Yap</button></p>
+ </div>`;
+ }
+
+ /* ---------- Evrim yolculuğu ---------- */
+ function yolCiz() {
+ const puan = IV.xpToplam(kullanici);
+ yolAlan.innerHTML = `
+ <h2> Evrim yolculuğu</h2>
+ <p>Yedi formun hepsi burada. Her form I, II, III kademelerinden geçer; yeni forma dönüşmek için hem XP eşiği hem evrim şartı gerekir.</p>
+ ${IV.yolculukHtml(puan, kullanici)}
+ <p class="puan-bilgi" style="margin-top:6px;">XP ve Çarpan Kuralları:</p>
+ <div class="xp-kurallar">
+ <span class="etiket durum"> Oyun yayınla +8</span>
+ <span class="etiket durum"> Paylaşım +4</span>
+ <span class="etiket durum"> Ekip ilanı +4</span>
+ <span class="etiket durum">${IV.ikon("yildiz", 14)} Oyun puanı +3</span>
+ <span class="etiket durum"> 4 Kriter Kritik +3</span>
+ <span class="etiket durum"> Yorum +2</span>
+ <span class="etiket durum"> 50+ krk inceleme +2</span>
+ <span class="etiket durum"> Görev +5</span>
+ <span class="etiket durum"> Seri Çarpanı 2×</span>
+ <span class="etiket durum"> Kombo Çarpanı 1.5×</span>
+ </div>
+ <p class="puan-bilgi" style="margin-top:8px;">Aynı gün farklı eylemler yaptıkça Kombo Çarpanın yükselir; spam olmasın diye günlük limitler uygulanır.</p>`;
+ }
+
+ /* ---------- Görevler ve seri ---------- */
+ function gorevCiz() {
+ const gorevler = IV.gunlukGorevler(kullanici);
+ const seri = IV.seri(kullanici);
+ const carpan = IV.carpanBilgi(kullanici);
+ const giris = new Set(IV.xpListe(kullanici).filter(x => x.t === "giris").map(x => IV.gun(x.z)));
+ const gunAd = ["Pz", "Pt", "Sa", "Ça", "Pe", "Cu", "Ct"];
+ const noktalar = Array.from({ length: 7 }, (_, k) => {
+ const ts = Date.now() - (6 - k) * 864e5;
+ return '<span class="' + (giris.has(IV.gun(ts)) ? "var" : "") + '" title="' + IV.gun(ts) + '">' + gunAd[new Date(ts).getDay()] + "</span>";
+ }).join("");
+
+ gorevAlan.innerHTML = `
+ <div class="iki-sutun">
+ <div>
+ <h2> Bugünün görevleri</h2>
+ <p>Her görev +5 XP verir. Yarın yeni görevler gelir.</p>
+ ${gorevler.map(g => `
+ <div class="gorev ${g.tamam ? "tamam" : ""}">
+ <div class="gorev-ust"><b>${g.tamam ? " " : ""}${IV.temiz(g.ad)}</b><span class="odul">${g.tamam ? "Alındı" : "+5 XP"}</span></div>
+ <div class="cubuk"><div style="width:${Math.round(g.say / g.hedef * 100)}%"></div></div>
+ <small class="puan-bilgi">${g.say} / ${g.hedef}</small>
+ </div>`).join("")}
+ </div>
+ <div class="yan-kutu seri-kutu">
+ <h3> Giriş serisi & Çarpan</h3>
+ <div class="seri-sayi">${seri.seri}<small class="puan-bilgi"> gün (×${carpan.seriCarpan})</small></div>
+ <p class="puan-bilgi">En uzun seri: ${seri.enUzun} gün. Aktif toplam çarpanın: <b>×${carpan.toplam}</b>.</p>
+ <div class="seri-noktalar" aria-label="Son 7 gün">${noktalar}</div>
+ </div>
+ </div>`;
+ }
+
+ /* ---------- Başarımlar ---------- */
+ function basarimCiz() {
+ const B = window.IVBasarim;
+ if (!B) return;
+ const d = B.durum(kullanici);
+ let acilan = 0;
+ basarimlar.innerHTML = B.liste.map(b => {
+ const deger = Math.min(b.deger(d), b.hedef);
+ const tamam = deger >= b.hedef;
+ if (tamam) acilan++;
+ return `
+ <div class="basarim-kart ${tamam ? "acik" : "kilitli"}">
+ <span class="b-ikon">${tamam ? IV.ikon(b.ikon, 22) : IV.ikon("kilit", 22)}</span>
+ <b>${IV.temiz(b.ad)}</b>
+ <p class="puan-bilgi">${IV.temiz(b.aciklama)}</p>
+ <div class="ilerleme"><div style="width:${Math.round(deger / b.hedef * 100)}%"></div></div>
+ <small class="puan-bilgi">${deger} / ${b.hedef}</small>
+ </div>`;
+ }).join("");
+ basarimOzet.textContent = acilan + " / " + B.liste.length + " başarım açıldı.";
+ }
+
+ /* ---------- 4 Durumlu Oyun Rafı ---------- */
+ function rafCiz() {
+   const raf = IV.rafGetir ? IV.rafGetir() : {};
+   const oyunlar = IV.oyunlariGetir();
+   const gruplar = [
+     { id: "oynuyorum", ad: "Oynuyorum" },
+     { id: "bitirdim", ad: "Bitirdim" },
+     { id: "istek", ad: "İstek Listesi" },
+     { id: "biraktim", ad: "Bıraktım" }
+   ];
+   const toplam = Object.keys(raf).length;
+   rafAlan.innerHTML =
+     '<h2>' + IV.ikon("liste", 20) + ' Oyun Rafım</h2>' +
+     '<p>Oyun kartlarındaki raf menüsünden işaretlediğin oyunlar burada 4 kategoride toplanır (' + toplam + ' oyun).</p>' +
+     '<div class="raf-izgara">' +
+     gruplar.map(g => {
+       const eslesen = oyunlar.filter(o => raf[o.id] === g.id);
+       return '<div class="raf-kutu"><h3>' + g.ad + ' (' + eslesen.length + ')</h3>' +
+         (eslesen.length
+           ? '<ul>' + eslesen.map(o => '<li><a href="oyun.html?id=' + encodeURIComponent(o.id) + '">' + IV.temiz(o.ad) + '</a></li>').join("") + '</ul>'
+           : '<p class="puan-bilgi">Henüz oyun yok.</p>') +
+       '</div>';
+     }).join("") +
+     '</div>';
+ }
 
   /* ---------- Favoriler ---------- */
-  function favoriCiz() {
-    const acik = IV.acikKartlar(favoriler);
-    const idler = IV.favoriler();
-    const liste = IV.oyunlariGetir().filter(o => idler.includes(o.id));
-    favoriler.innerHTML = liste.length
-      ? liste.map(o => IV.kartHtml(o)).join("")
-      : '<div class="bos-mesaj">Henüz favorin yok. <a href="oyuncu.html">Oyun Keşfet</a> sayfasında kartlardaki 🤍 simgesine tıkla.</div>';
-    IV.acikKartlariGeriYukle(favoriler, acik);
-  }
+ function favoriCiz() {
+ const acik = IV.acikKartlar(favoriler);
+ const idler = IV.favoriler();
+ const liste = IV.oyunlariGetir().filter(o => idler.includes(o.id));
+ favoriler.innerHTML = liste.length
+ ? liste.map(o => IV.kartHtml(o)).join("")
+ : '<div class="bos-mesaj">Henüz favorin yok. <a href="oyuncu.html">Oyun Keşfet</a> sayfasında kartlardaki kalp simgesine tıkla.</div>';
+ IV.acikKartlariGeriYukle(favoriler, acik);
+ }
 
-  /* ---------- Sıralama ve geçmiş ---------- */
-  function liderCiz() {
-    liderAlan.innerHTML = "<h2>🏆 Haftalık sıralama</h2><p>Son 7 günde en çok XP kazananlar. “örnek” yazanlar demo kullanıcılardır.</p><ol class=\"lider\">" +
-      IV.liderler(10).map((x, k) => {
-        const sv = IV.seviyeBul(x.toplam, x.ad).sv;
-        const ben = IV.kucuk(x.ad) === IV.kucuk(kullanici);
-        return '<li class="' + (ben ? "ben" : "") + '"><span class="sira">' + (["🥇", "🥈", "🥉"][k] || k + 1) +
-          '</span><img src="' + IV.rozetUrl(sv, true) + '" alt=""><span><b>' + IV.temiz(x.ad) + "</b>" +
-          (x.demo ? " <small>örnek</small>" : "") + (ben ? " <small>sen</small>" : "") + '</span><span class="xp">' + x.hafta + " XP</span></li>";
-      }).join("") + "</ol>";
-  }
+ /* ---------- Sıralama ve geçmiş ---------- */
+ function liderCiz() {
+ liderAlan.innerHTML = "<h2> Haftalık sıralama</h2><p>Son 7 günde en çok XP kazananlar. Sadece gerçek kayıtlı üyelerin son 7 günlük XP sıralaması.</p><ol class=\"lider\">" +
+ IV.liderler(10).map((x, k) => {
+ const sv = IV.seviyeBul(x.toplam, x.ad).sv;
+ const ben = IV.kucuk(x.ad) === IV.kucuk(kullanici);
+ return '<li class="' + (ben ? "ben" : "") + '"><span class="sira">' + (k + 1) + "." +
+ '</span><img src="' + IV.rozetUrl(sv, true) + '" alt=""><span><b>' + IV.temiz(x.ad) + "</b>" +
+ (x.demo ? " <small>örnek</small>" : "") + (ben ? " <small>sen</small>" : "") + '</span><span class="xp">' + x.hafta + " XP</span></li>";
+ }).join("") + "</ol>";
+ }
 
-  function gecmisCiz() {
-    const l = IV.xpGecmis(kullanici, 12);
-    gecmisAlan.innerHTML = "<h2>🕑 XP geçmişi</h2><p>Son kazandığın puanlar ve uygulanan çarpanlar.</p>" + (l.length
-      ? '<ul class="gecmis">' + l.map(x => {
-          const e = IV.XP_ETIKET[x.t] || ["✨", x.t];
-          const carpanEtiket = x.c && x.c > 1 ? " · ×" + x.c : "";
-          return "<li><span>" + e[0] + "</span><span>" + IV.temiz(e[1]) + ' <small>· ' + zamanOnce(x.z) + carpanEtiket + '</small></span><span class="artis">+' + x.m + " XP</span></li>";
-        }).join("") + "</ul>"
-      : '<div class="bos-mesaj">Henüz XP kazanmadın. Bir oyunu puanla ya da toplulukta paylaşım yap.</div>');
-  }
+ function gecmisCiz() {
+ const l = IV.xpGecmis(kullanici, 12);
+ gecmisAlan.innerHTML = "<h2> XP geçmişi</h2><p>Son kazandığın puanlar ve uygulanan çarpanlar.</p>" + (l.length
+ ? '<ul class="gecmis">' + l.map(x => {
+ const e = IV.XP_ETIKET[x.t] || ["", x.t];
+ const carpanEtiket = x.c && x.c > 1 ? " · ×" + x.c : "";
+ return "<li><span>" + e[0] + "</span><span>" + IV.temiz(e[1]) + ' <small>· ' + zamanOnce(x.z) + carpanEtiket + '</small></span><span class="artis">+' + x.m + " XP</span></li>";
+ }).join("") + "</ul>"
+ : '<div class="bos-mesaj">Henüz XP kazanmadın. Bir oyunu puanla ya da toplulukta paylaşım yap.</div>');
+ }
 
-  function hepsiniCiz() { profilCiz(); yolCiz(); gorevCiz(); basarimCiz(); favoriCiz(); liderCiz(); gecmisCiz(); }
+ function hepsiniCiz() { profilCiz(); yolCiz(); ayricalikCiz(); gorevCiz(); basarimCiz(); rafCiz(); favoriCiz(); liderCiz(); gecmisCiz(); }
 
-  profil.addEventListener("click", e => {
-    if (!e.target.closest("#cikisBtn")) return;
-    localStorage.removeItem("indieverse_oturum");
-    location.href = "uye.html";
-  });
+ profil.addEventListener("click", e => {
+ if (!e.target.closest("#cikisBtn")) return;
+ localStorage.removeItem("indieverse_oturum");
+ location.href = "uye.html";
+ });
 
-  IV.baglaKartOlaylari(favoriler, () => hepsiniCiz());
-  document.addEventListener("favoriDegisti", () => { profilCiz(); basarimCiz(); favoriCiz(); });
+ IV.baglaKartOlaylari(favoriler, () => hepsiniCiz());
+ document.addEventListener("favoriDegisti", () => { profilCiz(); basarimCiz(); favoriCiz(); });
+ document.addEventListener("rafDegisti", rafCiz);
   document.addEventListener("xpDegisti", hepsiniCiz);
-  window.addEventListener("storage", hepsiniCiz);
-  hepsiniCiz();
+ window.addEventListener("storage", hepsiniCiz);
+ hepsiniCiz();
 })();

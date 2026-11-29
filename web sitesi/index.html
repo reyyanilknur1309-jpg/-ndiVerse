@@ -1,148 +1,190 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IndieVerse - Bağımsız Oyun Evreni</title>
-  <link rel="stylesheet" href="css/stil.css">
-  <link rel="icon" href="img/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" href="img/ikon-192.png">
-  <link rel="apple-touch-icon" href="img/ikon-180.png">
-  <meta name="theme-color" content="#050b24">
-  <meta name="description" content="IndieVerse: bağımsız oyunları keşfet, puanla, topluluğa katıl ve ejderhaya dönüş.">
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>IndieVerse - Bağımsız Oyun Evreni</title>
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/stil.css?v=140">
+ <link rel="icon" href="img/favicon.ico" sizes="any">
+ <link rel="icon" type="image/png" href="img/ikon-192.png">
+ <link rel="apple-touch-icon" href="img/ikon-180.png">
+ <link rel="manifest" href="manifest.json">
+ <meta name="theme-color" content="#050b24">
+ <meta name="description" content="IndieVerse: bağımsız oyunları keşfet, puanla, topluluğa katıl ve ejderhaya dönüş.">
 </head>
 <body>
 
-  <header>
-    <h1>IndieVerse</h1>
-    <nav>
-      <ul>
-        <li><a href="index.html" class="aktif">Ana Sayfa</a></li>
-        <li><a href="oyuncu.html">Oyun Keşfet</a></li>
-        <li><a href="gelistirici.html">Geliştirici Paneli</a></li>
-        <li><a href="ag.html">Geliştirici Ağı</a></li>
-        <li><a href="topluluk.html">Topluluk</a></li>
-        <li><a href="uye.html">Üye Ol</a></li>
-      </ul>
-    </nav>
-  </header>
+ <header>
+ <h1>IndieVerse</h1>
+ <nav>
+ <ul>
+ <li><a href="index.html" class="aktif">Ana Sayfa</a></li>
+ <li><a href="oyuncu.html">Oyun Keşfet</a></li>
+ <li><a href="gelistirici.html">Geliştirici Paneli</a></li>
+ <li><a href="ag.html">Geliştirici Ağı</a></li>
+ <li><a href="topluluk.html">Topluluk</a></li>
+ <li><a href="uye.html">Üye Ol</a></li>
+ </ul>
+ </nav>
+ </header>
 
-  <main>
-    <div class="banner tam">
-      <img src="img/fly.png" alt="Yeterince hızlı yüzerlerse ejderhaya dönüşen balıklar biliyorum">
-    </div>
+ <main>
+ <div class="banner tam">
+ <img src="img/fly.png" alt="Yeterince hızlı yüzerlerse ejderhaya dönüşen balıklar biliyorum">
+ </div>
 
-    <section id="giris-tanitim" class="hero">
-      <span class="etiket durum">🐉 Bağımsız oyun topluluğu</span>
-      <h2>Bağımsız Oyunların Yeni Evi</h2>
-      <p>
-        Özgün mekanikler, derin hikâyeler ve bağımsız geliştiricilerin yarattığı dünyalar tek yerde.
-        Oyunları keşfet, ayrıntılı puanla, geliştiricilere doğrudan geri bildirim ver ve topluluk içinde
-        balıktan ejderhaya dönüş.
-      </p>
-      <div class="hero-butonlar">
-        <a class="buton" href="oyuncu.html">🎮 Oyunları Keşfet</a>
-        <a class="buton ikincil-buton" href="gelistirici.html">🛠️ Oyununu Tanıt</a>
-        <a class="buton ikincil-buton" href="uye.html">🐟 Üye Ol</a>
-      </div>
-      <div class="istatistik-seridi">
-        <div><b id="statOyun">0</b><span>Oyun</span></div>
-        <div><b id="statOy">0</b><span>Puan verildi</span></div>
-        <div><b id="statYorum">0</b><span>Yorum</span></div>
-        <div><b id="statUye">0</b><span>Üye</span></div>
-      </div>
+ <section id="giris-tanitim" class="hero">
+ <span class="etiket durum">Bağımsız oyun topluluğu</span>
+ <h2>Bağımsız Oyunların Yeni Evi</h2>
+ <p>
+ Özgün mekanikler, derin hikâyeler ve bağımsız geliştiricilerin yarattığı dünyalar tek yerde.
+ Oyunları keşfet, ayrıntılı puanla, geliştiricilere doğrudan geri bildirim ver ve topluluk içinde
+ balıktan ejderhaya dönüş.
+ </p>
+ <div class="hero-butonlar">
+ <a class="buton" href="oyuncu.html">Oyunları Keşfet</a>
+ <a class="buton ikincil-buton" href="gelistirici.html">Oyununu Tanıt</a>
+ <a class="buton ikincil-buton" href="uye.html">Üye Ol</a>
+ </div>
+ <div class="istatistik-seridi">
+ <div><b id="statOyun">0</b><span>Oyun</span></div>
+ <div><b id="statOy">0</b><span>Puan verildi</span></div>
+ <div><b id="statYorum">0</b><span>Yorum</span></div>
+ <div><b id="statUye">0</b><span>Üye</span></div>
+ </div>
+ </section>
+
+ <section id="ruh-hali">
+ <h2>Ruh Hâline Göre Keşfet</h2>
+ <p>Filtrelerle uğraşma — şu anki modunu seç, doğrudan sana uygun dünyalara dal.</p>
+ <div class="ruh-izgara">
+ <a class="ruh-kart" href="oyuncu.html?tur=korku"><b>Gece Yarısı Ürpertisi</b><span>Korku & Psikolojik Gerilim</span></a>
+ <a class="ruh-kart" href="oyuncu.html?atmosfer=rahat"><b>Kahve & Yağmur Molası</b><span>Sakin & Cozy Dünyalar</span></a>
+ <a class="ruh-kart" href="oyuncu.html?atmosfer=piksel"><b>Piksel Nostaljisi</b><span>Retro & Platform Klasikleri</span></a>
+ <a class="ruh-kart" href="oyuncu.html?tur=rpg"><b>Derin Hikâye Arayışı</b><span>RPG & Karakter Odaklı</span></a>
+ </div>
+ </section>
+ <blockquote class="oyun-soz"><p>“Akan suyun sesi içini kararlılıkla dolduruyor.”</p><cite>— Undertale</cite></blockquote>
+
+ <section>
+ <h2>Neden IndieVerse?</h2>
+ <p>Küçük stüdyoların sesi kaybolmasın, oyuncuların görüşü gerçekten işe yarasın diye tasarlandı.</p>
+ <div class="ozellik-izgara">
+ <div class="ozellik"><span class="ozellik-ikon"><svg class="iv-ikon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span><h3>Akıllı Arama</h3><p>“korku prenses” gibi anahtar kelimelerle ad, anahtar kelime ve konuya göre en uygun oyunu bul.</p></div>
+ <div class="ozellik"><span class="ozellik-ikon"><svg class="iv-ikon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><h3>Güvenilir Puanlama</h3><p>Az oyla gelen tek bir 5 yıldız, yüzlerce oyun toplayan oyunun önüne geçmez. Hikâye, görsel, oynanış ve atmosfer ayrı puanlanır.</p></div>
+ <div class="ozellik"><span class="ozellik-ikon"><svg class="iv-ikon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><h3>Doğrudan Geri Bildirim</h3><p>Geliştirici demosunu paylaşır, oyuncular yorumlarını doğrudan ona iletir.</p></div>
+ <div class="ozellik"><span class="ozellik-ikon"><svg class="iv-ikon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Ekip Kur</h3><p>Programcı, müzisyen, çizer: Geliştirici Ağı’nda ilan ver, sohbet et, birlikte üret.</p></div>
+ </div>
+ </section>
+
+ <section class="rol-kapsayici">
+ <article class="rol-kart">
+ <h3>Oyuncuyum</h3>
+ <p>Spesifik türlere, atmosferlere ve derin hikâyelere sahip yeni indie yapımları keşfetmek istiyorum.</p>
+ <ul class="rol-ozellikler">
+ <li>Anahtar kelimeyle arama (örn: "korku prenses")</li>
+ <li>Demolara erişim ve oyunlara ayrıntılı puan verme</li>
+ <li>Geliştiriciye doğrudan geri bildirim gönderme</li>
+ </ul>
+ <a href="oyuncu.html" class="rol-buton">Evreni Keşfet &rarr;</a>
+ </article>
+
+ <article class="rol-kart gelistirici-kart">
+ <h3>Oyun Geliştiricisiyim</h3>
+ <p>Projemi tanıtmak, demo test ettirmek, geri bildirim almak ve başka geliştiricilerle ekip kurmak istiyorum.</p>
+ <ul class="rol-ozellikler">
+ <li>Oyun vitrini: konu, amaç, anahtar kelimeler</li>
+ <li>Puan dağılımı ve kriter ortalamaları</li>
+ <li>Geliştirici sohbeti ve ekip ilanları</li>
+ </ul>
+ <a href="gelistirici.html" class="rol-buton">Oyununu Tanıt &rarr;</a>
+ </article>
+ </section>
+
+ <section>
+ <h2>Nasıl Çalışır?</h2>
+ <p>Üç adımda topluluğun parçası ol.</p>
+ <div class="adimlar">
+ <div class="adim"><span class="adim-no">1</span><h3>Üye ol</h3><p>Balık olarak başla. Hesabın bu tarayıcıda saklanır.</p></div>
+ <div class="adim"><span class="adim-no">2</span><h3>Katıl</h3><p>Oyunları puanla, yorum yap, öneri paylaş, etiketleri takip et.</p></div>
+ <div class="adim"><span class="adim-no">3</span><h3>Evrim geç</h3><p>Puan topladıkça yumurtadan çık, ejderhaya dönüş.</p></div>
+ </div>
+ </section>
+
+ <div class="bento-vitrin">
+ <section>
+ <h2>Öne Çıkan Oyun</h2>
+ <p>Güvenilir puanı en yüksek oyun otomatik olarak burada görünür.</p>
+ <div id="haftaninOyunu" class="vitrin"></div>
+ </section>
+    <section id="ortak-hedef-alani">
+      <h2>Ev Ruhu: Ortak Topluluk Hedefi</h2>
+      <p>Oyuncular ve geliştiriciler birlikte katkı yaptıkça bu haftalık hedef çubuğu dolar.</p>
+      <div id="ortakHedef"></div>
     </section>
+ </div>
 
-    <section>
-      <h2>Neden IndieVerse?</h2>
-      <p>Küçük stüdyoların sesi kaybolmasın, oyuncuların görüşü gerçekten işe yarasın diye tasarlandı.</p>
-      <div class="ozellik-izgara">
-        <div class="ozellik"><span class="ozellik-ikon">🔍</span><h3>Akıllı Arama</h3><p>“korku prenses” gibi anahtar kelimelerle ad, anahtar kelime ve konuya göre en uygun oyunu bul.</p></div>
-        <div class="ozellik"><span class="ozellik-ikon">⭐</span><h3>Güvenilir Puanlama</h3><p>Az oyla gelen tek bir 5 yıldız, yüzlerce oyun toplayan oyunun önüne geçmez. Hikâye, görsel, oynanış ve atmosfer ayrı puanlanır.</p></div>
-        <div class="ozellik"><span class="ozellik-ikon">💬</span><h3>Doğrudan Geri Bildirim</h3><p>Geliştirici demosunu paylaşır, oyuncular yorumlarını doğrudan ona iletir.</p></div>
-        <div class="ozellik"><span class="ozellik-ikon">🤝</span><h3>Ekip Kur</h3><p>Programcı, müzisyen, çizer: Geliştirici Ağı’nda ilan ver, sohbet et, birlikte üret.</p></div>
-      </div>
-    </section>
 
-    <section class="rol-kapsayici">
-      <article class="rol-kart">
-        <h3>🎮 Oyuncuyum</h3>
-        <p>Spesifik türlere, atmosferlere ve derin hikâyelere sahip yeni indie yapımları keşfetmek istiyorum.</p>
-        <ul class="rol-ozellikler">
-          <li>Anahtar kelimeyle arama (örn: "korku prenses")</li>
-          <li>Demolara erişim ve oyunlara ayrıntılı puan verme</li>
-          <li>Geliştiriciye doğrudan geri bildirim gönderme</li>
-        </ul>
-        <a href="oyuncu.html" class="rol-buton">Evreni Keşfet &rarr;</a>
-      </article>
 
-      <article class="rol-kart gelistirici-kart">
-        <h3>🛠️ Oyun Geliştiricisiyim</h3>
-        <p>Projemi tanıtmak, demo test ettirmek, geri bildirim almak ve başka geliştiricilerle ekip kurmak istiyorum.</p>
-        <ul class="rol-ozellikler">
-          <li>Oyun vitrini: konu, amaç, anahtar kelimeler</li>
-          <li>Puan dağılımı ve kriter ortalamaları</li>
-          <li>Geliştirici sohbeti ve ekip ilanları</li>
-        </ul>
-        <a href="gelistirici.html" class="rol-buton">Oyununu Tanıt &rarr;</a>
-      </article>
-    </section>
+ <section id="jam-alani" class="jam-vitrin">
+ <img class="jam-arka" src="img/ejderha-cerceve.jpg" alt="Ejderha ve peri çerçeveli aylık etkinlik vitrini">
+ <div class="jam-ic">
+ <span class="etiket durum">Aylık Indie Jam · Tema: Derin Su</span>
+ <h2>Derin Su Oyun Etkinliği</h2>
+ <p>Kendi bağımsız oyununu geliştirici panelinden yayınla, topluluk oylamasına katıl ve özel ödülleri topla.</p>
+ <div class="jam-meta">
+ <b id="jamSayac">Hesaplanıyor...</b>
+ <span id="jamKatilim" class="puan-bilgi"></span>
+ </div>
+ <a class="buton" href="gelistirici.html">Oyununla Katıl →</a>
+ </div>
+ </section>
 
-    <section>
-      <h2>Nasıl Çalışır?</h2>
-      <p>Üç adımda topluluğun parçası ol.</p>
-      <div class="adimlar">
-        <div class="adim"><span class="adim-no">1</span><h3>Üye ol</h3><p>Balık olarak başla. Hesabın bu tarayıcıda saklanır.</p></div>
-        <div class="adim"><span class="adim-no">2</span><h3>Katıl</h3><p>Oyunları puanla, yorum yap, öneri paylaş, etiketleri takip et.</p></div>
-        <div class="adim"><span class="adim-no">3</span><h3>Evrim geç</h3><p>Puan topladıkça yumurtadan çık, ejderhaya dönüş.</p></div>
-      </div>
-    </section>
+ <section id="yolculuk">
+ <h2>Evrim Yolculuğu</h2>
+ <p>“Yeterince hızlı yüzersen ejderhaya dönüşürsün.” Her puan seni bir sonraki forma yaklaştırır.
+ Her form I, II, III kademelerinden geçer; günlük seri ve farklı aktivite kombolarıyla çarpanını 2×'e kadar yükseltip evrim şartlarını tamamlayarak dönüşürsün.</p>
+ <div id="seviyeIzgara" class="seviye-izgara"></div>
+ </section>
 
-    <section>
-      <h2>Öne Çıkan Oyun</h2>
-      <p>Güvenilir puanı en yüksek oyun otomatik olarak burada görünür.</p>
-      <div id="haftaninOyunu" class="vitrin"></div>
-    </section>
+ <section class="cta">
+ <h2>Yolculuğa hazır mısın?</h2>
+ <p>Hesabını aç, ilk oyununu puanla ve balıktan ejderhaya giden yola çık.</p>
+ <a class="buton" href="uye.html">Hemen Üye Ol</a>
+ </section>
+ </main>
 
-    <section id="yolculuk">
-      <h2>Evrim Yolculuğu</h2>
-      <p>“Yeterince hızlı yüzersen ejderhaya dönüşürsün.” Her puan seni bir sonraki forma yaklaştırır.
-         Her form I, II, III kademelerinden geçer; günlük seri ve farklı aktivite kombolarıyla çarpanını 2×'e kadar yükseltip evrim şartlarını tamamlayarak dönüşürsün.</p>
-      <div id="seviyeIzgara" class="seviye-izgara"></div>
-    </section>
+ <footer>
+ <div class="footer-izgara">
+ <div>
+ <b class="footer-marka">IndieVerse</b>
+ <p>Bağımsız oyunların keşfedildiği, puanlandığı ve birlikte büyütüldüğü topluluk.</p>
+ </div>
+ <div>
+ <b>Keşfet</b>
+ <a href="oyuncu.html">Oyun Keşfet</a>
+ <a href="topluluk.html">Topluluk</a>
+ <a href="index.html#yolculuk">Evrim Yolculuğu</a>
+ </div>
+ <div>
+ <b>Geliştiriciler</b>
+ <a href="gelistirici.html">Geliştirici Paneli</a>
+ <a href="ag.html">Geliştirici Ağı</a>
+ <a href="uye.html">Üye Ol</a>
+ </div>
+ </div>
+ <p class="footer-alt">&copy; 2026 IndieVerse &middot; Ağ Tabanlı Programlama Projesi &middot; Yeterince hızlı yüzersen ejderhaya dönüşürsün </p>
+ </footer>
 
-    <section class="cta">
-      <h2>Yolculuğa hazır mısın?</h2>
-      <p>Hesabını aç, ilk oyununu puanla ve balıktan ejderhaya giden yola çık.</p>
-      <a class="buton" href="uye.html">🐟 Hemen Üye Ol</a>
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-izgara">
-      <div>
-        <b class="footer-marka">IndieVerse</b>
-        <p>Bağımsız oyunların keşfedildiği, puanlandığı ve birlikte büyütüldüğü topluluk.</p>
-      </div>
-      <div>
-        <b>Keşfet</b>
-        <a href="oyuncu.html">Oyun Keşfet</a>
-        <a href="topluluk.html">Topluluk</a>
-        <a href="index.html#yolculuk">Evrim Yolculuğu</a>
-      </div>
-      <div>
-        <b>Geliştiriciler</b>
-        <a href="gelistirici.html">Geliştirici Paneli</a>
-        <a href="ag.html">Geliştirici Ağı</a>
-        <a href="uye.html">Üye Ol</a>
-      </div>
-    </div>
-    <p class="footer-alt">&copy; 2026 IndieVerse &middot; Ağ Tabanlı Programlama Projesi &middot; Yeterince hızlı yüzersen ejderhaya dönüşürsün 🐉</p>
-  </footer>
-
-  <script src="js/ortak.js"></script>
-  <script src="js/ana.js"></script>
-  <script src="js/efekt.js"></script>
-  <script src="js/peri.js"></script>
+ <script src="js/ikon.js?v=140"></script>
+ <script src="js/ortak.js?v=140"></script>
+  <script src="js/api.js?v=140"></script>
+ <script src="js/ana.js?v=140"></script>
+ <script src="js/efekt.js?v=140"></script>
+ <script src="js/pro.js?v=140"></script>
+ <script src="js/peri.js?v=140"></script>
 </body>
 </html>

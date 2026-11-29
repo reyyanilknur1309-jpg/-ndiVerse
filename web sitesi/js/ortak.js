@@ -1,3 +1,4 @@
+const _I = (ad, b = 15) => (typeof IVIkon === "function" ? IVIkon(ad, b) : "");
 /* ================= IndieVerse - Ortak Fonksiyonlar (v3) ================= */
 const IV = {
   ANAHTAR: "indieverse_oyunlar",
@@ -160,62 +161,156 @@ const IV = {
   ornekOyunlar() {
     return [
       {
-        id: "g1", studyo: "Gölge Atölyesi", ad: "Kayıp Prenses", tur: "korku", atmosfer: "psikolojik",
-        platformlar: ["pc"], asama: "demo", anahtar: ["prenses", "saray", "korku", "lanet", "bulmaca"],
-        amac: "Klasik masalı korku hikâyesine çevirmek",
-        aciklama: "Lanetli bir sarayda kaybolan prensesi ararken saray her gece biraz daha değişir.",
-        demo: "", beta: true, benim: false,
-        oylar: { a1: 5, a2: 4, a3: 5 },
-        detaylar: {
-          a1: { hikaye: 5, gorsel: 4, oynanis: 4, atmosfer: 5 },
-          a2: { hikaye: 4, gorsel: 4, oynanis: 3, atmosfer: 5 }
-        },
-        yorumlar: [{ kisi: "Deniz", metin: "Atmosfer harika, müzikler ürpertici!" }]
+        id: "indie_hk",
+        studyo: "Team Cherry",
+        ad: "Hollow Knight",
+        tur: "platform",
+        atmosfer: "psikolojik",
+        platformlar: ["pc", "konsol"],
+        asama: "tam",
+        anahtar: ["metroidvania", "keşif", "karanlık", "elle-çizim", "boss", "böcek", "yeraltı", "zor", "platform", "aksiyon"],
+        amac: "Unutulmuş yeraltı krallığı Hallownest'in sırlarını keşfetmek",
+        aciklama: "Elle çizilmiş 2B dünyası, akıcı dövüş mekanikleri ve melankolik müzikleriyle bağımsız metroidvania türünün başyapıtlarından biri.",
+        demo: "https://www.hollowknight.com/",
+        kapak: "",
+        beta: true,
+        benim: false,
+        oylar: {},
+        detaylar: {},
+        yorumlar: []
       },
       {
-        id: "g2", studyo: "Piksel Çiftlik", ad: "Yıldız Çiftliği", tur: "strateji", atmosfer: "rahat",
-        platformlar: ["pc", "mobil"], asama: "gelistirme", anahtar: ["uzay", "çiftlik", "cozy", "bitki"],
-        amac: "Uzayda huzurlu bir çiftlik yönetimi sunmak",
-        aciklama: "Küçük bir gezegende bitki yetiştir, uzaylı komşularla ticaret yap.",
-        demo: "", beta: true, benim: false,
-        oylar: { a1: 4, a2: 4 }, detaylar: {}, yorumlar: []
+        id: "indie_sv",
+        studyo: "ConcernedApe",
+        ad: "Stardew Valley",
+        tur: "strateji",
+        atmosfer: "rahat",
+        platformlar: ["pc", "konsol", "mobil"],
+        asama: "tam",
+        anahtar: ["çiftlik", "cozy", "sakin", "kasaba", "piksel", "rahatlatıcı", "balıkçılık", "maden", "simülasyon", "huzurlu"],
+        amac: "Büyükbabandan kalan eski çiftliği canlandırıp huzurlu bir hayat kurmak",
+        aciklama: "Tek bir geliştirici tarafından yapılan, ekin ekip kasaba halkıyla dostluk kurabileceğin sıcak ve rahatlatıcı bir köy yaşamı deneyimi.",
+        demo: "https://www.stardewvalley.net/",
+        kapak: "",
+        beta: true,
+        benim: false,
+        oylar: {},
+        detaylar: {},
+        yorumlar: []
       },
       {
-        id: "g3", studyo: "Neon Dedektif", ad: "Gece Vardiyası", tur: "bulmaca", atmosfer: "piksel",
-        platformlar: ["pc", "konsol"], asama: "tam", anahtar: ["dedektif", "piksel", "gizem", "cinayet"],
-        amac: "Retro estetikle zekice bir cinayet çözme deneyimi",
-        aciklama: "Yağmurlu bir şehirde ipuçlarını birleştirip şüphelileri sorgula.",
-        demo: "", beta: false, benim: false,
-        oylar: { a1: 5, a2: 5, a3: 4, a4: 5 },
-        detaylar: {
-          a1: { hikaye: 5, gorsel: 4, oynanis: 5, atmosfer: 4 },
-          a2: { hikaye: 5, gorsel: 5, oynanis: 4, atmosfer: 4 }
-        },
-        yorumlar: [{ kisi: "Mert", metin: "Hikâye çok sürükleyici." }]
+        id: "indie_ut",
+        studyo: "Toby Fox",
+        ad: "Undertale",
+        tur: "rpg",
+        atmosfer: "piksel",
+        platformlar: ["pc", "konsol"],
+        asama: "tam",
+        anahtar: ["hikâye", "seçim", "müzik", "piksel", "kararlılık", "duygusal", "mizah", "rpg", "retro", "canavar"],
+        amac: "Kimseyi incitmek zorunda olmadığın özgün bir yeraltı hikâyesini yaşamak",
+        aciklama: "Her seçiminin dünyayı ve karakterleri etkilediği, mizahı, unutulmaz müzikleri ve duygusal hikâyesiyle kült olmuş bağımsız RPG.",
+        demo: "https://undertale.com/",
+        kapak: "",
+        beta: true,
+        benim: false,
+        oylar: {},
+        detaylar: {},
+        yorumlar: []
       },
       {
-        id: "g4", studyo: "Mavi Ejder Oyunları", ad: "Ejderha Yolu", tur: "rpg", atmosfer: "hepsi",
-        platformlar: ["pc", "konsol", "mobil"], asama: "demo", anahtar: ["ejderha", "balık", "macera", "rpg"],
-        amac: "Yeterince hızlı yüzen balığın ejderhaya dönüşmesini anlatmak",
-        aciklama: "Küçük bir balıkla başla, hızlandıkça evrim geçir ve gökyüzüne yüksel.",
-        demo: "", beta: true, benim: false,
-        oylar: { a1: 4, a2: 5 }, detaylar: {}, yorumlar: []
+        id: "indie_hd",
+        studyo: "Supergiant Games",
+        ad: "Hades",
+        tur: "rpg",
+        atmosfer: "psikolojik",
+        platformlar: ["pc", "konsol", "mobil"],
+        asama: "tam",
+        anahtar: ["roguelike", "mitoloji", "aksiyon", "hikâye", "hızlı", "yunan", "yeraltı", "savaş", "kaçış", "boss"],
+        amac: "Yeraltı dünyasından kaçmaya çalışırken her denemede güçlenmek",
+        aciklama: "Yunan mitolojisini hızlı aksiyon ve her başarısızlıkta derinleşen diyaloglarla birleştiren ödüllü bağımsız roguelike.",
+        demo: "https://www.supergiantgames.com/games/hades/",
+        kapak: "",
+        beta: true,
+        benim: false,
+        oylar: {},
+        detaylar: {},
+        yorumlar: []
       },
       {
-        id: "g5", studyo: "Taş Duvar", ad: "Son Sığınak", tur: "hayatta-kalma", atmosfer: "psikolojik",
-        platformlar: ["pc"], asama: "gelistirme", anahtar: ["hayatta kalma", "kış", "sığınak", "korku"],
-        amac: "Kıt kaynaklarla zor kararlar aldırmak",
-        aciklama: "Kar fırtınasında bir grup insanı hayatta tutmaya çalış.",
-        demo: "", beta: true, benim: false,
-        oylar: { a1: 3, a2: 4 }, detaylar: {}, yorumlar: []
+        id: "indie_ow",
+        studyo: "Mobius Digital",
+        ad: "Outer Wilds",
+        tur: "bulmaca",
+        atmosfer: "hepsi",
+        platformlar: ["pc", "konsol"],
+        asama: "tam",
+        anahtar: ["uzay", "gizem", "zaman-döngüsü", "keşif", "bilimkurgu", "gezegen", "bulmaca", "macera", "güneş", "arkeoloji"],
+        amac: "22 dakikalık zaman döngüsüne sıkışmış bir güneş sisteminin sırrını çözmek",
+        aciklama: "Sadece merakının ve keşfettiğin bilgilerin seni ilerlettiği, her gezegenin zamanla değiştiği eşsiz bir uzay gizemi.",
+        demo: "https://www.mobiusdigitalgames.com/outer-wilds.html",
+        kapak: "",
+        beta: true,
+        benim: false,
+        oylar: {},
+        detaylar: {},
+        yorumlar: []
       },
       {
-        id: "g6", studyo: "Zıpla Stüdyo", ad: "Bulut Atlayıcı", tur: "platform", atmosfer: "rahat",
-        platformlar: ["mobil", "pc"], asama: "tam", anahtar: ["platform", "bulut", "sevimli", "metroidvania"],
-        amac: "Kısa ve keyifli bir platform macerası",
-        aciklama: "Bulutların arasında zıpla, gizli alanları keşfet.",
-        demo: "", beta: false, benim: false,
-        oylar: { a1: 4, a2: 4, a3: 5 }, detaylar: {}, yorumlar: []
+        id: "indie_cl",
+        studyo: "Maddy Makes Games",
+        ad: "Celeste",
+        tur: "platform",
+        atmosfer: "piksel",
+        platformlar: ["pc", "konsol"],
+        asama: "tam",
+        anahtar: ["tırmanış", "piksel", "platform", "müzik", "azim", "dağ", "zor", "hikâye", "retro", "hızlı"],
+        amac: "Madeline ile Celeste Dağı'nın zirvesine ulaşmak",
+        aciklama: "Hassas kontrolleri, anında yeniden deneme akışı ve vazgeçmemeyi anlatan samimi hikâyesiyle modern piksel platform klasiği.",
+        demo: "https://store.steampowered.com/app/504230/Celeste/",
+        kapak: "",
+        beta: true,
+        benim: false,
+        oylar: {},
+        detaylar: {},
+        yorumlar: []
+      },
+      {
+        id: "indie_lm",
+        studyo: "Playdead",
+        ad: "LIMBO",
+        tur: "korku",
+        atmosfer: "psikolojik",
+        platformlar: ["pc", "konsol", "mobil"],
+        asama: "tam",
+        anahtar: ["korku", "karanlık", "bulmaca", "atmosfer", "monokrom", "gölge", "gerilim", "ürpertici", "siyah-beyaz", "kısa"],
+        amac: "Karanlık ve tekinsiz bir dünyada kayıp kız kardeşini aramak",
+        aciklama: "Siyah-beyaz gölge sanatı, ürpertici sessizliği ve zekice fizik bulmacalarıyla bağımsız korku-atmosfer türünün öncülerinden.",
+        demo: "https://playdead.com/games/limbo/",
+        kapak: "",
+        beta: true,
+        benim: false,
+        oylar: {},
+        detaylar: {},
+        yorumlar: []
+      },
+      {
+        id: "indie_ds",
+        studyo: "Klei Entertainment",
+        ad: "Don't Starve",
+        tur: "hayatta-kalma",
+        atmosfer: "psikolojik",
+        platformlar: ["pc", "konsol", "mobil"],
+        asama: "tam",
+        anahtar: ["hayatta-kalma", "gotik", "üretim", "keşif", "karanlık", "gece", "kamp", "zor", "bilim", "büyü"],
+        amac: "Bilim ve büyünün karıştığı vahşi dünyada geceye karşı hayatta kalmak",
+        aciklama: "Gotik çizim tarzı, sert mevsim döngüleri ve elinden tutmayan keşif yapısıyla bağımsız hayatta kalma türünün kült ismi.",
+        demo: "https://www.klei.com/games/dont-starve",
+        kapak: "",
+        beta: true,
+        benim: false,
+        oylar: {},
+        detaylar: {},
+        yorumlar: []
       }
     ];
   },
@@ -271,6 +366,127 @@ const IV = {
     return sonuc;
   },
 
+  
+  /* ---------- Otomatik Tematik Oyun Kapağı (ekstra resim gerekmez) ---------- */
+  kapakHtml(o) {
+    const tema = {
+      korku:           { c1: "#1a0b2e", c2: "#3b0d3c", c3: "#ff4d79", ikon: "ates" },
+      rpg:             { c1: "#0a1c4a", c2: "#1e3a8a", c3: "#4cc9ff", ikon: "kalkan" },
+      platform:        { c1: "#092647", c2: "#0f766e", c3: "#5eead4", ikon: "dalga" },
+      bulmaca:         { c1: "#16133a", c2: "#312e81", c3: "#a78bfa", ikon: "arama" },
+      strateji:        { c1: "#0c2238", c2: "#155e75", c3: "#ffd23f", ikon: "hedef" },
+      "hayatta-kalma": { c1: "#101c2c", c2: "#1e3a4c", c3: "#93c5fd", ikon: "pusula" }
+    }[o.tur] || { c1: "#0b1945", c2: "#1d4ed8", c3: "#4cc9ff", ikon: "oyun" };
+
+    const turAd = this.temiz(this.turler[o.tur] || o.tur);
+    if (o.kapak) {
+      return '<div class="oyun-kapak">' +
+        '<img src="' + this.temiz(o.kapak) + '" alt="' + this.temiz(o.ad) + ' kapak görseli" loading="lazy">' +
+        '<span class="kapak-etiket">' + _I(tema.ikon, 13) + " " + turAd + "</span></div>";
+    }
+    return '<div class="oyun-kapak tematik" style="--k1:' + tema.c1 + ';--k2:' + tema.c2 + ';--k3:' + tema.c3 + '">' +
+      '<svg class="kapak-svg" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">' +
+        '<defs><radialGradient id="rg_' + this.temiz(o.id) + '" cx="78%" cy="22%" r="70%">' +
+          '<stop offset="0%" stop-color="' + tema.c3 + '" stop-opacity="0.45"/>' +
+          '<stop offset="100%" stop-color="' + tema.c1 + '" stop-opacity="0"/>' +
+        '</radialGradient></defs>' +
+        '<rect width="320" height="120" fill="url(#rg_' + this.temiz(o.id) + ')"/>' +
+        '<path d="M0,92 Q80,62 160,86 T320,76 L320,120 L0,120 Z" fill="' + tema.c3 + '" fill-opacity="0.14"/>' +
+        '<circle cx="48" cy="30" r="1.5" fill="#fff" opacity="0.7"/>' +
+        '<circle cx="112" cy="18" r="1.2" fill="#fff" opacity="0.5"/>' +
+        '<circle cx="268" cy="36" r="1.8" fill="#fff" opacity="0.8"/>' +
+      '</svg>' +
+      '<span class="kapak-ikon" aria-hidden="true">' + _I(tema.ikon, 40) + '</span>' +
+      '<span class="kapak-etiket">' + turAd + '</span>' +
+    '</div>';
+  },
+
+  /* ---------- Saf SVG 4-Kriter Radar Grafiği ---------- */
+  radarSvg(oyun) {
+    const kort = this.kriterOrtalamalari(oyun);
+    const eksenler = [
+      { id: "hikaye",   ad: "Hikâye",   dx: 0,  dy: -1, tx: 100, ty: 14, anchor: "middle" },
+      { id: "gorsel",   ad: "Görsel",   dx: 1,  dy: 0,  tx: 192, ty: 104, anchor: "end" },
+      { id: "oynanis",  ad: "Oynanış",  dx: 0,  dy: 1,  tx: 100, ty: 195, anchor: "middle" },
+      { id: "atmosfer", ad: "Atmosfer", dx: -1, dy: 0,  tx: 8,   ty: 104, anchor: "start" }
+    ];
+    const cx = 100, cy = 100, R = 64;
+    const varMi = eksenler.some(e => kort[e.id].adet > 0);
+    const halkalar = [0.25, 0.5, 0.75, 1].map(k => {
+      const r = R * k;
+      return `<polygon points="${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}" fill="none" stroke="rgba(120,180,255,0.22)" stroke-width="1"/>`;
+    }).join("");
+    const cizgiler = `<line x1="${cx}" y1="${cy - R}" x2="${cx}" y2="${cy + R}" stroke="rgba(120,180,255,0.22)"/>` +
+      `<line x1="${cx - R}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="rgba(120,180,255,0.22)"/>`;
+
+    const noktalar = eksenler.map(e => {
+      const v = kort[e.id].ort || 0;
+      const oran = varMi ? Math.max(0.08, v / 5) : 0.1;
+      return [cx + e.dx * R * oran, cy + e.dy * R * oran, v];
+    });
+    const poly = noktalar.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+    const daireler = noktalar.map(p =>
+      `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="#4cc9ff"/>`
+    ).join("");
+    const etiketler = eksenler.map(e => {
+      const v = kort[e.id];
+      return `<text x="${e.tx}" y="${e.ty}" text-anchor="${e.anchor}" fill="#cfe0ff" font-size="10.5" font-weight="600">${e.ad}${v.adet ? " (" + v.ort.toFixed(1) + ")" : ""}</text>`;
+    }).join("");
+
+    return '<div class="radar-kutu">' +
+      '<svg viewBox="0 0 200 206" class="radar-svg" role="img" aria-label="4 kriter puan radar grafiği">' +
+        halkalar + cizgiler +
+        (varMi ? `<polygon points="${poly}" fill="rgba(76,201,255,0.26)" stroke="#4cc9ff" stroke-width="2"/>${daireler}` : "") +
+        etiketler +
+      '</svg>' +
+      (!varMi ? '<small class="puan-bilgi">Henüz kriter puanı yok; aşağıdan puan verince grafik canlanır.</small>' : "") +
+    '</div>';
+  },
+
+  
+  /* ---------- İki Oyunu Üst Üste Kıyaslayan Çift SVG Radar Grafiği ---------- */
+  ciftRadarSvg(o1, o2) {
+    const k1 = this.kriterOrtalamalari(o1);
+    const k2 = this.kriterOrtalamalari(o2);
+    const eksenler = [
+      { id: "hikaye",   ad: "Hikâye",   dx: 0,  dy: -1, tx: 110, ty: 15,  anchor: "middle" },
+      { id: "gorsel",   ad: "Görsel",   dx: 1,  dy: 0,  tx: 214, ty: 114, anchor: "end" },
+      { id: "oynanis",  ad: "Oynanış",  dx: 0,  dy: 1,  tx: 110, ty: 216, anchor: "middle" },
+      { id: "atmosfer", ad: "Atmosfer", dx: -1, dy: 0,  tx: 6,   ty: 114, anchor: "start" }
+    ];
+    const cx = 110, cy = 110, R = 70;
+    const halkalar = [0.25, 0.5, 0.75, 1].map(k => {
+      const r = R * k;
+      return `<polygon points="${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}" fill="none" stroke="rgba(120,180,255,0.22)" stroke-width="1"/>`;
+    }).join("");
+    const cizgiler = `<line x1="${cx}" y1="${cy - R}" x2="${cx}" y2="${cy + R}" stroke="rgba(120,180,255,0.22)"/>` +
+      `<line x1="${cx - R}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="rgba(120,180,255,0.22)"/>`;
+
+    function poligon(kort, renk, dolgu) {
+      const pts = eksenler.map(e => {
+        const oran = Math.max(0.08, (kort[e.id].ort || 0) / 5);
+        return (cx + e.dx * R * oran).toFixed(1) + "," + (cy + e.dy * R * oran).toFixed(1);
+      }).join(" ");
+      return `<polygon points="${pts}" fill="${dolgu}" stroke="${renk}" stroke-width="2.2"/>`;
+    }
+    const etiketler = eksenler.map(e =>
+      `<text x="${e.tx}" y="${e.ty}" text-anchor="${e.anchor}" fill="#cfe0ff" font-size="11" font-weight="600">${e.ad}</text>`
+    ).join("");
+
+    return '<div class="radar-kutu">' +
+      '<svg viewBox="0 0 220 226" class="radar-svg" style="max-width:260px;" role="img" aria-label="İkili oyun karşılaştırma radar grafiği">' +
+        halkalar + cizgiler +
+        poligon(k1, "#4cc9ff", "rgba(76,201,255,0.24)") +
+        poligon(k2, "#a78bfa", "rgba(167,139,250,0.24)") +
+        etiketler +
+      '</svg>' +
+      '<div class="radar-lejant">' +
+        '<span class="lejant-1">' + this.temiz(o1.ad) + '</span>' +
+        '<span class="lejant-2">' + this.temiz(o2.ad) + '</span>' +
+      '</div>' +
+    '</div>';
+  },
+
   /* ---------- Kart HTML'i ---------- */
   kartHtml(o, secenek = {}) {
     const kim = this.kimlikAnahtari();
@@ -293,7 +509,7 @@ const IV = {
     };
 
     const etiketler = [
-      favori ? `<span class="etiket durum">🏆 Topluluk Favorisi</span>` : "",
+      favori ? `<span class="etiket durum">${_I("kupa", 13)} Topluluk Favorisi</span>` : "",
       `<span class="etiket">${this.temiz(this.turler[o.tur] || o.tur)}</span>`,
       `<span class="etiket">${this.temiz(this.atmosferler[o.atmosfer] || o.atmosfer)}</span>`,
       `<span class="etiket durum">${this.temiz(this.asamalar[o.asama] || o.asama)}</span>`,
@@ -337,8 +553,9 @@ const IV = {
       ).join("");
 
     const puanDetay = `
-      <details class="geri-bildirim">
-        <summary>⭐ Puan detayları</summary>
+      <details class="geri-bildirim" ${secenek.detaySayfa ? "open" : ""}>
+        <summary>${_I("yildiz", 14)} Puan detayları</summary>
+        ${this.radarSvg(o)}
         ${dagHtml}
         <p class="puan-bilgi" style="margin-top:12px;">Kriterlere göre:</p>
         ${kriterHtml}
@@ -348,12 +565,12 @@ const IV = {
       </details>`;
 
     const yorumlar = (o.yorumlar || []).map(y =>
-      `<div class="yorum"><b>${this.temiz(y.kisi)}:</b> ${this.temiz(y.metin)}</div>`).join("")
+      `<div class="yorum"><b>${this.temiz(y.kisi)}:</b> ${IV.spoilerHtml ? IV.spoilerHtml(this.temiz(y.metin)) : this.temiz(y.metin)}</div>`).join("")
       || `<div class="yorum">Henüz geri bildirim yok.</div>`;
 
     let demo = "";
     if (o.demo) {
-      demo = `<a class="buton" href="${this.temiz(o.demo)}" target="_blank" rel="noopener">🎮 Demoyu Aç</a>`;
+      demo = `<a class="buton" href="${this.temiz(o.demo)}" target="_blank" rel="noopener">${_I("oyun", 15)} Demoyu Aç</a>`;
     }
 
     let yorumFormu = "";
@@ -361,20 +578,31 @@ const IV = {
       yorumFormu = `
         <form class="yorumFormu">
           <p><input type="text" name="kisi" placeholder="Adın" required maxlength="30" value="${this.temiz(oturumAd || "")}" ${oturumAd ? "readonly" : ""}></p>
-          <p><input type="text" name="metin" placeholder="Geri bildirimin... (50+ karakter ekstra Kritik XP verir)" required maxlength="250"></p>
+          <p><input type="text" name="metin" placeholder="Geri bildirimin... (50+ karakter ekstra Kritik XP, ||spoiler|| destekli)" required maxlength="300"></p>
+          <details class="hizli-izlenim">
+            <summary>3 Satırlık Hızlı İlk İzlenim Şablonu</summary>
+            <div class="izlenim-alan">
+              <input type="text" name="izAn" placeholder="En sevdiğim an..." maxlength="90">
+              <input type="text" name="izOneri" placeholder="Geliştiriciye 1 önerim..." maxlength="90">
+              <input type="text" name="izTek" placeholder="Tek kelimeyle bu oyun..." maxlength="30">
+              <button type="button" class="ikincil mini" data-izlenim-doldur="1">Yoruma Aktar</button>
+            </div>
+          </details>
           <button type="submit" class="ikincil">Gönder</button>
         </form>`;
     } else if (!o.beta) {
       yorumFormu = `<p class="puan-bilgi">Bu geliştirici geri bildirim kabul etmiyor.</p>`;
     }
 
-    const sil = secenek.sil ? `<button type="button" class="ikincil" data-sil="${o.id}">🗑️ Sil</button>` : "";
+    const sil = secenek.sil ? `<button type="button" class="ikincil" data-sil="${o.id}">${_I("sil", 14)} Sil</button>` : "";
     const detayLink = secenek.detaySayfa
       ? this.temiz(o.ad)
       : `<a class="oyun-baslik-link" href="oyun.html?id=${encodeURIComponent(o.id)}">${this.temiz(o.ad)}</a>`;
 
+    const kapak = this.kapakHtml(o);
     return `
       <article class="oyun-kart" data-id="${o.id}">
+        ${kapak}
         <h3>${detayLink}</h3>
         <div class="studyo">${this.temiz(o.studyo)}</div>
         <div class="etiketler">${etiketler}</div>
@@ -385,10 +613,18 @@ const IV = {
           <div class="puan-ort">${ortSatir}</div>
           ${seninSatir}
         </div>
+        ${this.vibeHtml ? this.vibeHtml(o.id) : ""}
+        <div class="raf-satir">
+          <label class="puan-bilgi" for="raf_${o.id}">${_I("liste", 13)} Raf:</label>
+          <select id="raf_${o.id}" class="raf-sec" data-raf="${o.id}">
+            <option value="">Seçilmedi</option>
+            ${Object.entries(this.RAF_ETIKET || {}).map(([k, v]) => `<option value="${k}" ${(this.rafGetir && this.rafGetir()[o.id] === k) ? "selected" : ""}>${v}</option>`).join("")}
+          </select>
+        </div>
         ${demo}
         ${puanDetay}
         <details class="geri-bildirim">
-          <summary>💬 Geri bildirimler (${(o.yorumlar || []).length})</summary>
+          <summary>${_I("sohbet", 14)} Geri bildirimler (${(o.yorumlar || []).length})</summary>
           ${yorumlar}
           ${yorumFormu}
         </details>
@@ -513,34 +749,26 @@ const IV = {
   };
 
   IV.XP_ETIKET = {
-    paylasim:  ["📝", "Topluluk paylaşımı"],
-    puan:      ["⭐", "Oyun puanlama"],
-    kriter:    ["🎯", "4 Kriter Kritik XP"],
-    yorum:     ["💬", "Yorum"],
-    uzunYorum: ["✨", "Detaylı inceleme bonusu"],
-    begeni:    ["❤️", "Tepki aldın"],
-    oyun:      ["🚀", "Oyun yayınlama"],
-    ilan:      ["📌", "Ekip ilanı"],
-    giris:     ["🌊", "Günlük giriş"],
-    seri:      ["🔥", "7 günlük seri bonusu"],
-    gorev:     ["✅", "Görev ödülü"],
-    favori:    ["🤍", "Favori ekleme"],
-    eski:      ["📦", "Önceki puanların"],
-    test:      ["🧪", "Test XP"]
+    paylasim:  [_I("kalem", 14), "Topluluk paylaşımı"],
+    puan:      [_I("yildiz", 14), "Oyun puanlama"],
+    kriter:    [_I("hedef", 14), "4 Kriter Kritik XP"],
+    yorum:     [_I("sohbet", 14), "Yorum"],
+    uzunYorum: [_I("parilti", 14), "Detaylı inceleme bonusu"],
+    begeni:    [_I("kalp", 14), "Tepki aldın"],
+    oyun:      [_I("roket", 14), "Oyun yayınlama"],
+    ilan:      [_I("sabit", 14), "Ekip ilanı"],
+    giris:     [_I("dalga", 14), "Günlük giriş"],
+    seri:      [_I("ates", 14), "7 günlük seri bonusu"],
+    gorev:     [_I("onay", 14), "Görev ödülü"],
+    favori:    [_I("kalp", 14), "Favori ekleme"],
+    eski:      [_I("rozet", 14), "Önceki puanların"],
+    test:      [_I("simsek", 14), "Test XP"]
   };
 
   const KOMBO_TURLER = new Set(["paylasim", "puan", "kriter", "yorum", "favori", "tepki", "oyun", "ilan"]);
 
   /* Demo kullanıcılar */
-  const ORNEKLER = [
-    { ad: "Mavi Ejder Oyunları", xp: 195, hafta: 46 },
-    { ad: "Gölge Atölyesi", xp: 142, hafta: 34 },
-    { ad: "Deniz", xp: 94, hafta: 28 },
-    { ad: "Neon Dedektif", xp: 76, hafta: 22 },
-    { ad: "Mert", xp: 52, hafta: 18 },
-    { ad: "Elif", xp: 34, hafta: 14 },
-    { ad: "Cem", xp: 19, hafta: 9 }
-  ];
+  const ORNEKLER = [];
   const ornekBul = ad => ORNEKLER.find(o => IV.kucuk(o.ad) === IV.kucuk(ad));
 
   const GOREVLER = [
@@ -664,9 +892,9 @@ const IV = {
       puanlar[dal] = (puanlar[dal] || 0) + (x.m || 0);
     });
     const tanim = [
-      { id: "kasif", ad: "Kâşif", ikon: "🧭", renk: "#4cc9ff", aciklama: "Puanlama, 4 kriter ve favoriler" },
-      { id: "topluluk", ad: "Topluluk", ikon: "🗣️", renk: "#9d8bff", aciklama: "Paylaşım, yorum ve tepkiler" },
-      { id: "uretici", ad: "Üretici & Seri", ikon: "🛠️", renk: "#5eead4", aciklama: "Oyun/ilan, görevler ve seri" }
+      { id: "kasif", ad: "Kâşif", ikon: _I("pusula", 15), renk: "#4cc9ff", aciklama: "Puanlama, 4 kriter ve favoriler" },
+      { id: "topluluk", ad: "Topluluk", ikon: _I("sohbet", 15), renk: "#9d8bff", aciklama: "Paylaşım, yorum ve tepkiler" },
+      { id: "uretici", ad: "Üretici & Seri", ikon: _I("arac", 15), renk: "#5eead4", aciklama: "Oyun/ilan, görevler ve seri" }
     ];
     return tanim.map(t => {
       const xp = puanlar[t.id] || 0;
@@ -697,7 +925,7 @@ const IV = {
     const ben = IV.oturum();
     const benMi = ben && IV.kucuk(ben) === IV.kucuk(kullanici);
     if (benMi && kazanc > 0 && tur !== "gorev") {
-      const e = IV.XP_ETIKET[tur] || ["✨", tur];
+      const e = IV.XP_ETIKET[tur] || ["", tur];
       const cYazi = carpan > 1 ? " · ×" + carpan : "";
       IV.bildir("<b>+" + kazanc + " XP" + cYazi + "</b><span>" + IV.temiz(e[1]) + "</span>", "xp");
     }
@@ -766,9 +994,9 @@ const IV = {
     const c = o.carpan;
 
     const carpanEtiketleri = [];
-    if (c.seriCarpan > 1) carpanEtiketleri.push('<span class="xp-chip seri">🔥 ×' + c.seriCarpan + ' Seri</span>');
-    if (c.komboCarpan > 1) carpanEtiketleri.push('<span class="xp-chip kombo">⚡ ×' + c.komboCarpan + ' Kombo (' + c.bugunCesit + ' tür)</span>');
-    if (!carpanEtiketleri.length) carpanEtiketleri.push('<span class="xp-chip">⚡ ×1.0 · Farklı eylemlerle kombo aç</span>');
+    if (c.seriCarpan > 1) carpanEtiketleri.push('<span class="xp-chip seri">Seri ×' + c.seriCarpan + ' Seri</span>');
+    if (c.komboCarpan > 1) carpanEtiketleri.push('<span class="xp-chip kombo">Kombo ×' + c.komboCarpan + ' Kombo (' + c.bugunCesit + ' tür)</span>');
+    if (!carpanEtiketleri.length) carpanEtiketleri.push('<span class="xp-chip">Kombo ×1.0 · Farklı eylemlerle kombo aç</span>');
 
     const kademeDurum = o.sonraki
       ? '<div class="xp-kademeler">' +
@@ -781,13 +1009,13 @@ const IV = {
     const sonrakiRozet = o.sonraki
       ? '<img class="xp-hedef-rozet' + (o.kilitliSart ? " kilit-uyari" : "") + '" src="' + IV.rozetUrl(o.sonraki, true) +
         '" alt="' + IV.temiz(o.sonraki.ad) + '" title="Sonraki form: ' + IV.temiz(o.sonraki.ad) + '">'
-      : '<span class="xp-zirve-ikon" title="En üst seviye">👑</span>';
+      : '<span class="xp-zirve-ikon" title="En üst seviye">★</span>';
 
     const sartSatiri = o.sonraki && o.sartMetin
       ? '<div class="xp-sart ' + (o.sartTamam ? "tamam" : o.kilitliSart ? "bekliyor" : "") + '">' +
           (o.sartTamam
-            ? '<span>✅ Evrim şartı tamamlandı: ' + IV.temiz(o.sartMetin) + '</span>'
-            : '<span>' + (o.kilitliSart ? "⚡ XP doldu! Evrim için son şart: " : "🔒 Evrim şartı: ") + '<b>' + IV.temiz(o.sartMetin) + '</b></span>') +
+            ? '<span>Evrim şartı tamamlandı: ' + IV.temiz(o.sartMetin) + '</span>'
+            : '<span>' + (o.kilitliSart ? "XP doldu! Evrim için son şart: " : "Evrim şartı: ") + '<b>' + IV.temiz(o.sartMetin) + '</b></span>') +
         '</div>'
       : "";
 
@@ -825,7 +1053,7 @@ const IV = {
           ? (o.kilitliSart
               ? '<b>XP tamam!</b> ' + IV.temiz(o.sonraki.ad) + ' için aşağıdaki şartı tamamla'
               : '<b>' + o.kalan + ' XP</b> sonra ' + IV.temiz(o.sonraki.ad))
-          : 'En üst formdasın! 🎉') + '</span>' +
+          : 'En üst formdasın!') + '</span>' +
         '<span><b>' + o.puan + '</b>' + (o.sonraki ? ' / ' + o.sonraki.esik : '') + ' XP (%' + o.yuzde + ')</span>' +
       '</div>' +
       sartSatiri +
@@ -886,7 +1114,7 @@ const IV = {
     IV.gunlukGorevler(kullanici).forEach(g => {
       if (!g.tamam) return;
       if (IV.xpEkle(kullanici, "gorev", bugun + ":" + g.id) > 0 && ben && IV.kucuk(ben) === IV.kucuk(kullanici)) {
-        IV.bildir("<b>✅ Görev tamamlandı · +" + KURAL.gorev.xp + " XP</b><span>" + IV.temiz(g.ad) + "</span>", "xp");
+        IV.bildir("<b>Görev tamamlandı · +" + KURAL.gorev.xp + " XP</b><span>" + IV.temiz(g.ad) + "</span>", "xp");
       }
     });
   }
@@ -913,18 +1141,18 @@ const IV = {
       return d;
     },
     liste: [
-      { id: "ilk-adim", ad: "İlk Adım", ikon: "👣", aciklama: "İlk paylaşımını yap.", hedef: 1, deger: d => d.paylasim },
-      { id: "elestirmen", ad: "Eleştirmen", ikon: "⭐", aciklama: "5 oyunu puanla.", hedef: 5, deger: d => d.puanlanan },
-      { id: "detayci", ad: "Detaycı Göz", ikon: "🎯", aciklama: "2 oyuna 4 kriter puanı ver.", hedef: 2, deger: d => d.detayPuan },
-      { id: "sohbet", ad: "Sohbet Ustası", ikon: "💬", aciklama: "10 yorum yaz.", hedef: 10, deger: d => d.yorum },
-      { id: "sevilen", ad: "Sevilen Ses", ikon: "❤️", aciklama: "Gönderilerin 10 tepki alsın.", hedef: 10, deger: d => d.begeni },
-      { id: "koleksiyoncu", ad: "Koleksiyoncu", ikon: "📚", aciklama: "3 oyunu favorile.", hedef: 3, deger: d => d.favori },
-      { id: "seri3", ad: "Alışkanlık", ikon: "🔥", aciklama: "3 gün üst üste giriş yap.", hedef: 3, deger: d => d.seri },
-      { id: "seri7", ad: "Vazgeçmeyen", ikon: "🌊", aciklama: "7 gün üst üste giriş yap.", hedef: 7, deger: d => d.seri },
-      { id: "yapimci", ad: "Yapımcı", ikon: "🛠️", aciklama: "Bir oyun yayınla.", hedef: 1, deger: d => d.oyunEklenen },
-      { id: "sosyal", ad: "Sosyal Balık", ikon: "👥", aciklama: "3 kişiyi takip et.", hedef: 3, deger: d => d.takip },
-      { id: "ejderha", ad: "Ejderha", ikon: "🐉", aciklama: "Ejderha seviyesine ulaş.", hedef: 5, deger: d => (d.seviye ?? 0) + 1 },
-      { id: "evren", ad: "Evren Bekçisi", ikon: "🌌", aciklama: "En üst seviyeye ulaş.", hedef: 7, deger: d => (d.seviye ?? 0) + 1 }
+      { id: "ilk-adim", ad: "İlk Adım", ikon: "parilti", aciklama: "İlk paylaşımını yap.", hedef: 1, deger: d => d.paylasim },
+      { id: "elestirmen", ad: "Eleştirmen", ikon: "yildiz", aciklama: "5 oyunu puanla.", hedef: 5, deger: d => d.puanlanan },
+      { id: "detayci", ad: "Detaycı Göz", ikon: "hedef", aciklama: "2 oyuna 4 kriter puanı ver.", hedef: 2, deger: d => d.detayPuan },
+      { id: "sohbet", ad: "Sohbet Ustası", ikon: "sohbet", aciklama: "10 yorum yaz.", hedef: 10, deger: d => d.yorum },
+      { id: "sevilen", ad: "Sevilen Ses", ikon: "kalp", aciklama: "Gönderilerin 10 tepki alsın.", hedef: 10, deger: d => d.begeni },
+      { id: "koleksiyoncu", ad: "Koleksiyoncu", ikon: "liste", aciklama: "3 oyunu favorile.", hedef: 3, deger: d => d.favori },
+      { id: "seri3", ad: "Alışkanlık", ikon: "ates", aciklama: "3 gün üst üste giriş yap.", hedef: 3, deger: d => d.seri },
+      { id: "seri7", ad: "Vazgeçmeyen", ikon: "dalga", aciklama: "7 gün üst üste giriş yap.", hedef: 7, deger: d => d.seri },
+      { id: "yapimci", ad: "Yapımcı", ikon: "arac", aciklama: "Bir oyun yayınla.", hedef: 1, deger: d => d.oyunEklenen },
+      { id: "sosyal", ad: "Sosyal Balık", ikon: "ekip", aciklama: "3 kişiyi takip et.", hedef: 3, deger: d => d.takip },
+      { id: "ejderha", ad: "Ejderha", ikon: "kalkan", aciklama: "Ejderha seviyesine ulaş.", hedef: 5, deger: d => (d.seviye ?? 0) + 1 },
+      { id: "evren", ad: "Evren Bekçisi", ikon: "kupa", aciklama: "En üst seviyeye ulaş.", hedef: 7, deger: d => (d.seviye ?? 0) + 1 }
     ]
   };
 
@@ -941,7 +1169,7 @@ const IV = {
     const ben = IV.oturum();
     if (ben && IV.kucuk(ben) === k) {
       yeni.forEach((b, i) => setTimeout(() =>
-        IV.bildir("<b>" + b.ikon + " Başarım açıldı</b><span>" + IV.temiz(b.ad) + "</span>", "basarim"), 700 + i * 1000));
+        IV.bildir("<b>" + _I(b.ikon, 14) + " Başarım açıldı</b><span>" + IV.temiz(b.ad) + "</span>", "basarim"), 700 + i * 1000));
     }
   };
 
@@ -1027,7 +1255,7 @@ const IV = {
     const fav = IV.favoriler().includes(o.id);
     const btn = '<button type="button" class="fav-btn' + (fav ? " acik" : "") + '" data-fav="' + IV.temiz(o.id) +
       '" aria-pressed="' + fav + '" aria-label="' + (fav ? "Favorilerden çıkar" : "Favorilere ekle") +
-      '" title="' + (fav ? "Favorilerden çıkar" : "Favorilere ekle") + '">' + (fav ? "❤️" : "🤍") + "</button>";
+      '" title="' + (fav ? "Favorilerden çıkar" : "Favorilere ekle") + '">' + _I(fav ? "kalpDolu" : "kalp", 16) + "</button>";
     return h.replace(/(<article class="oyun-kart"[^>]*>)/, "$1" + btn);
   };
 
@@ -1040,6 +1268,30 @@ const IV = {
       IV.favoriDegistir(b.dataset.fav);
       yenidenCiz(b.dataset.fav);
     });
+    kapsayici.addEventListener("click", e => {
+      const vb = e.target.closest("[data-vibe]");
+      if (vb && IV.vibeDegistir) {
+        IV.vibeDegistir(vb.dataset.vibeOyun, vb.dataset.vibe);
+        yenidenCiz(vb.dataset.vibeOyun);
+        return;
+      }
+      const iz = e.target.closest("[data-izlenim-doldur]");
+      if (iz) {
+        const f = iz.closest("form");
+        if (!f) return;
+        const p1 = f.izAn.value.trim(), p2 = f.izOneri.value.trim(), p3 = f.izTek.value.trim();
+        const parcalar = [];
+        if (p1) parcalar.push("En sevdiğim an: " + p1);
+        if (p2) parcalar.push("Önerim: " + p2);
+        if (p3) parcalar.push("Tek kelimeyle: " + p3);
+        if (parcalar.length) f.metin.value = parcalar.join(" · ");
+      }
+    });
+    kapsayici.addEventListener("change", e => {
+      const s = e.target.closest("[data-raf]");
+      if (!s || !IV.rafAyarla) return;
+      IV.rafAyarla(s.dataset.raf, s.value);
+    });
   };
 
   /* Sunum/test yardımcısı: konsoldan xpTest(25) yazarak seviye/evrim test edilebilir */
@@ -1048,4 +1300,276 @@ const IV = {
     if (!k) { console.warn("Önce giriş yapmalısın."); return; }
     IV.xpEkle(k, "test", "t" + Date.now(), Number(miktar) || 15);
   };
+})();
+
+
+/* ====================================================================
+   v5 EKLERİ: Temiz Başlangıç (sahte veri temizliği), Seviye Ödülleri,
+   4 Durumlu Oyun Rafı, Özel Unvan, Spoiler Gizleme ve Devlog
+   ==================================================================== */
+(function () {
+  const TEMIZ_BAYRAK = "indieverse_v5_temiz";
+  const RAF = "indieverse_raf";
+  const UNVAN = "indieverse_unvan";
+  const JAM = "indieverse_jam_aday";
+
+  IV.ikon = (ad, b = 16) => (typeof IVIkon === "function" ? IVIkon(ad, b) : "");
+
+  /* Tek seferlik temizlik: eski sürümden tarayıcıda kalan sahte g1..g6 ve p1..p4 verilerini siler,
+     kullanıcının kendi eklediği gerçek oyun/hesap/yorumlara dokunmaz */
+  try {
+    if (!localStorage.getItem(TEMIZ_BAYRAK)) {
+      const sahteOyun = new Set(["g1", "g2", "g3", "g4", "g5", "g6"]);
+      const oyunlar = IV.oku(IV.ANAHTAR, null);
+      if (Array.isArray(oyunlar)) {
+        IV.yaz(IV.ANAHTAR, oyunlar.filter(o => o && !sahteOyun.has(o.id)));
+      }
+      const sahteGonderi = new Set(["p1", "p2", "p3", "p4"]);
+      const gonderiler = IV.oku("indieverse_gonderiler", null);
+      if (Array.isArray(gonderiler)) {
+        IV.yaz("indieverse_gonderiler", gonderiler.filter(g => g && !sahteGonderi.has(g.id)));
+      }
+      const sahteKisiler = new Set(["gölge atölyesi", "piksel çiftlik", "neon dedektif", "mavi ejder oyunları"]);
+      const sohbet = IV.oku("indieverse_sohbet", null);
+      if (sohbet && typeof sohbet === "object" && !Array.isArray(sohbet)) {
+        Object.keys(sohbet).forEach(k => {
+          if (Array.isArray(sohbet[k])) {
+            sohbet[k] = sohbet[k].filter(m => m && !sahteKisiler.has(IV.kucuk(m.kisi)));
+          }
+        });
+        IV.yaz("indieverse_sohbet", sohbet);
+      }
+      const ilanlar = IV.oku("indieverse_ilanlar", null);
+      if (Array.isArray(ilanlar)) {
+        IV.yaz("indieverse_ilanlar", ilanlar.filter(i => i && !sahteKisiler.has(IV.kucuk(i.kisi))));
+      }
+      localStorage.setItem(TEMIZ_BAYRAK, "1");
+    }
+  } catch (e) { /* depolama kapalıysa yoksay */ }
+
+  /* Seviye Ayrıcalıkları (Seviye atlamak ne işe yarar?) */
+  IV.AYRICALIKLAR = [
+    { seviye: 0, ad: "Temel Keşif & Su Perisi", aciklama: "Oyun keşfi, 4 kriter puanlama ve Su Perisi Lira rehberi" },
+    { seviye: 1, ad: "4 Durumlu Oyun Rafı", aciklama: "Oyunları Oynuyorum, Bitirdim, İstek Listesi olarak işaretleme" },
+    { seviye: 2, ad: "Özel Profil Unvanı", aciklama: "Profilinde ve toplulukta görünen özel unvan seçimi" },
+    { seviye: 3, ad: "İkili Oyun Karşılaştırma", aciklama: "İki oyunun 4 kriterini yan yana kıyaslama" },
+    { seviye: 4, ad: "Güvenilir Eleştirmen & Baloncuk Çerçeve", aciklama: "1.25× oy ağırlığı + ışıltılı baloncuk profil çerçevesi" },
+    { seviye: 5, ad: "Öne Çıkan Üretici Rozeti", aciklama: "Geliştirici Ağı ve toplulukta Kadim Ejder güven vurgusu" },
+    { seviye: 6, ad: "Evren Bekçisi Aurası", aciklama: "Altın evren çerçevesi ve tüm ayrıcalıklara tam erişim" }
+  ];
+
+  IV.UNVANLAR = [
+    "Derin Su Kâşifi",
+    "Bağımsız Avcı",
+    "Gece Oyuncusu",
+    "Piksel Ustası",
+    "Hikâye Koleksiyoncusu",
+    "Ejderha Yolcusu"
+  ];
+
+  IV.ayricalikDurumu = function (kullanici) {
+    const svIdx = kullanici && IV.hesapBul(kullanici) ? IV.seviyeBul(IV.xpToplam(kullanici), kullanici).i : 0;
+    return {
+      seviyeIndex: svIdx,
+      rafAcik: svIdx >= 1,
+      unvanAcik: svIdx >= 2,
+      karsilastirAcik: svIdx >= 3,
+      baloncukCerceve: svIdx >= 4,
+      guvenilirElestirmen: svIdx >= 4,
+      oyAgirligi: svIdx >= 4 ? 1.25 : 1.0,
+      liste: IV.AYRICALIKLAR.map(a => Object.assign({}, a, { acik: svIdx >= a.seviye }))
+    };
+  };
+
+  IV.unvanGetir = function (kullanici) {
+    if (!kullanici) return "";
+    return IV.oku(UNVAN, {})[IV.kucuk(kullanici)] || "";
+  };
+  IV.unvanKaydet = function (kullanici, deger) {
+    if (!kullanici) return;
+    const tum = IV.oku(UNVAN, {});
+    tum[IV.kucuk(kullanici)] = deger;
+    IV.yaz(UNVAN, tum);
+  };
+
+  /* 1.25x oy ağırlığı: Ejderha ve üzeri üyelerin oyları Güvenilir Puan'da daha güçlü sayılır */
+  IV.ortalama = function (oyun) {
+    const girdiler = Object.entries(oyun.oylar || {});
+    if (!girdiler.length) return { ort: 0, adet: 0 };
+    let toplam = 0, agirlikToplam = 0;
+    girdiler.forEach(([kim, puan]) => {
+      let w = 1;
+      if (kim.startsWith("u:")) {
+        const ad = kim.slice(2);
+        if (IV.hesapBul(ad) && IV.seviyeBul(IV.xpToplam(ad), ad).i >= 4) w = 1.25;
+      }
+      toplam += Number(puan) * w;
+      agirlikToplam += w;
+    });
+    return { ort: agirlikToplam ? toplam / agirlikToplam : 0, adet: girdiler.length };
+  };
+
+  /* 4 Durumlu Oyun Rafı */
+  IV.RAF_ETIKET = {
+    oynuyorum: "Oynuyorum",
+    bitirdim: "Bitirdim",
+    istek: "İstek Listesi",
+    biraktim: "Bıraktım"
+  };
+  IV.rafGetir = function () {
+    const tum = IV.oku(RAF, {});
+    return tum[IV.kimlikAnahtari()] || {};
+  };
+  IV.rafAyarla = function (oyunId, durum) {
+    const tum = IV.oku(RAF, {});
+    const k = IV.kimlikAnahtari();
+    tum[k] = tum[k] || {};
+    if (!durum) delete tum[k][oyunId];
+    else tum[k][oyunId] = durum;
+    IV.yaz(RAF, tum);
+    document.dispatchEvent(new CustomEvent("rafDegisti", { detail: { oyunId, durum } }));
+  };
+
+  /* Spoiler gizleme: ||gizli metin|| -> tıklayınca açılır */
+  IV.spoilerHtml = function (temizHtml) {
+    return String(temizHtml).replace(/\|\|([^|]+)\|\|/g,
+      '<span class="spoiler" tabindex="0" title="Görmek için tıkla">$1</span>');
+  };
+  document.addEventListener("click", e => {
+    const sp = e.target.closest(".spoiler");
+    if (sp) sp.classList.toggle("acik");
+  });
+
+  /* Aylık Indie Jam adayları */
+  IV.jamAdaylari = () => IV.oku(JAM, []);
+  IV.jamKatil = function (oyunId) {
+    const l = IV.jamAdaylari();
+    if (!l.includes(oyunId)) {
+      l.push(oyunId);
+      IV.yaz(JAM, l);
+      IV.bildir("<b>Indie Jam'e Katıldın</b><span>Oyunun bu ayın Derin Su temasına aday gösterildi.</span>", "xp");
+      return true;
+    }
+    return false;
+  };
+})();
+
+
+/* ====================================================================
+   v9 ÖZGÜN EKLERİ: Duygu Etiketleri (Vibe Tags), Ortak Zevk Uyumu (%)
+   ve Sohbet Canlı Durumu
+   ==================================================================== */
+(function () {
+  const VIBE_ANAHTAR = "indieverse_vibe";
+  const DURUM_ANAHTAR = "indieverse_durum";
+
+  IV.VIBE_LISTE = [
+    { id: "muzik",   ad: "Müzikleri Efsane" },
+    { id: "rahat",   ad: "Rahatlatıcı" },
+    { id: "hikaye",  ad: "Sürükleyici Hikâye" },
+    { id: "urper",   ad: "Ürpertici" },
+    { id: "kisa",    ad: "Kısa & Tatlı" },
+    { id: "zor",     ad: "Zorlayıcı" }
+  ];
+
+  IV.vibeGetir = function (oyunId) {
+    const tum = IV.oku(VIBE_ANAHTAR, {});
+    return tum[oyunId] || {};
+  };
+
+  IV.vibeDegistir = function (oyunId, vibeId) {
+    const tum = IV.oku(VIBE_ANAHTAR, {});
+    tum[oyunId] = tum[oyunId] || {};
+    tum[oyunId][vibeId] = tum[oyunId][vibeId] || [];
+    const kim = IV.kimlikAnahtari();
+    const dizi = tum[oyunId][vibeId];
+    const i = dizi.indexOf(kim);
+    if (i >= 0) dizi.splice(i, 1);
+    else {
+      dizi.push(kim);
+      if (IV.ses) IV.ses("tik");
+    }
+    IV.yaz(VIBE_ANAHTAR, tum);
+    return i < 0;
+  };
+
+  IV.vibeHtml = function (oyunId) {
+    const v = IV.vibeGetir(oyunId);
+    const kim = IV.kimlikAnahtari();
+    return '<div class="vibe-serit">' +
+      IV.VIBE_LISTE.map(item => {
+        const dizi = v[item.id] || [];
+        const aktif = dizi.includes(kim);
+        return '<button type="button" class="vibe-btn' + (aktif ? " aktif" : "") + '" data-vibe-oyun="' + IV.temiz(oyunId) + '" data-vibe="' + item.id + '">' +
+          IV.temiz(item.ad) + (dizi.length ? ' <span>' + dizi.length + '</span>' : '') + '</button>';
+      }).join("") + '</div>';
+  };
+
+  /* İki kullanıcı arasında ortak ilgi alanı ve ortak puanlanan oyunlara göre % Uyum */
+  IV.uyumHesapla = function (ben, diger) {
+    if (!ben || !diger || IV.kucuk(ben) === IV.kucuk(diger)) return null;
+    const h1 = IV.hesapBul(ben), h2 = IV.hesapBul(diger);
+    if (!h1 || !h2) return null;
+    const i1 = new Set(h1.ilgi || []), i2 = new Set(h2.ilgi || []);
+    const birlesim = new Set([...i1, ...i2]);
+    let kesisim = 0;
+    i1.forEach(x => { if (i2.has(x)) kesisim++; });
+    const ilgiSkor = birlesim.size ? (kesisim / birlesim.size) : 0.4;
+    const yuzde = Math.min(99, Math.max(35, Math.round(45 + ilgiSkor * 52)));
+    return yuzde;
+  };
+
+  /* Canlı Durum ("Şu an ne yapıyorum?") */
+  IV.DURUMLAR = [
+    "Oyun keşfediyorum",
+    "Kendi oyunumu geliştiriyorum",
+    "Korku oyunu arıyorum",
+    "Cozy mola verdim",
+    "Sohbete ve ekip kurmaya açığım"
+  ];
+  IV.durumGetir = function (kul) {
+    if (!kul) return "";
+    return IV.oku(DURUM_ANAHTAR, {})[IV.kucuk(kul)] || "";
+  };
+  IV.durumKaydet = function (kul, metin) {
+    if (!kul) return;
+    const tum = IV.oku(DURUM_ANAHTAR, {});
+    tum[IV.kucuk(kul)] = metin;
+    IV.yaz(DURUM_ANAHTAR, tum);
+  };
+})();
+
+/* ====================================================================
+   v13 Final: Bugünün Sorusu (Topluluk & Sohbet Başlatıcı)
+   ==================================================================== */
+(function () {
+  const SORULAR = [
+    "Seni en çok etkileyen bağımsız oyun müziği hangisiydi?",
+    "Kendi bağımsız oyununu yapsan ilk ekleyeceğin mekanik ne olurdu?",
+    "Tek oturuşta bitirdiğin ve unutamadığın en iyi kısa indie oyun hangisi?",
+    "Bir oyunda seni ilk 5 dakikada yakalayan şey hikâye mi, atmosfer mi, oynanış mı?",
+    "Geliştirdiğin ya da hayalini kurduğun oyunun tek cümlelik özeti nedir?",
+    "Hangi bağımsız oyunun dünyasında bir günlüğüne yaşamak isterdin?",
+    "Bir indie geliştiriciye tek bir tavsiye verecek olsan ne söylerdin?",
+    "Şu an radarında olan ve çıkmasını beklediğin bir bağımsız yapım var mı?"
+  ];
+  IV.gununSorusu = function () {
+    const gunNo = Math.floor(Date.now() / 864e5);
+    return SORULAR[gunNo % SORULAR.length];
+  };
+})();
+
+/* v14: Gerçek bağımsız oyun kataloğunu (sıfır sahte oy/yorum) mevcut kullanıcı oyunlarını koruyarak ekle */
+(function () {
+  try {
+    if (!localStorage.getItem("indieverse_v14_katalog")) {
+      const mevcut = IV.oku(IV.ANAHTAR, []);
+      const idler = new Set((Array.isArray(mevcut) ? mevcut : []).map(o => o && o.id));
+      const eklenen = IV.ornekOyunlar().filter(o => !idler.has(o.id));
+      if (eklenen.length) {
+        IV.yaz(IV.ANAHTAR, (Array.isArray(mevcut) ? mevcut : []).concat(eklenen));
+      }
+      localStorage.setItem("indieverse_v14_katalog", "1");
+    }
+  } catch (e) {}
 })();

@@ -1,0 +1,12 @@
+{
+  "name": "indieverse-platform",
+  "version": "6.0.0",
+  "description": "IndieVerse - Bağımsız Oyun Keşif, Puanlama ve Geliştirici Topluluğu Platformu (İstemci + Node.js Sunucu)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
