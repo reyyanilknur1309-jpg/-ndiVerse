@@ -20,6 +20,13 @@
     devlogAlan.insertAdjacentElement("beforebegin", roadmapAlan);
   }
 
+  let playtestAlan = document.getElementById("playtest-alan");
+  if (!playtestAlan && roadmapAlan) {
+    playtestAlan = document.createElement("section");
+    playtestAlan.id = "playtest-alan";
+    roadmapAlan.insertAdjacentElement("beforebegin", playtestAlan);
+  }
+
   function ciz() {
     const liste = IV.oyunlariGetir();
     const o = liste.find(x => x.id === id);
@@ -35,6 +42,108 @@
     const acik = IV.acikKartlar(kutu);
     kutu.innerHTML = IV.kartHtml(o, { detaySayfa: true });
     IV.acikKartlariGeriYukle(kutu, acik);
+
+
+    /* v18: Yapılandırılmış Playtest (Oyun Testi) Raporu & Topluluk Bitirme Süresi */
+    if (playtestAlan) {
+      playtestAlan.hidden = false;
+      const raporlar = Array.isArray(o.playtest) ? o.playtest : [];
+      const sureler = Array.isArray(o.sureOylari) ? o.sureOylari : [];
+      const ortSure = sureler.length
+        ? Math.round((sureler.reduce((t, s) => t + s, 0) / sureler.length) * 10) / 10
+        : (o.sure || 0);
+      const kontrolIyi = raporlar.filter(r => r.kontrol === "Anlaşılır").length;
+      const zorlukDengeli = raporlar.filter(r => r.zorluk === "Dengeli").length;
+      const kYuzde = raporlar.length ? Math.round((kontrolIyi / raporlar.length) * 100) : 0;
+      const zYuzde = raporlar.length ? Math.round((zorlukDengeli / raporlar.length) * 100) : 0;
+
+      playtestAlan.innerHTML = `
+        <h2>${IV.ikon("arac", 20)} Playtest (Oyun Testi) &amp; Bitirme Süresi</h2>
+        <p>Oyunu test et: kontroller, zorluk dengesi ve bitirme süren hakkında yapılandırılmış geri bildirim bırak.</p>
+        <div class="playtest-ozet">
+          <div class="pt-stat"><b>${ortSure ? "~" + ortSure + " saat" : "Belirsiz"}</b><small>Tahmini Bitirme (${sureler.length ? sureler.length + " oyuncu bildirimi" : "katalog tahmini"})</small></div>
+          <div class="pt-stat"><b>${raporlar.length ? "%" + kYuzde : "—"}</b><small>Kontroller Anlaşılır (${raporlar.length} test)</small></div>
+          <div class="pt-stat"><b>${raporlar.length ? "%" + zYuzde : "—"}</b><small>Zorluk Dengeli</small></div>
+        </div>
+        <form id="playtestForm" class="playtest-form">
+          <div class="form-izgara">
+            <p>
+              <label>Kontroller &amp; Arayüz:<br>
+                <select name="kontrol">
+                  <option value="Anlaşılır">Anlaşılır / Akıcı</option>
+                  <option value="Geliştirilebilir">Geliştirilebilir</option>
+                  <option value="Zor">Karmaşık / Zor</option>
+                </select>
+              </label>
+            </p>
+            <p>
+              <label>Zorluk Dengesi:<br>
+                <select name="zorluk">
+                  <option value="Dengeli">Dengeli</option>
+                  <option value="Kolay">Çok Kolay</option>
+                  <option value="Zor">Çok Zor</option>
+                </select>
+              </label>
+            </p>
+          </div>
+          <div class="form-izgara">
+            <p>
+              <label>Senin Bitirme Süren (saat, opsiyonel):<br>
+                <input type="number" name="sure" min="1" max="500" placeholder="Örn: 12">
+              </label>
+            </p>
+            <p>
+              <label>Test Notu / Bulunan Hata:<br>
+                <input type="text" name="not" placeholder="Örn: 2. bölümde kamera takıldı, boss keyifliydi..." required maxlength="240">
+              </label>
+            </p>
+          </div>
+          <button type="submit">${IV.ikon("onay", 14)} Playtest Raporu Gönder (+XP)</button>
+        </form>
+        <div class="devlog-liste" style="margin-top:14px;">
+          ${raporlar.length ? raporlar.slice(0, 6).map(r => `
+            <article class="devlog-kart">
+              <div class="devlog-ust">
+                <b>${IV.temiz(r.kisi)}</b>
+                <span class="etiket">${IV.temiz(r.kontrol)}</span>
+                <span class="etiket durum">${IV.temiz(r.zorluk)}</span>
+                ${r.sure ? `<span class="etiket sure-rozet">${IV.ikon("saat", 12)} ${Number(r.sure)} sa</span>` : ""}
+                <small>${new Date(r.tarih).toLocaleDateString("tr-TR")}</small>
+              </div>
+              <p>${IV.temiz(r.not)}</p>
+            </article>`).join("") : '<div class="bos-mesaj">Henüz playtest raporu girilmemiş. İlk oyun testini sen yap!</div>'}
+        </div>`;
+
+      const pf = playtestAlan.querySelector("#playtestForm");
+      if (pf) {
+        pf.addEventListener("submit", e => {
+          e.preventDefault();
+          const tum = IV.oyunlariGetir();
+          const hedef = tum.find(x => x.id === o.id);
+          if (!hedef) return;
+          const kisi = IV.oturum() || "Test Oyuncusu";
+          const sureVal = Number(pf.sure.value);
+          hedef.playtest = Array.isArray(hedef.playtest) ? hedef.playtest : [];
+          hedef.playtest.unshift({
+            kisi,
+            kontrol: pf.kontrol.value,
+            zorluk: pf.zorluk.value,
+            sure: sureVal > 0 ? sureVal : 0,
+            not: pf.not.value.trim(),
+            tarih: Date.now()
+          });
+          if (sureVal > 0) {
+            hedef.sureOylari = Array.isArray(hedef.sureOylari) ? hedef.sureOylari : [];
+            hedef.sureOylari.push(sureVal);
+            hedef.sure = Math.round((hedef.sureOylari.reduce((a, b) => a + b, 0) / hedef.sureOylari.length) * 10) / 10;
+          }
+          IV.oyunlariKaydet(tum);
+          if (IV.ses) IV.ses("basari");
+          IV.xpKazan("yorum", "pt_" + o.id + "_" + Date.now());
+          ciz();
+        });
+      }
+    }
 
     if (roadmapAlan) {
       roadmapAlan.hidden = false;

@@ -1,5 +1,5 @@
 /* ================= IndieVerse Service Worker (PWA) ================= */
-const ONBELLEK = "indieverse-v140";
+const ONBELLEK = "indieverse-v180";
 const DOSYALAR = [
   "./",
   "./index.html",
@@ -13,6 +13,7 @@ const DOSYALAR = [
   "./manifest.json",
   "./css/stil.css",
   "./js/ikon.js",
+  "./js/katalog.js",
   "./js/ortak.js",
   "./js/api.js",
   "./js/efekt.js",
@@ -28,11 +29,15 @@ const DOSYALAR = [
   "./js/profil.js",
   "./img/logo.png",
   "./img/peri.png",
+  "./img/sticker-kod.png",
+  "./img/sticker-fikir.png",
   "./img/peri-yuva.png",
   "./img/peri-yuva-oturan.png",
   "./img/sualti.png",
   "./img/dalga-ejderha.png",
   "./img/seviye-yumurta.png",
+  "./img/seviye-bebek.png",
+  "./img/seviye-bebek-128.png",
   "./img/ikon-192.png",
   "./img/ikon-512.png",
   "./img/sticker-kalp.png",

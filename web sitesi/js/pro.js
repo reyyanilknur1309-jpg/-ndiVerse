@@ -424,7 +424,7 @@
  ],
  "ag.html": [
  { secici: "#sohbetKutu", baslik: "5 Kanallı Geliştirici Sohbeti ", metin: "Genel, programcı, müzik, çizer ve tasarım kanallarında diğer geliştiricilerle fikir alışverişi yap." },
- { secici: "#ilanFormu", baslik: "Ekip İlanları (+4 XP) ", metin: "Projen için aradığın rolü yayınla veya açık ilanlara tek tıkla başvur." }
+ { secici: "#agModSekmeler", baslik: "Ekip İlanları (+4 XP) ", metin: "Projen için aradığın rolü yayınla veya açık ilanlara tek tıkla başvur." }
  ],
  "topluluk.html": [
  { secici: "#gonderiFormu", baslik: "Paylaş, Öner ve Etiketle ", metin: "#etiket ve @kullanıcı adı kullanarak paylaşım yap; 50+ karakter incelemelerde ekstra Kritik XP kazan." },
@@ -486,7 +486,7 @@
  if (aktifEl) {
  aktifEl.classList.add("tur-vurgu");
  aktifEl.scrollIntoView({ behavior: "smooth", block: "center" });
- if (IV.liraHedefeUc) setTimeout(() => IV.liraHedefeUc(aktifEl), 380);
+ if (IV.liraHedefeUc) IV.liraHedefeUc(aktifEl, a.baslik);
  }
  sayac.textContent = " Tur · " + (idx + 1) + " / " + adimlar.length;
  baslik.textContent = a.baslik;

@@ -23,6 +23,8 @@
  const arama = IV.kucuk(form.arananKelime.value).trim();
  const kelimeler = arama.split(/[\s,]+/).filter(Boolean);
  const tur = form.anaTur.value;
+ const kat = form.katFiltre ? form.katFiltre.value : "tumu";
+ const sure = form.sureFiltre ? form.sureFiltre.value : "tumu";
  const platformlar = [...form.querySelectorAll('input[name="platform"]:checked')].map(c => c.value);
  const atmosfer = form.querySelector('input[name="atmosfer"]:checked').value;
  const siralama = form.siralama.value;
@@ -41,6 +43,12 @@
  liste = liste.filter(({ o, skor, p }) => {
  if (kelimeler.length && skor === 0) return false;
  if (tur !== "tumu" && o.tur !== tur) return false;
+ if (kat === "indie" && o.kat && o.kat !== "indie") return false;
+ if (kat === "kult" && (!o.kat || o.kat === "indie")) return false;
+ const s = Number(o.sure || 0);
+ if (sure === "kisa" && (!s || s > 5)) return false;
+ if (sure === "orta" && (!s || s <= 5 || s > 20)) return false;
+ if (sure === "uzun" && s <= 20) return false;
  if (platformlar.length && !platformlar.some(x => (o.platformlar || []).includes(x))) return false;
  if (atmosfer !== "hepsi" && o.atmosfer !== atmosfer && o.atmosfer !== "hepsi") return false;
  if (minPuan && p.ort < minPuan) return false;
@@ -52,6 +60,7 @@
  case "guvenilir": return b.g - a.g;
  case "ortalama": return b.p.ort - a.p.ort || b.p.adet - a.p.adet;
  case "oyadet": return b.p.adet - a.p.adet || b.g - a.g;
+ case "kisa": return (a.o.sure || 999) - (b.o.sure || 999);
  case "yeni": return a.idx - b.idx;
  default: return b.skor - a.skor || b.g - a.g;
  }
@@ -59,6 +68,8 @@
  return liste.map(x => x.o);
  }
 
+ const SAYFA_BOYUTU = 12;
+ let gorunenAdet = SAYFA_BOYUTU;
  let kilitSira = [];
 
  function ciz(sirayiKoru) {
@@ -68,9 +79,16 @@
  liste.sort((a, b) => kilitSira.indexOf(a.id) - kilitSira.indexOf(b.id));
  }
  kilitSira = liste.map(o => o.id);
- sayi.textContent = liste.length ? `${liste.length} oyun bulundu.` : "";
+ if (sirayiKoru !== true) gorunenAdet = SAYFA_BOYUTU;
+ const gosterilen = liste.slice(0, gorunenAdet);
+ sayi.textContent = liste.length
+   ? `${liste.length} oyun bulundu` + (liste.length > gosterilen.length ? ` (ilk ${gosterilen.length} gösteriliyor).` : ".")
+   : "";
  sonuclar.innerHTML = liste.length
- ? liste.map(o => IV.kartHtml(o)).join("")
+ ? gosterilen.map(o => IV.kartHtml(o)).join("") +
+   (liste.length > gosterilen.length
+     ? `<div style="grid-column:1/-1;text-align:center;margin-top:8px;"><button type="button" class="ikincil" id="dahaFazlaOyunBtn">Daha Fazla Oyun Göster (${liste.length - gosterilen.length} kaldı)</button></div>`
+     : "")
  : `<div class="bos-mesaj"> Aradığın kriterlere uygun oyun bulunamadı. Başka anahtar kelimeler dene.</div>`;
  IV.acikKartlariGeriYukle(sonuclar, acik);
  }
@@ -79,6 +97,7 @@
  form.addEventListener("change", () => ciz());
  form.arananKelime.addEventListener("input", () => ciz());
 
+ sonuclar.addEventListener("click", e => { if (e.target.closest("#dahaFazlaOyunBtn")) { gorunenAdet += SAYFA_BOYUTU; ciz(true); } });
  IV.baglaKartOlaylari(sonuclar, () => { ciz(true); kiyasDoldur(); });
  document.addEventListener("oturumDegisti", () => ciz(true));
 
@@ -147,4 +166,107 @@
  }
 
  ciz();
+
+  /* ---------- v18: Sürpriz Oyun Öner & Hızlı Keşif Kuyruğu (Steam Discovery Queue) ---------- */
+  const surprizBtn = document.getElementById("surprizOyunBtn");
+  if (surprizBtn) {
+    surprizBtn.addEventListener("click", () => {
+      const liste = filtrele();
+      if (!liste.length) return;
+      const secilen = liste[Math.floor(Math.random() * liste.length)];
+      if (IV.ses) IV.ses("peri");
+      location.href = "oyun.html?id=" + encodeURIComponent(secilen.id);
+    });
+  }
+
+  const kuyrukKutu = document.getElementById("kesifKuyruk");
+  const kuyrukModlar = document.getElementById("kuyrukModlar");
+  const YOKSAY_KEY = "indieverse_yoksay";
+  let kMod = "tumu";
+  let kIndex = 0;
+
+  function yoksayGetir() { return IV.oku(YOKSAY_KEY, []); }
+  function yoksayEkle(id) {
+    const l = yoksayGetir();
+    if (!l.includes(id)) { l.push(id); IV.yaz(YOKSAY_KEY, l); }
+  }
+
+  function kuyrukHavuz() {
+    const yoksay = new Set(yoksayGetir());
+    return IV.oyunlariGetir().filter(o => {
+      if (!o || yoksay.has(o.id)) return false;
+      if (kMod === "indie") return !o.kat || o.kat === "indie";
+      if (kMod === "kult") return o.kat && o.kat !== "indie";
+      return true;
+    });
+  }
+
+  function kuyrukCiz() {
+    if (!kuyrukKutu) return;
+    const havuz = kuyrukHavuz();
+    if (!havuz.length) {
+      kuyrukKutu.innerHTML =
+        '<div class="bos-mesaj">Kuyruktaki tüm oyunları inceledin! ' +
+        '<button type="button" class="ikincil" id="kuyrukSifirlaBtn">Yoksayılanları Sıfırla</button></div>';
+      const sb = kuyrukKutu.querySelector("#kuyrukSifirlaBtn");
+      if (sb) sb.onclick = () => { IV.yaz(YOKSAY_KEY, []); kIndex = 0; kuyrukCiz(); };
+      return;
+    }
+    if (kIndex >= havuz.length) kIndex = 0;
+    const o = havuz[kIndex];
+    const raf = IV.rafGetir ? IV.rafGetir()[o.id] : "";
+    const istekte = raf === "istek";
+    kuyrukKutu.innerHTML =
+      '<div class="kuyruk-kart">' +
+        '<div class="kuyruk-sol">' + IV.kapakHtml(o) + '</div>' +
+        '<div class="kuyruk-sag">' +
+          '<div class="etiketler">' +
+            '<span class="etiket">' + IV.temiz(IV.turler[o.tur] || o.tur) + '</span>' +
+            '<span class="etiket kat-rozet ' + ((o.kat && o.kat !== "indie") ? 'kult' : 'indie') + '">' + ((o.kat && o.kat !== "indie") ? 'Popüler &amp; Kült' : 'Bağımsız') + '</span>' +
+            (o.sure ? '<span class="etiket sure-rozet">' + IV.ikon("saat", 12) + ' ~' + Number(o.sure) + ' sa</span>' : '') +
+            '<span class="etiket durum">' + (kIndex + 1) + ' / ' + havuz.length + '</span>' +
+          '</div>' +
+          '<h3><a class="oyun-baslik-link" href="oyun.html?id=' + encodeURIComponent(o.id) + '">' + IV.temiz(o.ad) + '</a></h3>' +
+          '<p class="studyo">' + IV.temiz(o.studyo || "") + '</p>' +
+          '<p class="amac"><b>Amaç:</b> ' + IV.temiz(o.amac || "") + '</p>' +
+          '<p>' + IV.temiz(o.aciklama || "") + '</p>' +
+          '<div class="kuyruk-butonlar">' +
+            '<button type="button" id="kIstekBtn" class="' + (istekte ? 'aktif' : '') + '">' + IV.ikon("kalp", 14) + ' ' + (istekte ? 'İstek Listesinde' : 'İstek Listesine Ekle') + '</button>' +
+            '<button type="button" id="kYoksayBtn" class="ikincil">' + IV.ikon("kapat", 14) + ' İlgilenmiyorum</button>' +
+            '<button type="button" id="kSonrakiBtn" class="ikincil">Sonraki →</button>' +
+            '<a class="buton ikincil" href="oyun.html?id=' + encodeURIComponent(o.id) + '">Detaya Git</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    kuyrukKutu.querySelector("#kIstekBtn").onclick = () => {
+      if (IV.rafAyarla) IV.rafAyarla(o.id, istekte ? "" : "istek");
+      if (IV.ses) IV.ses("basari");
+      IV.bildir("<b>" + IV.temiz(o.ad) + "</b><span>" + (istekte ? "İstek listesinden çıkarıldı." : "İstek listene eklendi!") + "</span>", "bilgi");
+      kIndex = (kIndex + 1) % Math.max(1, kuyrukHavuz().length);
+      kuyrukCiz();
+    };
+    kuyrukKutu.querySelector("#kYoksayBtn").onclick = () => {
+      yoksayEkle(o.id);
+      if (IV.ses) IV.ses("tik");
+      kuyrukCiz();
+    };
+    kuyrukKutu.querySelector("#kSonrakiBtn").onclick = () => {
+      kIndex++;
+      if (IV.ses) IV.ses("tik");
+      kuyrukCiz();
+    };
+  }
+
+  if (kuyrukModlar) {
+    kuyrukModlar.addEventListener("click", e => {
+      const b = e.target.closest(".sekme[data-kmod]");
+      if (!b) return;
+      kMod = b.dataset.kmod;
+      kIndex = 0;
+      kuyrukModlar.querySelectorAll(".sekme").forEach(x => x.classList.toggle("aktif", x.dataset.kmod === kMod));
+      kuyrukCiz();
+    });
+  }
+  kuyrukCiz();
 })();

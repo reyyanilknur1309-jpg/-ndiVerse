@@ -1,109 +1,208 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>IndieVerse - Geliştirici Ağı</title>
-   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IndieVerse - Geliştirici Ağı &amp; Ekip Platformu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/stil.css?v=140">
- <link rel="icon" href="img/favicon.ico" sizes="any">
- <link rel="icon" type="image/png" href="img/ikon-192.png">
- <link rel="apple-touch-icon" href="img/ikon-180.png">
- <link rel="manifest" href="manifest.json">
- <meta name="theme-color" content="#050b24">
- <meta name="description" content="IndieVerse: bağımsız oyunları keşfet, puanla, topluluğa katıl ve ejderhaya dönüş.">
+  <link rel="stylesheet" href="css/stil.css?v=180">
+  <link rel="icon" href="img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="img/ikon-192.png">
+  <link rel="apple-touch-icon" href="img/ikon-180.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#050b24">
+  <meta name="description" content="IndieVerse Geliştirici Ağı: ekip eşleştirme, stüdyo atölyeleri ve birebir proje iletişimi.">
 </head>
 <body>
 
- <header>
- <h1>IndieVerse</h1>
- <nav>
- <ul>
- <li><a href="index.html">Ana Sayfa</a></li>
- <li><a href="oyuncu.html">Oyun Keşfet</a></li>
- <li><a href="gelistirici.html">Geliştirici Paneli</a></li>
- <li><a href="ag.html" class="aktif">Geliştirici Ağı</a></li>
- <li><a href="topluluk.html">Topluluk</a></li>
- <li><a href="uye.html">Üye Ol</a></li>
- </ul>
- </nav>
- </header>
+  <header>
+    <h1>IndieVerse</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="oyuncu.html">Oyun Keşfet</a></li>
+        <li><a href="gelistirici.html">Geliştirici Paneli</a></li>
+        <li><a href="ag.html" class="aktif">Geliştirici Ağı</a></li>
+        <li><a href="topluluk.html">Topluluk</a></li>
+        <li><a href="uye.html">Üye Ol</a></li>
+      </ul>
+    </nav>
+  </header>
 
- <main>
- <div class="banner uzun">
- <img src="img/cave.png" alt="Kristal mağarada uçan ejderha">
- <div class="banner-yazi">
- <h2>Oyunun ve Oyuncuların Buluşma Evi</h2>
- <p>Ortak zevkteki oyuncularla sohbet et, geliştiricilerle tanış, birlikte üret.</p>
- </div>
- </div>
+  <main>
+    <div class="banner uzun">
+      <img src="img/cave.png" alt="Kristal mağarada uçan ejderha">
+      <div class="banner-yazi">
+        <h2>Geliştirici Ağı &amp; Ekip Atölyesi</h2>
+        <p>Çizer, yazılımcı, besteci ve tasarımcılarla profesyonel ekip kur, atölyelerde teknik destek al.</p>
+      </div>
+    </div>
 
+    <blockquote class="oyun-soz"><p>“Kendine iyi bak dostum. Sakın vazgeçip boşluğa düşme.”</p><cite>— Dark Souls</cite></blockquote>
 
- <blockquote class="oyun-soz"><p>“Kendine iyi bak dostum. Sakın vazgeçip boşluğa düşme.”</p><cite>— Dark Souls</cite></blockquote>
+    <section id="agMerkez">
+      <div class="ag-ust-bar">
+        <div>
+          <h2>Geliştirici Stüdyo Ağı</h2>
+          <p>Teknik geliştirici atölyeleri, yetenek-rol eşleştirme ilanları ve birebir proje mesajlaşması (DM).</p>
+        </div>
+        <div class="sekmeler ag-mod-sekmeler" id="agModSekmeler" role="tablist">
+          <button type="button" class="sekme aktif" data-mod="ilanlar" role="tab">Ekip &amp; Yetenek Eşleştirme <span id="ilanSayacRozet" class="mod-rozet" hidden>0</span></button>
+          <button type="button" class="sekme" data-mod="odalar" role="tab">Geliştirici Atölyeleri</button>
+          <button type="button" class="sekme" data-mod="dm" role="tab">Özel Mesaj (DM) <span id="dmSayacRozet" class="mod-rozet" hidden>0</span></button>
+        </div>
+      </div>
 
- <section>
- <h2>Sohbet Salonu & Ekip Ağı</h2>
- <p>Diğer geliştiricilerle sohbet et, ekip arkadaşı bul, birlikte proje üretin.</p>
- <div class="uyari">
- Bu sürümde mesajlar ve ilanlar yalnızca senin tarayıcında saklanır (demo). Gerçek çok kullanıcılı
- sohbet için ileride bir sunucu/veritabanı (Firebase, Node.js vb.) bağlanacak.
- </div>
+      <!-- 1. SEKME: EKİP & YETENEK EŞLEŞTİRME (VARSAYILAN CİDDİ VİTRİN) -->
+      <div id="agModIlanlar" class="ag-mod-panel">
+        <div class="iki-kolon">
+          <div>
+            <h3>Ekip / Yetenek İlanı Aç</h3>
+            <p class="kucuk-aciklama">Örn: “Karakter tasarımcısıyım, kod tarafında Godot/Unity yazılımcı arıyorum.”</p>
+            <form id="ilanFormu">
+              <p><label>Adın / Stüdyon:<br><input type="text" name="kisi" placeholder="Örn: Deniz / Mavi Piksel" required maxlength="40"></label></p>
+              <div class="form-izgara">
+                <p><label>Senin Yeteneğin:<br><input type="text" name="yetenek" placeholder="Örn: Karakter Tasarımcısı" required maxlength="45"></label></p>
+                <p><label>Aradığın Rol:<br><input type="text" name="rol" placeholder="Örn: Unity / Godot Yazılımcı" required maxlength="50"></label></p>
+              </div>
+              <div class="form-izgara">
+                <p>
+                  <label>Oyun Motoru / Teknoloji:<br>
+                    <select name="motor">
+                      <option value="Godot">Godot</option>
+                      <option value="Unity">Unity</option>
+                      <option value="Unreal Engine">Unreal Engine</option>
+                      <option value="HTML5 / JS">HTML5 / JavaScript</option>
+                      <option value="GameMaker">GameMaker</option>
+                      <option value="Fark Etmez">Fark Etmez</option>
+                    </select>
+                  </label>
+                </p>
+                <p>
+                  <label>Proje Aşaması:<br>
+                    <select name="asama">
+                      <option value="Fikir / Konsept">Fikir / Konsept</option>
+                      <option value="Prototip">Prototip</option>
+                      <option value="Oynanabilir Demo">Oynanabilir Demo</option>
+                      <option value="Game Jam">Game Jam</option>
+                      <option value="Tam Sürüm">Tam Sürüm</option>
+                    </select>
+                  </label>
+                </p>
+              </div>
+              <p><label>Proje Özeti ve Beklentiler:<br><textarea name="metin" rows="3" placeholder="Projenin türünü, hedefini, haftalık çalışma düzenini ve aradığın katkıyı yaz..." required maxlength="400"></textarea></label></p>
+              <button type="submit">İlanı Yayınla</button>
+            </form>
+          </div>
+          <div>
+            <h3>Aktif Ekip &amp; Ortaklık İlanları</h3>
+            <div id="ilanListesi"></div>
+          </div>
+        </div>
+      </div>
 
- <div class="iki-kolon">
- <div>
- <h3>Ortak Zevk & Geliştirici Odaları</h3>
- <div id="sohbetKutu" class="sohbet-kutu"></div>
- <form id="sohbetFormu">
- <p><input type="text" name="kisi" placeholder="Adın / Stüdyon" required maxlength="30"></p>
- <p><input type="text" name="metin" placeholder="Mesajını yaz..." required maxlength="300"></p>
- <button type="submit">Gönder</button>
- </form>
- </div>
+      <!-- 2. SEKME: 5 GELİŞTİRİCİ ATÖLYESİ -->
+      <div id="agModOdalar" class="ag-mod-panel" hidden>
+        <div id="sohbetKutu" class="sohbet-kutu"></div>
+        <div id="sohbetEkOnizleme" class="ek-onizleme" hidden></div>
+        <form id="sohbetFormu" class="zengin-sohbet-form">
+          <div class="sohbet-form-ust">
+            <input type="text" name="kisi" placeholder="Adın / Stüdyon" required maxlength="30">
+            <select name="devEtiket" class="dev-etiket-sec" aria-label="Paylaşım türü"><option value="">Genel</option><option value="Büyük Güncelleme">Büyük Güncelleme</option><option value="Teknik Destek">Teknik Destek</option><option value="Tasarım">Tasarım</option><option value="Postmortem">Postmortem</option></select>
+            <div class="sohbet-araclar">
+              <label class="arac-btn" title="Ekran görüntüsü veya konsept çizim ekle">
+                <input type="file" id="sohbetGorselInput" accept="image/*" hidden>
+                <span id="sohbetGorselIkon"></span> Görsel
+              </label>
+              <button type="button" id="sohbetOyunBtn" class="arac-btn" title="Oyun kartı ekle"></button>
+            </div>
+          </div>
+          <div id="sohbetOyunSecici" class="oyun-secici-kutu" hidden>
+            <input type="text" id="sohbetOyunAra" list="agOyunListesi" placeholder="Referans göstermek istediğin oyunu seç...">
+            <datalist id="agOyunListesi"></datalist>
+            <button type="button" id="sohbetOyunEkleBtn" class="ikincil">Karta Ekle</button>
+            <button type="button" id="sohbetOyunKapatBtn" class="ikincil">İptal</button>
+          </div>
+          <div class="sohbet-girdi-satir">
+            <input type="text" name="metin" placeholder="Teknik soru, devlog veya geri bildirim yaz..." maxlength="400">
+            <button type="submit">Gönder</button>
+          </div>
+        </form>
+      </div>
 
- <div>
- <h3>Ekip İlanları</h3>
- <form id="ilanFormu">
- <p><input type="text" name="kisi" placeholder="Adın / Stüdyon" required maxlength="40"></p>
- <p><input type="text" name="rol" placeholder="Aradığın rol (örn: Programcı, Müzisyen)" required maxlength="50"></p>
- <p><textarea name="metin" rows="2" placeholder="Projeni ve ne aradığını anlat..." required maxlength="300"></textarea></p>
- <button type="submit">İlan Ver</button>
- </form>
- <div id="ilanListesi" style="margin-top:16px;"></div>
- </div>
- </div>
- </section>
- </main>
+      <!-- 3. SEKME: ÖZEL MESAJ (DM) -->
+      <div id="agModDm" class="ag-mod-panel" hidden>
+        <div class="dm-izgara">
+          <aside class="dm-liste-kolon">
+            <div class="dm-yeni-kutu">
+              <input type="text" id="dmYeniKisi" list="dmUyeListesi" placeholder="Geliştirici / kullanıcı adı..." maxlength="30">
+              <datalist id="dmUyeListesi"></datalist>
+              <button type="button" id="dmBaslatBtn">Başlat</button>
+            </div>
+            <div id="dmKonusmaListesi" class="dm-konusmalar"></div>
+          </aside>
+          <div class="dm-sohbet-kolon">
+            <div id="dmBaslik" class="dm-baslik"></div>
+            <div id="dmAkis" class="sohbet-kutu dm-akis"></div>
+            <div id="dmEkOnizleme" class="ek-onizleme" hidden></div>
+            <form id="dmFormu" class="zengin-sohbet-form">
+              <div class="sohbet-form-ust">
+                <input type="text" name="ben" id="dmBenInput" placeholder="Senin adın" required maxlength="30">
+                <div class="sohbet-araclar">
+                  <label class="arac-btn" title="Görsel / taslak ekle">
+                    <input type="file" id="dmGorselInput" accept="image/*" hidden>
+                    <span id="dmGorselIkon"></span> Görsel
+                  </label>
+                  <button type="button" id="dmOyunBtn" class="arac-btn" title="Oyun kartı paylaş"></button>
+                </div>
+              </div>
+              <div id="dmOyunSecici" class="oyun-secici-kutu" hidden>
+                <input type="text" id="dmOyunAra" list="agOyunListesi" placeholder="Paylaşmak istediğin oyunu seç...">
+                <button type="button" id="dmOyunEkleBtn" class="ikincil">Karta Ekle</button>
+                <button type="button" id="dmOyunKapatBtn" class="ikincil">İptal</button>
+              </div>
+              <div class="sohbet-girdi-satir">
+                <input type="text" name="metin" placeholder="Proje veya ekip mesajını yaz..." maxlength="400">
+                <button type="submit">Gönder</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
- <footer>
- <div class="footer-izgara">
- <div>
- <b class="footer-marka">IndieVerse</b>
- <p>Bağımsız oyunların keşfedildiği, puanlandığı ve birlikte büyütüldüğü topluluk.</p>
- </div>
- <div>
- <b>Keşfet</b>
- <a href="oyuncu.html">Oyun Keşfet</a>
- <a href="topluluk.html">Topluluk</a>
- <a href="index.html#yolculuk">Evrim Yolculuğu</a>
- </div>
- <div>
- <b>Geliştiriciler</b>
- <a href="gelistirici.html">Geliştirici Paneli</a>
- <a href="ag.html">Geliştirici Ağı</a>
- <a href="uye.html">Üye Ol</a>
- </div>
- </div>
- <p class="footer-alt">&copy; 2026 IndieVerse &middot; Ağ Tabanlı Programlama Projesi &middot; Yeterince hızlı yüzersen ejderhaya dönüşürsün </p>
- </footer>
+  <footer>
+    <div class="footer-izgara">
+      <div>
+        <b class="footer-marka">IndieVerse</b>
+        <p>Bağımsız ve kült oyunların keşfedildiği, geliştiricilerin ekip kurduğu topluluk.</p>
+      </div>
+      <div>
+        <b>Keşfet</b>
+        <a href="oyuncu.html">Oyun Keşfet</a>
+        <a href="topluluk.html">Topluluk</a>
+        <a href="index.html#yolculuk">Evrim Yolculuğu</a>
+      </div>
+      <div>
+        <b>Geliştiriciler</b>
+        <a href="gelistirici.html">Geliştirici Paneli</a>
+        <a href="ag.html">Geliştirici Ağı</a>
+        <a href="uye.html">Üye Ol</a>
+      </div>
+    </div>
+    <p class="footer-alt">&copy; 2026 IndieVerse &middot; Ağ Tabanlı Programlama Projesi &middot; Yeterince hızlı yüzersen ejderhaya dönüşürsün</p>
+  </footer>
 
- <script src="js/ikon.js?v=140"></script>
- <script src="js/ortak.js?v=140"></script>
-  <script src="js/api.js?v=140"></script>
- <script src="js/ag.js?v=140"></script>
- <script src="js/efekt.js?v=140"></script>
- <script src="js/pro.js?v=140"></script>
- <script src="js/peri.js?v=140"></script>
+  <script src="js/ikon.js?v=180"></script>
+  <script src="js/katalog.js?v=180"></script>
+  <script src="js/ortak.js?v=180"></script>
+  <script src="js/api.js?v=180"></script>
+  <script src="js/ag.js?v=180"></script>
+  <script src="js/efekt.js?v=180"></script>
+  <script src="js/pro.js?v=180"></script>
+  <script src="js/peri.js?v=180"></script>
 </body>
 </html>

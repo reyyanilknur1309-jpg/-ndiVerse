@@ -19,7 +19,7 @@ const IV = {
     { id: "atmosfer", ad: "Atmosfer" }
   ],
 
-  /* ---------- Evrim yolculuğu (7 form + evrim şartları) ---------- */
+  /* ---------- Evrim yolculuğu (8 form + evrim şartları) ---------- */
   seviyeler: [
     {
       ad: "Balık", esik: 0, resim: "seviye-balik", renk: "#4cc9ff",
@@ -45,15 +45,23 @@ const IV = {
       sartKontrol: d => d.paylasim >= 1 || d.yorum >= 2
     },
     {
-      ad: "Yavru Ejderha", esik: 85, resim: "seviye-yavru", renk: "#5eead4",
-      slogan: "İlk nefesini aldın.",
+      ad: "Yavru Ejderha", esik: 80, resim: "seviye-yavru", renk: "#5eead4",
+      slogan: "Kabuktan ilk nefesini aldın.",
       aciklama: "Enerjin yüksek, merakın hâlâ taze. Başkalarının oyunlarını ilerletiyorsun.",
       ozellikler: ["Enerjik", "Oyuncu", "Hızla gelişen"],
       sartMetin: "1 oyuna 4 kriter puanı ver veya 2 oyun favorile",
       sartKontrol: d => d.detayPuan >= 1 || d.favori >= 2
     },
     {
-      ad: "Ejderha", esik: 160, resim: "seviye-ejderha1", renk: "#4c8dff",
+      ad: "Bebek Ejderha", esik: 125, resim: "seviye-bebek", renk: "#60b8ff",
+      slogan: "Kabuğundan tamamen çıktın, ilk adımların atıldı.",
+      aciklama: "Artık kabuk geride kaldı. Topluluğu özgürce keşfediyor, kendi sesini oluşturuyorsun.",
+      ozellikler: ["Sevimli", "Cesur adımlar", "Hızla büyüyen"],
+      sartMetin: "En az 2 oyun puanla ve 1 paylaşım/yorum yap",
+      sartKontrol: d => d.puanlanan >= 2 && (d.paylasim + d.yorum) >= 1
+    },
+    {
+      ad: "Ejderha", esik: 185, resim: "seviye-ejderha1", renk: "#4c8dff",
       slogan: "Kanatların gökyüzünü tanıyor.",
       aciklama: "Görüşlerin güveniliyor. Geliştiriciler senin geri bildirimini bekliyor.",
       ozellikler: ["Güçlü", "Özgür", "Lider ruhlu"],
@@ -61,7 +69,7 @@ const IV = {
       sartKontrol: d => d.puanlanan >= 3 && (d.paylasim + d.yorum) >= 3
     },
     {
-      ad: "Kadim Ejder", esik: 280, resim: "seviye-ejderha2", renk: "#b794ff",
+      ad: "Kadim Ejder", esik: 300, resim: "seviye-ejderha2", renk: "#b794ff",
       slogan: "Bilgeliğin topluluğa yol gösteriyor.",
       aciklama: "Birikimle konuşuyorsun. Yeni gelenlere rehberlik eden nadir isimlerdensin.",
       ozellikler: ["Bilge", "Saygın", "Yol gösterici"],
@@ -69,7 +77,7 @@ const IV = {
       sartKontrol: d => d.puanlanan >= 5 && d.basarimSayisi >= 3
     },
     {
-      ad: "Evren Bekçisi", esik: 450, resim: "seviye-baloncuk", renk: "#ffd36b",
+      ad: "Evren Bekçisi", esik: 480, resim: "seviye-baloncuk", renk: "#ffd36b",
       slogan: "Hem denizi hem göğü biliyorsun.",
       aciklama: "En üst seviye. IndieVerse evreninde balıktan ejderhaya her dönüşümün tanığısın.",
       ozellikler: ["Efsanevi", "Her şeyi gören", "Evrenin koruyucusu"],
@@ -159,160 +167,7 @@ const IV = {
 
   /* ---------- Oyun verisi ---------- */
   ornekOyunlar() {
-    return [
-      {
-        id: "indie_hk",
-        studyo: "Team Cherry",
-        ad: "Hollow Knight",
-        tur: "platform",
-        atmosfer: "psikolojik",
-        platformlar: ["pc", "konsol"],
-        asama: "tam",
-        anahtar: ["metroidvania", "keşif", "karanlık", "elle-çizim", "boss", "böcek", "yeraltı", "zor", "platform", "aksiyon"],
-        amac: "Unutulmuş yeraltı krallığı Hallownest'in sırlarını keşfetmek",
-        aciklama: "Elle çizilmiş 2B dünyası, akıcı dövüş mekanikleri ve melankolik müzikleriyle bağımsız metroidvania türünün başyapıtlarından biri.",
-        demo: "https://www.hollowknight.com/",
-        kapak: "",
-        beta: true,
-        benim: false,
-        oylar: {},
-        detaylar: {},
-        yorumlar: []
-      },
-      {
-        id: "indie_sv",
-        studyo: "ConcernedApe",
-        ad: "Stardew Valley",
-        tur: "strateji",
-        atmosfer: "rahat",
-        platformlar: ["pc", "konsol", "mobil"],
-        asama: "tam",
-        anahtar: ["çiftlik", "cozy", "sakin", "kasaba", "piksel", "rahatlatıcı", "balıkçılık", "maden", "simülasyon", "huzurlu"],
-        amac: "Büyükbabandan kalan eski çiftliği canlandırıp huzurlu bir hayat kurmak",
-        aciklama: "Tek bir geliştirici tarafından yapılan, ekin ekip kasaba halkıyla dostluk kurabileceğin sıcak ve rahatlatıcı bir köy yaşamı deneyimi.",
-        demo: "https://www.stardewvalley.net/",
-        kapak: "",
-        beta: true,
-        benim: false,
-        oylar: {},
-        detaylar: {},
-        yorumlar: []
-      },
-      {
-        id: "indie_ut",
-        studyo: "Toby Fox",
-        ad: "Undertale",
-        tur: "rpg",
-        atmosfer: "piksel",
-        platformlar: ["pc", "konsol"],
-        asama: "tam",
-        anahtar: ["hikâye", "seçim", "müzik", "piksel", "kararlılık", "duygusal", "mizah", "rpg", "retro", "canavar"],
-        amac: "Kimseyi incitmek zorunda olmadığın özgün bir yeraltı hikâyesini yaşamak",
-        aciklama: "Her seçiminin dünyayı ve karakterleri etkilediği, mizahı, unutulmaz müzikleri ve duygusal hikâyesiyle kült olmuş bağımsız RPG.",
-        demo: "https://undertale.com/",
-        kapak: "",
-        beta: true,
-        benim: false,
-        oylar: {},
-        detaylar: {},
-        yorumlar: []
-      },
-      {
-        id: "indie_hd",
-        studyo: "Supergiant Games",
-        ad: "Hades",
-        tur: "rpg",
-        atmosfer: "psikolojik",
-        platformlar: ["pc", "konsol", "mobil"],
-        asama: "tam",
-        anahtar: ["roguelike", "mitoloji", "aksiyon", "hikâye", "hızlı", "yunan", "yeraltı", "savaş", "kaçış", "boss"],
-        amac: "Yeraltı dünyasından kaçmaya çalışırken her denemede güçlenmek",
-        aciklama: "Yunan mitolojisini hızlı aksiyon ve her başarısızlıkta derinleşen diyaloglarla birleştiren ödüllü bağımsız roguelike.",
-        demo: "https://www.supergiantgames.com/games/hades/",
-        kapak: "",
-        beta: true,
-        benim: false,
-        oylar: {},
-        detaylar: {},
-        yorumlar: []
-      },
-      {
-        id: "indie_ow",
-        studyo: "Mobius Digital",
-        ad: "Outer Wilds",
-        tur: "bulmaca",
-        atmosfer: "hepsi",
-        platformlar: ["pc", "konsol"],
-        asama: "tam",
-        anahtar: ["uzay", "gizem", "zaman-döngüsü", "keşif", "bilimkurgu", "gezegen", "bulmaca", "macera", "güneş", "arkeoloji"],
-        amac: "22 dakikalık zaman döngüsüne sıkışmış bir güneş sisteminin sırrını çözmek",
-        aciklama: "Sadece merakının ve keşfettiğin bilgilerin seni ilerlettiği, her gezegenin zamanla değiştiği eşsiz bir uzay gizemi.",
-        demo: "https://www.mobiusdigitalgames.com/outer-wilds.html",
-        kapak: "",
-        beta: true,
-        benim: false,
-        oylar: {},
-        detaylar: {},
-        yorumlar: []
-      },
-      {
-        id: "indie_cl",
-        studyo: "Maddy Makes Games",
-        ad: "Celeste",
-        tur: "platform",
-        atmosfer: "piksel",
-        platformlar: ["pc", "konsol"],
-        asama: "tam",
-        anahtar: ["tırmanış", "piksel", "platform", "müzik", "azim", "dağ", "zor", "hikâye", "retro", "hızlı"],
-        amac: "Madeline ile Celeste Dağı'nın zirvesine ulaşmak",
-        aciklama: "Hassas kontrolleri, anında yeniden deneme akışı ve vazgeçmemeyi anlatan samimi hikâyesiyle modern piksel platform klasiği.",
-        demo: "https://store.steampowered.com/app/504230/Celeste/",
-        kapak: "",
-        beta: true,
-        benim: false,
-        oylar: {},
-        detaylar: {},
-        yorumlar: []
-      },
-      {
-        id: "indie_lm",
-        studyo: "Playdead",
-        ad: "LIMBO",
-        tur: "korku",
-        atmosfer: "psikolojik",
-        platformlar: ["pc", "konsol", "mobil"],
-        asama: "tam",
-        anahtar: ["korku", "karanlık", "bulmaca", "atmosfer", "monokrom", "gölge", "gerilim", "ürpertici", "siyah-beyaz", "kısa"],
-        amac: "Karanlık ve tekinsiz bir dünyada kayıp kız kardeşini aramak",
-        aciklama: "Siyah-beyaz gölge sanatı, ürpertici sessizliği ve zekice fizik bulmacalarıyla bağımsız korku-atmosfer türünün öncülerinden.",
-        demo: "https://playdead.com/games/limbo/",
-        kapak: "",
-        beta: true,
-        benim: false,
-        oylar: {},
-        detaylar: {},
-        yorumlar: []
-      },
-      {
-        id: "indie_ds",
-        studyo: "Klei Entertainment",
-        ad: "Don't Starve",
-        tur: "hayatta-kalma",
-        atmosfer: "psikolojik",
-        platformlar: ["pc", "konsol", "mobil"],
-        asama: "tam",
-        anahtar: ["hayatta-kalma", "gotik", "üretim", "keşif", "karanlık", "gece", "kamp", "zor", "bilim", "büyü"],
-        amac: "Bilim ve büyünün karıştığı vahşi dünyada geceye karşı hayatta kalmak",
-        aciklama: "Gotik çizim tarzı, sert mevsim döngüleri ve elinden tutmayan keşif yapısıyla bağımsız hayatta kalma türünün kült ismi.",
-        demo: "https://www.klei.com/games/dont-starve",
-        kapak: "",
-        beta: true,
-        benim: false,
-        oylar: {},
-        detaylar: {},
-        yorumlar: []
-      }
-    ];
+    return Array.isArray(window.IVKatalog) ? window.IVKatalog.map(o => Object.assign({}, o, { oylar: {}, detaylar: {}, yorumlar: [] })) : [];
   },
   oyunlariGetir() {
     let liste = this.oku(this.ANAHTAR, null);
@@ -510,7 +365,7 @@ const IV = {
 
     const etiketler = [
       favori ? `<span class="etiket durum">${_I("kupa", 13)} Topluluk Favorisi</span>` : "",
-      `<span class="etiket">${this.temiz(this.turler[o.tur] || o.tur)}</span>`,
+      `<span class="etiket">${this.temiz(this.turler[o.tur] || o.tur)}</span><span class="etiket kat-rozet ${(o.kat && o.kat !== "indie") ? "kult" : "indie"}">${(o.kat && o.kat !== "indie") ? "Popüler &amp; Kült" : "Bağımsız"}</span>${o.sure ? `<span class="etiket sure-rozet">${_I("saat", 12)} ~${Number(o.sure)} sa</span>` : ""}`,
       `<span class="etiket">${this.temiz(this.atmosferler[o.atmosfer] || o.atmosfer)}</span>`,
       `<span class="etiket durum">${this.temiz(this.asamalar[o.asama] || o.asama)}</span>`,
       ...(o.platformlar || []).map(p => `<span class="etiket">${this.temiz(this.platformlar[p] || p)}</span>`)
@@ -1353,9 +1208,10 @@ const IV = {
     { seviye: 1, ad: "4 Durumlu Oyun Rafı", aciklama: "Oyunları Oynuyorum, Bitirdim, İstek Listesi olarak işaretleme" },
     { seviye: 2, ad: "Özel Profil Unvanı", aciklama: "Profilinde ve toplulukta görünen özel unvan seçimi" },
     { seviye: 3, ad: "İkili Oyun Karşılaştırma", aciklama: "İki oyunun 4 kriterini yan yana kıyaslama" },
-    { seviye: 4, ad: "Güvenilir Eleştirmen & Baloncuk Çerçeve", aciklama: "1.25× oy ağırlığı + ışıltılı baloncuk profil çerçevesi" },
-    { seviye: 5, ad: "Öne Çıkan Üretici Rozeti", aciklama: "Geliştirici Ağı ve toplulukta Kadim Ejder güven vurgusu" },
-    { seviye: 6, ad: "Evren Bekçisi Aurası", aciklama: "Altın evren çerçevesi ve tüm ayrıcalıklara tam erişim" }
+    { seviye: 4, ad: "Anlık Hikâye & Anket Ustası", aciklama: "Toplulukta 24 saatlik Hikâye paylaşımı ve canlı anketlerde öne çıkma" },
+    { seviye: 5, ad: "Güvenilir Eleştirmen & Baloncuk Çerçeve", aciklama: "1.25× oy ağırlığı + ışıltılı baloncuk profil çerçevesi" },
+    { seviye: 6, ad: "Öne Çıkan Üretici Rozeti", aciklama: "Geliştirici Ağı ve toplulukta Kadim Ejder güven vurgusu" },
+    { seviye: 7, ad: "Evren Bekçisi Aurası", aciklama: "Altın evren çerçevesi ve tüm ayrıcalıklara tam erişim" }
   ];
 
   IV.UNVANLAR = [
@@ -1374,9 +1230,9 @@ const IV = {
       rafAcik: svIdx >= 1,
       unvanAcik: svIdx >= 2,
       karsilastirAcik: svIdx >= 3,
-      baloncukCerceve: svIdx >= 4,
-      guvenilirElestirmen: svIdx >= 4,
-      oyAgirligi: svIdx >= 4 ? 1.25 : 1.0,
+      baloncukCerceve: svIdx >= 5,
+      guvenilirElestirmen: svIdx >= 5,
+      oyAgirligi: svIdx >= 5 ? 1.25 : 1.0,
       liste: IV.AYRICALIKLAR.map(a => Object.assign({}, a, { acik: svIdx >= a.seviye }))
     };
   };
@@ -1401,7 +1257,7 @@ const IV = {
       let w = 1;
       if (kim.startsWith("u:")) {
         const ad = kim.slice(2);
-        if (IV.hesapBul(ad) && IV.seviyeBul(IV.xpToplam(ad), ad).i >= 4) w = 1.25;
+        if (IV.hesapBul(ad) && IV.seviyeBul(IV.xpToplam(ad), ad).i >= 5) w = 1.25;
       }
       toplam += Number(puan) * w;
       agirlikToplam += w;
@@ -1561,15 +1417,54 @@ const IV = {
 
 /* v14: Gerçek bağımsız oyun kataloğunu (sıfır sahte oy/yorum) mevcut kullanıcı oyunlarını koruyarak ekle */
 (function () {
+  /* v18: 307 oyunluk kataloğu eksik ID'lere göre her açılışta güvenle eşitle (oyları ve kullanıcı oyunlarını korur) */
   try {
-    if (!localStorage.getItem("indieverse_v14_katalog")) {
-      const mevcut = IV.oku(IV.ANAHTAR, []);
-      const idler = new Set((Array.isArray(mevcut) ? mevcut : []).map(o => o && o.id));
-      const eklenen = IV.ornekOyunlar().filter(o => !idler.has(o.id));
-      if (eklenen.length) {
-        IV.yaz(IV.ANAHTAR, (Array.isArray(mevcut) ? mevcut : []).concat(eklenen));
+    const katalog = IV.ornekOyunlar();
+    const mevcut = IV.oku(IV.ANAHTAR, []);
+    if (Array.isArray(mevcut) && mevcut.length) {
+      const katMap = new Map(katalog.map(o => [o.id, o]));
+      const idler = new Set();
+      let degisti = false;
+      mevcut.forEach(o => {
+        if (!o || !o.id) return;
+        idler.add(o.id);
+        const ref = katMap.get(o.id);
+        if (ref) {
+          if (!o.kat && ref.kat) { o.kat = ref.kat; degisti = true; }
+          if (!o.sure && ref.sure) { o.sure = ref.sure; degisti = true; }
+        }
+      });
+      const eklenen = katalog.filter(o => !idler.has(o.id));
+      if (eklenen.length || degisti) {
+        IV.yaz(IV.ANAHTAR, mevcut.concat(eklenen));
       }
-      localStorage.setItem("indieverse_v14_katalog", "1");
     }
+    localStorage.setItem("indieverse_v18_katalog", String(katalog.length));
   } catch (e) {}
+
+  /* ---------- v16: Ortak Tarayıcı İçi Görsel Sıkıştırma (Canvas JPEG) ---------- */
+  IV.gorselSikistir = function (dosya, maxW = 560, kalite = 0.78) {
+    return new Promise((resolve, reject) => {
+      if (!dosya || !dosya.type || !dosya.type.startsWith("image/")) {
+        reject(new Error("Geçersiz görsel"));
+        return;
+      }
+      const okuyucu = new FileReader();
+      okuyucu.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const oran = Math.min(1, maxW / img.width);
+          const c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(img.width * oran));
+          c.height = Math.max(1, Math.round(img.height * oran));
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          resolve(c.toDataURL("image/jpeg", kalite));
+        };
+        img.onerror = () => reject(new Error("Görsel okunamadı"));
+        img.src = okuyucu.result;
+      };
+      okuyucu.onerror = () => reject(new Error("Dosya okunamadı"));
+      okuyucu.readAsDataURL(dosya);
+    });
+  };
 })();

@@ -1,160 +1,248 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>IndieVerse - Topluluk</title>
-   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IndieVerse - Topluluk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/stil.css?v=140">
- <link rel="icon" href="img/favicon.ico" sizes="any">
- <link rel="icon" type="image/png" href="img/ikon-192.png">
- <link rel="apple-touch-icon" href="img/ikon-180.png">
- <link rel="manifest" href="manifest.json">
- <meta name="theme-color" content="#050b24">
- <meta name="description" content="IndieVerse: bağımsız oyunları keşfet, puanla, topluluğa katıl ve ejderhaya dönüş.">
+  <link rel="stylesheet" href="css/stil.css?v=180">
+  <link rel="icon" href="img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="img/ikon-192.png">
+  <link rel="apple-touch-icon" href="img/ikon-180.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#050b24">
+  <meta name="description" content="IndieVerse: bağımsız oyunları keşfet, puanla, topluluğa katıl ve ejderhaya dönüş.">
 </head>
 <body>
 
- <header>
- <h1>IndieVerse</h1>
- <nav>
- <ul>
- <li><a href="index.html">Ana Sayfa</a></li>
- <li><a href="oyuncu.html">Oyun Keşfet</a></li>
- <li><a href="gelistirici.html">Geliştirici Paneli</a></li>
- <li><a href="ag.html">Geliştirici Ağı</a></li>
- <li><a href="topluluk.html" class="aktif">Topluluk</a></li>
- <li><a href="uye.html">Üye Ol</a></li>
- </ul>
- </nav>
- </header>
+  <header>
+    <h1>IndieVerse</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="oyuncu.html">Oyun Keşfet</a></li>
+        <li><a href="gelistirici.html">Geliştirici Paneli</a></li>
+        <li><a href="ag.html">Geliştirici Ağı</a></li>
+        <li><a href="topluluk.html" class="aktif">Topluluk</a></li>
+        <li><a href="uye.html">Üye Ol</a></li>
+      </ul>
+    </nav>
+  </header>
 
- <main>
- <div class="banner uzun">
- <img src="img/sualti.png" alt="Su altı mercan resifinde ejderha ve deniz kaplumbağası">
- <div class="banner-yazi">
- <h2>Topluluk</h2>
- <p>Oyunlara yorum yap, oyun öner, yeni oyunlar keşfet.</p>
- </div>
- </div>
+  <main>
+    <div class="banner uzun">
+      <img src="img/sualti.png" alt="Su altı mercan resifinde ejderha ve deniz kaplumbağası">
+      <div class="banner-yazi">
+        <h2>Topluluk</h2>
+        <p>Anlık hikâye paylaş, canlı anket aç, video ve ekran görüntüsüyle oyun konuş.</p>
+      </div>
+    </div>
 
+    <blockquote class="oyun-soz"><p>“Bir gün hayran olduğun insanlar kadar iyi olabileceğini bilmek... içini kararlılıkla dolduruyor.”</p><cite>— Undertale</cite></blockquote>
 
- <blockquote class="oyun-soz"><p>“Bir gün hayran olduğun insanlar kadar iyi olabileceğini bilmek... içini kararlılıkla dolduruyor.”</p><cite>— Undertale</cite></blockquote>
+    <div class="topluluk-izgara">
 
- <div class="topluluk-izgara">
+      <div class="ana-kolon">
 
- <div class="ana-kolon">
+        <div class="sekmeler topluluk-mod-bar" id="toplulukModBar" role="tablist">
+          <button type="button" class="sekme aktif" data-tmod="akis" role="tab">Sosyal Akış &amp; Hikâyeler</button>
+          <button type="button" class="sekme" data-tmod="sohbet" role="tab">Oyuncu Sohbet Odaları (5 Oda)</button>
+        </div>
 
- <section id="paylasim-alani">
- <h2>Ne oynuyorsun?</h2>
- <div class="uyari">
- Bu sürümde paylaşımlar yalnızca senin tarayıcında saklanır (demo). Herkesin birbirini görmesi için
- ileride bir sunucu/veritabanı bağlanacak.
- </div>
+        <div id="toplulukModAkis">
 
- <form id="gonderiFormu">
- <div class="form-izgara">
- <p>
- <label for="gKisi">Adın:</label><br>
- <input type="text" id="gKisi" name="kisi" placeholder="Örn: Zehra" required maxlength="30">
- </p>
- <p>
- <label for="gTur">Paylaşım türü:</label><br>
- <select id="gTur" name="tur">
- <option value="yorum"> Oyuna yorum</option>
- <option value="oneri"> Oyun öner</option>
- <option value="paylasim"> Genel paylaşım</option>
- </select>
- </p>
- <p>
- <label for="gOyun">Oyun adı:</label><br>
- <input type="text" id="gOyun" name="oyun" list="oyunListesi" maxlength="60" placeholder="Listeden seç ya da kendin yaz">
- <datalist id="oyunListesi"></datalist>
- </p>
- <p id="puanAlani">
- <label for="gPuan">Puanın:</label><br>
- <select id="gPuan" name="puan">
- <option value="5">★★★★★ (5)</option>
- <option value="4">★★★★☆ (4)</option>
- <option value="3">★★★☆☆ (3)</option>
- <option value="2">★★☆☆☆ (2)</option>
- <option value="1">★☆☆☆☆ (1)</option>
- </select>
- </p>
- </div>
+        <!-- 24 Saatlik Anlık Hikâye Şeridi -->
+        <section id="hikaye-alani" class="hikaye-bolum">
+          <div class="hikaye-ust">
+            <h2>Anlık Hikâyeler <small>(24 saat)</small></h2>
+          </div>
+          <div id="hikayeSeridi" class="hikaye-seridi"></div>
+          <form id="hikayeFormu" class="hikaye-form" hidden>
+            <div class="hikaye-form-satir">
+              <input type="text" id="hKisi" placeholder="Adın" maxlength="30" required>
+              <input type="text" id="hMetin" placeholder="Şu an ne oynuyorsun veya geliştiriyorsun?" maxlength="140" required>
+            </div>
+            <div class="hikaye-form-alt">
+              <label class="arac-btn">
+                <input type="file" id="hGorselInput" accept="image/*" hidden>
+                <span id="hGorselIkon"></span> Görsel Ekle (opsiyonel)
+              </label>
+              <span id="hGorselDurum" class="ek-durum"></span>
+              <div class="hikaye-form-btnler">
+                <button type="button" id="hIptalBtn" class="ikincil">İptal</button>
+                <button type="submit">Hikâyeyi Paylaş</button>
+              </div>
+            </div>
+          </form>
+        </section>
 
- <p>
- <label for="gMetin">Düşüncelerin:</label><br>
- <textarea id="gMetin" name="metin" rows="3" maxlength="400" required
- placeholder="Neler düşünüyorsun? #korku #cozy gibi etiketler kullanabilirsin"></textarea>
- </p>
+        <!-- Zengin Paylaşım Kutusu -->
+        <section id="paylasim-alani">
+          <h2>Ne oynuyorsun?</h2>
 
- <button type="submit">Paylaş</button>
- </form>
- </section>
+          <div id="alintiOnizleme" class="alinti-onizleme" hidden></div>
 
- <section id="akis-alani">
- <h2>Akış</h2>
- <div class="sekmeler" id="sekmeler">
- <button type="button" class="sekme aktif" data-sekme="akis">Akış</button>
- <button type="button" class="sekme" data-sekme="oneri">Öneriler</button>
- <button type="button" class="sekme" data-sekme="yorum">Yorumlar</button>
- <button type="button" class="sekme" data-sekme="populer">Popüler</button>
- </div>
- <p><input type="text" id="akisArama" placeholder="Ara: oyun, kişi veya #etiket"></p>
- <div id="akis"></div>
- </section>
+          <form id="gonderiFormu">
+            <div class="form-izgara">
+              <p>
+                <label for="gKisi">Adın:</label><br>
+                <input type="text" id="gKisi" name="kisi" placeholder="Örn: Zehra" required maxlength="30">
+              </p>
+              <p>
+                <label for="gTur">Paylaşım türü:</label><br>
+                <select id="gTur" name="tur">
+                  <option value="yorum">Oyuna yorum</option>
+                  <option value="oneri">Oyun öner</option>
+                  <option value="tartisma">Yeni Çıkan / Gündem Tartışması</option>
+                  <option value="paylasim">Genel paylaşım</option>
+                </select>
+              </p>
+              <p>
+                <label for="gOyun">Oyun adı:</label><br>
+                <input type="text" id="gOyun" name="oyun" list="oyunListesi" maxlength="60" placeholder="Listeden seç ya da kendin yaz">
+                <datalist id="oyunListesi"></datalist>
+              </p>
+              <p id="puanAlani">
+                <label for="gPuan">Puanın:</label><br>
+                <select id="gPuan" name="puan">
+                  <option value="5">5 / 5 (Harika)</option>
+                  <option value="4">4 / 5 (Çok İyi)</option>
+                  <option value="3">3 / 5 (İyi)</option>
+                  <option value="2">2 / 5 (Orta)</option>
+                  <option value="1">1 / 5 (Zayıf)</option>
+                </select>
+              </p>
+            </div>
 
- </div>
+            <p>
+              <label for="gMetin">Düşüncelerin:</label><br>
+              <textarea id="gMetin" name="metin" rows="3" maxlength="500" required
+                placeholder="Neler düşünüyorsun? #korku #cozy etiketleri, @kullanici ve ||spoiler|| kullanabilirsin"></textarea>
+            </p>
 
- <aside class="yan-kolon">
- <div class="yan-kutu">
- <h3>Gündemdeki Etiketler</h3>
- <div id="etiketBulutu" class="etiketler"></div>
- </div>
- <div class="yan-kutu">
- <h3>En Yüksek Puanlı Oyunlar</h3>
- <ol id="enIyiler" class="en-iyiler"></ol>
- </div>
- <div class="yan-kutu">
- <h3>Topluluk</h3>
- <p id="istatistik"></p>
- </div>
- </aside>
+            <!-- Medya ve Anket Araç Çubuğu -->
+            <div class="gonderi-arac-bar">
+              <label class="arac-btn" title="Ekran görüntüsü veya çizim ekle">
+                <input type="file" id="gGorselInput" accept="image/*" hidden>
+                <span id="gGorselIkon"></span> Görsel
+              </label>
+              <button type="button" id="gVideoBtn" class="arac-btn"></button>
+              <button type="button" id="gAnketBtn" class="arac-btn"></button>
+            </div>
 
- </div>
- </main>
+            <div id="gGorselOnizleme" class="ek-onizleme" hidden></div>
 
- <footer>
- <div class="footer-izgara">
- <div>
- <b class="footer-marka">IndieVerse</b>
- <p>Bağımsız oyunların keşfedildiği, puanlandığı ve birlikte büyütüldüğü topluluk.</p>
- </div>
- <div>
- <b>Keşfet</b>
- <a href="oyuncu.html">Oyun Keşfet</a>
- <a href="topluluk.html">Topluluk</a>
- <a href="index.html#yolculuk">Evrim Yolculuğu</a>
- </div>
- <div>
- <b>Geliştiriciler</b>
- <a href="gelistirici.html">Geliştirici Paneli</a>
- <a href="ag.html">Geliştirici Ağı</a>
- <a href="uye.html">Üye Ol</a>
- </div>
- </div>
- <p class="footer-alt">&copy; 2026 IndieVerse &middot; Ağ Tabanlı Programlama Projesi &middot; Yeterince hızlı yüzersen ejderhaya dönüşürsün </p>
- </footer>
+            <div id="gVideoKutu" class="ek-panel" hidden>
+              <input type="url" id="gVideoUrl" placeholder="YouTube bağlantısı yapıştır (örn: https://youtu.be/...)">
+            </div>
 
- <script src="js/ikon.js?v=140"></script>
- <script src="js/ortak.js?v=140"></script>
-  <script src="js/api.js?v=140"></script>
- <script src="js/topluluk.js?v=140"></script>
- <script src="js/efekt.js?v=140"></script>
- <script src="js/pro.js?v=140"></script>
- <script src="js/peri.js?v=140"></script>
+            <div id="gAnketKutu" class="ek-panel" hidden>
+              <div class="anket-girdiler">
+                <input type="text" class="anket-sec-input" placeholder="1. Seçenek (örn: Hollow Knight)" maxlength="60">
+                <input type="text" class="anket-sec-input" placeholder="2. Seçenek (örn: Celeste)" maxlength="60">
+                <input type="text" class="anket-sec-input" placeholder="3. Seçenek (opsiyonel)" maxlength="60">
+                <input type="text" class="anket-sec-input" placeholder="4. Seçenek (opsiyonel)" maxlength="60">
+              </div>
+            </div>
+
+            <button type="submit">Paylaş</button>
+          </form>
+        </section>
+
+        <!-- Paylaşım Akışı -->
+        <section id="akis-alani">
+          <h2>Akış</h2>
+          <div class="sekmeler" id="sekmeler">
+            <button type="button" class="sekme aktif" data-sekme="akis">Akış</button>
+            <button type="button" class="sekme" data-sekme="oneri">Öneriler</button>
+            <button type="button" class="sekme" data-sekme="yorum">Yorumlar</button>
+            <button type="button" class="sekme" data-sekme="populer">Popüler</button>
+            <button type="button" class="sekme" data-sekme="kayitli">Kaydedilenler</button>
+          </div>
+          <p><input type="text" id="akisArama" placeholder="Ara: oyun, kişi veya #etiket"></p>
+          <div id="akis"></div>
+        </section>
+        </div>
+
+        <!-- 5 Eğlenceli Oyuncu Sohbet Odası (Tek Sayfada) -->
+        <section id="toplulukModSohbet" hidden>
+          <h2>Oyuncu Sohbet Odaları</h2>
+          <p>Ortak zevkteki oyuncularla sohbet et, yeni çıkan oyunları konuş, oyun arkadaşı bul.</p>
+          <div id="oyuncuOdaPanel" class="oda-panel"></div>
+          <div id="oyuncuOdaBilgi" class="oda-bilgi-bar">
+            <div class="oda-bilgi-metin"><b id="oyuncuOdaBaslik"></b><small id="oyuncuOdaAciklama"></small></div>
+            <button type="button" id="oyuncuLfgBtn" class="ikincil">Oyun Arkadaşı Arıyorum</button>
+          </div>
+          <div id="oyuncuSohbetKutu" class="sohbet-kutu"></div>
+          <div id="oyuncuEkOnizleme" class="ek-onizleme" hidden></div>
+          <form id="oyuncuSohbetFormu" class="zengin-sohbet-form">
+            <div class="sohbet-form-ust">
+              <input type="text" name="kisi" placeholder="Adın" required maxlength="30">
+              <div class="sohbet-araclar">
+                <label class="arac-btn" title="Görsel / ekran görüntüsü ekle">
+                  <input type="file" id="oyuncuGorselInput" accept="image/*" hidden>
+                  <span id="oyuncuGorselIkon"></span> Görsel
+                </label>
+              </div>
+            </div>
+            <div class="sohbet-girdi-satir">
+              <input type="text" name="metin" placeholder="Sohbete katıl... (||spoiler|| desteklenir)" maxlength="400">
+              <button type="submit">Gönder</button>
+            </div>
+          </form>
+        </section>
+
+      </div>
+
+      <aside class="yan-kolon">
+        <div class="yan-kutu">
+          <h3>Gündemdeki Etiketler</h3>
+          <div id="etiketBulutu" class="etiketler"></div>
+        </div>
+        <div class="yan-kutu">
+          <h3>En Yüksek Puanlı Oyunlar</h3>
+          <ol id="enIyiler" class="en-iyiler"></ol>
+        </div>
+        <div class="yan-kutu">
+          <h3>Topluluk</h3>
+          <p id="istatistik"></p>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-izgara">
+      <div>
+        <b class="footer-marka">IndieVerse</b>
+        <p>Bağımsız oyunların keşfedildiği, puanlandığı ve birlikte büyütüldüğü topluluk.</p>
+      </div>
+      <div>
+        <b>Keşfet</b>
+        <a href="oyuncu.html">Oyun Keşfet</a>
+        <a href="topluluk.html">Topluluk</a>
+        <a href="index.html#yolculuk">Evrim Yolculuğu</a>
+      </div>
+      <div>
+        <b>Geliştiriciler</b>
+        <a href="gelistirici.html">Geliştirici Paneli</a>
+        <a href="ag.html">Geliştirici Ağı</a>
+        <a href="uye.html">Üye Ol</a>
+      </div>
+    </div>
+    <p class="footer-alt">&copy; 2026 IndieVerse &middot; Ağ Tabanlı Programlama Projesi &middot; Yeterince hızlı yüzersen ejderhaya dönüşürsün</p>
+  </footer>
+
+  <script src="js/ikon.js?v=180"></script>
+  <script src="js/katalog.js?v=180"></script>
+  <script src="js/ortak.js?v=180"></script>
+  <script src="js/api.js?v=180"></script>
+  <script src="js/topluluk.js?v=180"></script>
+  <script src="js/efekt.js?v=180"></script>
+  <script src="js/pro.js?v=180"></script>
+  <script src="js/peri.js?v=180"></script>
 </body>
 </html>

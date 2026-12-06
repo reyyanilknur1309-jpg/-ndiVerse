@@ -35,11 +35,11 @@
       "Anahtar kelimeleri zengin yazarsan oyuncular aramalarda oyununu çok daha kolay bulur."
     ],
     "ag.html": [
-      "10 farklı oda var: Ortak Zevk Odaları ve Geliştirici Atölyeleri arasında serbestçe geçebilirsin.",
+      "Burada ciddi Geliştirici Atölyeleri, Yetenek & Ekip Eşleştirme ve Birebir DM araçları seni bekliyor.",
       "Üstteki 'Bugünün Sorusu' kartına tıklayıp sohbeti tek tıkla başlatabilirsin."
     ],
     "topluluk.html": [
-      "Paylaşımlarında #etiket, @kullanıcı ve ||spoiler|| kullanabilir, yazar adlarına tıklayıp uyumunu görebilirsin.",
+      "24 saatlik Hikâyeler, Canlı Anketler, YouTube paylaşımları ve 5 eğlenceli Oyuncu Sohbet Odası burada!",
       "Bugün farklı türde eylemler yaparsan Günlük Kombo Çarpanın açılır."
     ],
     "uye.html": [
@@ -130,29 +130,111 @@
   let turda = false;
   let balonZaman = null;
   let uyanikZaman = null;
+  let turHedefEl = null;
+  let geziRaf = null;
+  let geziHover = false;
+  let sonPariltiTs = 0;
+
+  /* Organik serbest gezinti durumu (kıvrımlı sağ-sol uçuş) */
+  const gezi = {
+    x: window.innerWidth - 140,
+    y: window.innerHeight - 210,
+    hedefX: window.innerWidth * 0.72,
+    hedefY: window.innerHeight * 0.36,
+    faz: 0,
+    sonYon: 1
+  };
 
   function pariltiSac(px, py) {
     if (azHareket || ayar.gizli) return;
     const r = govde.getBoundingClientRect();
     const cx = px !== undefined ? px : (r.left + r.width * 0.5);
     const cy = py !== undefined ? py : (r.top + r.height * 0.45);
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 5; i++) {
       const p = document.createElement("span");
       p.className = "peri-parilti";
-      p.style.left = (cx + (Math.random() - 0.5) * 60) + "px";
-      p.style.top = (cy + (Math.random() - 0.5) * 44) + "px";
+      p.style.left = (cx + (Math.random() - 0.5) * 56) + "px";
+      p.style.top = (cy + (Math.random() - 0.5) * 42) + "px";
       document.body.appendChild(p);
       setTimeout(() => p.remove(), 900);
     }
   }
 
-  /* ---------- Doğal Rehber Uçuşu (Site Turu & Scroll Eşliği) ---------- */
-  function ucusKonumuAyarla(hedefX, hedefY) {
-    const w = window.innerWidth, h = window.innerHeight;
-    const x = Math.min(w - 118, Math.max(16, hedefX));
-    const y = Math.min(h - 124, Math.max(84, hedefY));
+  function yeniGeziHedefiSec() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    /* Ekranın sol ve sağ yarısı arasında doğal geçişler yaparak tatlı gezer */
+    const solTaraf = gezi.x > w * 0.5;
+    gezi.hedefX = solTaraf
+      ? (24 + Math.random() * Math.max(80, w * 0.32))
+      : (w * 0.62 + Math.random() * Math.max(60, w * 0.26));
+    gezi.hedefY = 92 + Math.random() * Math.max(120, h - 250);
+  }
+
+  function geziDurdur() {
+    if (geziRaf) { cancelAnimationFrame(geziRaf); geziRaf = null; }
+    kap.classList.remove("peri-geziyor", "sola-bak");
+  }
+
+  function geziBaslat() {
+    if (azHareket || ayar.gizli || turda || panelAcik || !ayar.eslik) return;
+    if (geziRaf) return;
+    const r = kap.getBoundingClientRect();
+    if (r.width) { gezi.x = r.left; gezi.y = r.top; }
+    yeniGeziHedefiSec();
     kap.classList.remove("peri-yuva-mod");
+    kap.classList.add("peri-ucuyor", "peri-disarda", "peri-geziyor");
+    kap.style.right = "auto";
+    kap.style.bottom = "auto";
+    yuvaSabit.hidden = ayar.gizli;
+
+    function adim(ts) {
+      if (!ayar.eslik || ayar.gizli || turda || panelAcik) {
+        geziRaf = null;
+        return;
+      }
+      if (!geziHover) {
+        gezi.faz += 0.032;
+        const dx = gezi.hedefX - gezi.x;
+        const dy = gezi.hedefY - gezi.y;
+        const mesafe = Math.hypot(dx, dy);
+        if (mesafe < 28) {
+          yeniGeziHedefiSec();
+        } else {
+          /* Düz vektör yerine sinüs dalgalı kıvrımlı süzülme */
+          const hiz = Math.min(2.15, Math.max(0.75, mesafe * 0.014));
+          const vx = (dx / mesafe) * hiz + Math.sin(gezi.faz * 1.1) * 0.55;
+          const vy = (dy / mesafe) * hiz + Math.cos(gezi.faz * 1.45) * 0.85;
+          gezi.x = Math.min(window.innerWidth - 118, Math.max(14, gezi.x + vx));
+          gezi.y = Math.min(window.innerHeight - 134, Math.max(82, gezi.y + vy));
+          if (Math.abs(vx) > 0.22) gezi.sonYon = vx < 0 ? -1 : 1;
+        }
+        kap.style.left = gezi.x.toFixed(1) + "px";
+        kap.style.top = gezi.y.toFixed(1) + "px";
+        kap.classList.toggle("sola-bak", gezi.sonYon < 0);
+        kap.classList.toggle("solda", gezi.x < window.innerWidth / 2);
+        kap.classList.toggle("ustte", gezi.y < 290);
+        if (ts - sonPariltiTs > 680) {
+          sonPariltiTs = ts;
+          pariltiSac(gezi.x + 54, gezi.y + 58);
+        }
+      }
+      geziRaf = requestAnimationFrame(adim);
+    }
+    geziRaf = requestAnimationFrame(adim);
+  }
+
+  kap.addEventListener("mouseenter", () => { geziHover = true; });
+  kap.addEventListener("mouseleave", () => { geziHover = false; });
+
+  /* ---------- Site Turu: Tanıtılan Bölüme Gerçek Uçuş ---------- */
+  function ucusKonumuAyarla(hedefX, hedefY, solaBaksin) {
+    const w = window.innerWidth, h = window.innerHeight;
+    const x = Math.min(w - 122, Math.max(14, hedefX));
+    const y = Math.min(h - 134, Math.max(82, hedefY));
+    kap.classList.remove("peri-yuva-mod", "peri-geziyor");
     kap.classList.add("peri-ucuyor", "peri-disarda");
+    kap.classList.toggle("sola-bak", Boolean(solaBaksin));
     kap.classList.toggle("solda", x < w / 2);
     kap.classList.toggle("ustte", y < 290);
     kap.style.left = x + "px";
@@ -160,29 +242,53 @@
     kap.style.right = "auto";
     kap.style.bottom = "auto";
     yuvaSabit.hidden = ayar.gizli;
-    pariltiSac(x + 48, y + 48);
+    pariltiSac(x + 54, y + 54);
+  }
+
+  function turKonumYenile() {
+    if (!turda || !turHedefEl || ayar.gizli) return;
+    const r = turHedefEl.getBoundingClientRect();
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const sagBosluk = w - r.right;
+    let hedefX, solaBaksin = false;
+    if (sagBosluk >= 118) {
+      hedefX = r.right + 10;
+      solaBaksin = true; /* Bölüme doğru baksın */
+    } else if (r.left >= 118) {
+      hedefX = r.left - 114;
+      solaBaksin = false;
+    } else {
+      hedefX = Math.max(16, r.right - 112);
+      solaBaksin = true;
+    }
+    const hedefY = Math.min(h - 150, Math.max(88, r.top + Math.min(72, Math.max(12, r.height * 0.2))));
+    ucusKonumuAyarla(hedefX, hedefY, solaBaksin);
   }
 
   IV.liraHedefeUc = function (el, mesaj) {
     if (!el || ayar.gizli) return;
+    geziDurdur();
     turda = true;
-    const r = el.getBoundingClientRect();
-    const w = window.innerWidth;
-    // Bölümün sağ kenarında yer varsa sağa, yoksa sol kenarına nazikçe kon
-    const sagBosluk = w - r.right;
-    const hedefX = sagBosluk >= 120 ? (r.right + 14) : (r.left >= 120 ? (r.left - 112) : (w - 122));
-    const hedefY = Math.min(window.innerHeight - 160, Math.max(96, r.top + Math.min(80, r.height * 0.25)));
-    ucusKonumuAyarla(hedefX, hedefY);
-    if (mesaj) balonGoster(mesaj, 5000, false);
+    turHedefEl = el;
+    kap.classList.add("peri-turda");
+    turKonumYenile();
+    /* Smooth scroll tamamlanınca tam hedefin kenarına bir kez daha otur */
+    setTimeout(turKonumYenile, 420);
+    setTimeout(turKonumYenile, 800);
+    if (mesaj) balonGoster(mesaj, 5200, false);
   };
 
   IV.liraYuvayaDon = function () {
     turda = false;
+    turHedefEl = null;
+    kap.classList.remove("peri-turda");
     if (ayar.eslik && !ayar.gizli) {
-      eslikKonumGuncelle();
+      geziBaslat();
       return;
     }
-    kap.classList.remove("peri-ucuyor", "peri-disarda", "solda", "ustte");
+    geziDurdur();
+    kap.classList.remove("peri-ucuyor", "peri-disarda", "solda", "ustte", "sola-bak");
     kap.classList.add("peri-yuva-mod");
     kap.style.left = "";
     kap.style.top = "";
@@ -191,34 +297,17 @@
     yuvaSabit.hidden = true;
   };
 
-  /* Sayfada kaydırırken aktif bölümün yanına nazikçe eşlik etme */
-  let scrollBekle = null;
   function eslikKonumGuncelle() {
-    if (!ayar.eslik || ayar.gizli || turda || panelAcik) return;
-    const bolumler = [...document.querySelectorAll("main > section, main > .bento-vitrin, main > .topluluk-izgara")];
-    const orta = window.innerHeight * 0.42;
-    let enYakin = null, enAz = Infinity;
-    bolumler.forEach(b => {
-      const r = b.getBoundingClientRect();
-      const d = Math.abs((r.top + Math.min(r.height, 360) * 0.4) - orta);
-      if (d < enAz) { enAz = d; enYakin = r; }
-    });
-    const w = window.innerWidth;
-    const hedefX = w >= 1260 && enYakin ? Math.min(w - 116, enYakin.right + 16) : (w - 116);
-    const hedefY = enYakin
-      ? Math.min(window.innerHeight - 165, Math.max(96, enYakin.top + 36))
-      : (window.innerHeight - 185);
-    ucusKonumuAyarla(hedefX, hedefY);
+    if (ayar.eslik && !ayar.gizli && !turda && !panelAcik) geziBaslat();
+    else geziDurdur();
   }
 
   window.addEventListener("scroll", () => {
-    if (!ayar.eslik || ayar.gizli || turda || panelAcik) return;
-    clearTimeout(scrollBekle);
-    scrollBekle = setTimeout(eslikKonumGuncelle, 160);
+    if (turda && turHedefEl) turKonumYenile();
   }, { passive: true });
 
   window.addEventListener("resize", () => {
-    if (ayar.eslik && !ayar.gizli && !turda) eslikKonumGuncelle();
+    if (turda && turHedefEl) turKonumYenile();
   });
 
   function uyanikYap(sureMs) {

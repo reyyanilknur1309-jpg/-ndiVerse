@@ -367,7 +367,88 @@
  : '<div class="bos-mesaj">Henüz XP kazanmadın. Bir oyunu puanla ya da toplulukta paylaşım yap.</div>');
  }
 
- function hepsiniCiz() { profilCiz(); yolCiz(); ayricalikCiz(); gorevCiz(); basarimCiz(); rafCiz(); favoriCiz(); liderCiz(); gecmisCiz(); }
+ 
+  /* ---------- v18: Özel Oyun Listeleri (Backloggd tarzı) ---------- */
+  const OZEL_LISTE_KEY = "indieverse_ozel_listeler";
+  const ozelAlan = yeniBolum("ozel-liste-alan", rafAlan, "afterend");
+  function ozelListelerGetir() {
+    const tum = IV.oku(OZEL_LISTE_KEY, {});
+    return Array.isArray(tum[IV.kucuk(kullanici)]) ? tum[IV.kucuk(kullanici)] : [];
+  }
+  function ozelListelerKaydet(arr) {
+    const tum = IV.oku(OZEL_LISTE_KEY, {});
+    tum[IV.kucuk(kullanici)] = arr;
+    IV.yaz(OZEL_LISTE_KEY, tum);
+  }
+  function ozelListeCiz() {
+    if (!ozelAlan) return;
+    const listeler = ozelListelerGetir();
+    const oyunlar = IV.oyunlariGetir();
+    const oMap = new Map(oyunlar.map(o => [o.id, o]));
+    ozelAlan.innerHTML =
+      '<h2>' + IV.ikon("liste", 20) + ' Özel Oyun Listelerim</h2>' +
+      '<p>Kendi tematik listelerini oluştur (örn: “Yağmurlu Gün Oyunları”, “En İyi 5 Korku”).</p>' +
+      '<form id="ozelListeForm" class="sohbet-girdi-satir" style="margin-bottom:14px;">' +
+        '<input type="text" name="ad" placeholder="Yeni liste adı..." required maxlength="50">' +
+        '<button type="submit">Liste Oluştur</button>' +
+      '</form>' +
+      '<datalist id="profilOyunDL">' + oyunlar.map(o => '<option value="' + IV.temiz(o.ad) + '">').join("") + '</datalist>' +
+      (listeler.length
+        ? '<div class="ozel-liste-izgara">' + listeler.map(l => `
+            <div class="ozel-liste-kart" data-lid="${l.id}">
+              <div class="devlog-ust"><b>${IV.temiz(l.ad)}</b><button type="button" class="sil-btn" data-lsil="${l.id}" title="Listeyi sil">${IV.ikon("sil", 13)}</button></div>
+              <div class="ozel-liste-oyunlar">
+                ${(l.oyunlar || []).length ? l.oyunlar.map(oid => {
+                  const o = oMap.get(oid);
+                  return o ? `<span class="etiket"><a href="oyun.html?id=${encodeURIComponent(o.id)}">${IV.temiz(o.ad)}</a> <button type="button" class="ol-kaldir" data-oid="${oid}" aria-label="Çıkar">×</button></span>` : "";
+                }).join("") : '<small class="bos">Henüz oyun eklenmedi.</small>'}
+              </div>
+              <form class="ol-ekle-form">
+                <input type="text" name="oyun" list="profilOyunDL" placeholder="Oyun ekle..." required>
+                <button type="submit" class="ikincil">Ekle</button>
+              </form>
+            </div>`).join("") + '</div>'
+        : '<div class="bos-mesaj">Henüz özel listen yok. Yukarıdan ilk listeni oluştur!</div>');
+
+    ozelAlan.querySelector("#ozelListeForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const ad = e.target.ad.value.trim();
+      if (!ad) return;
+      const arr = ozelListelerGetir();
+      arr.unshift({ id: "ol" + Date.now(), ad, oyunlar: [] });
+      ozelListelerKaydet(arr);
+      ozelListeCiz();
+    });
+    ozelAlan.addEventListener("click", e => {
+      const sil = e.target.closest("[data-lsil]");
+      if (sil) { ozelListelerKaydet(ozelListelerGetir().filter(x => x.id !== sil.dataset.lsil)); ozelListeCiz(); return; }
+      const kaldir = e.target.closest(".ol-kaldir");
+      if (kaldir) {
+        const lid = kaldir.closest(".ozel-liste-kart").dataset.lid;
+        const arr = ozelListelerGetir();
+        const l = arr.find(x => x.id === lid);
+        if (l) { l.oyunlar = (l.oyunlar || []).filter(id => id !== kaldir.dataset.oid); ozelListelerKaydet(arr); ozelListeCiz(); }
+      }
+    });
+    ozelAlan.addEventListener("submit", e => {
+      const f = e.target.closest(".ol-ekle-form");
+      if (!f) return;
+      e.preventDefault();
+      const lid = f.closest(".ozel-liste-kart").dataset.lid;
+      const aranan = IV.kucuk(f.oyun.value.trim());
+      const o = oyunlar.find(x => IV.kucuk(x.ad) === aranan) || oyunlar.find(x => IV.kucuk(x.ad).includes(aranan));
+      if (!o) return;
+      const arr = ozelListelerGetir();
+      const l = arr.find(x => x.id === lid);
+      if (l && !(l.oyunlar || []).includes(o.id)) {
+        l.oyunlar = (l.oyunlar || []).concat(o.id);
+        ozelListelerKaydet(arr);
+        ozelListeCiz();
+      }
+    });
+  }
+
+  function hepsiniCiz() { profilCiz(); yolCiz(); ayricalikCiz(); gorevCiz(); basarimCiz(); rafCiz(); ozelListeCiz(); favoriCiz(); liderCiz(); gecmisCiz(); }
 
  profil.addEventListener("click", e => {
  if (!e.target.closest("#cikisBtn")) return;
