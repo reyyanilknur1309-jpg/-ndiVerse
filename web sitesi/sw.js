@@ -1,5 +1,5 @@
 /* ================= IndieVerse Service Worker (PWA) ================= */
-const ONBELLEK = "indieverse-v180";
+const ONBELLEK = "indieverse-v190";
 const DOSYALAR = [
   "./",
   "./index.html",

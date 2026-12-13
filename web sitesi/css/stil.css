@@ -2791,3 +2791,295 @@ section {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ================= v19 DÜZELTMELERİ VE INSTAGRAM TARZI İLETİŞİM ================= */
+[hidden] { display: none !important; }
+
+.gunun-sorusu-kutu {
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(76, 201, 255, .11), rgba(123, 107, 255, .11));
+  border: 1px solid rgba(76, 201, 255, .32);
+}
+.gunun-sorusu-kutu .gs-etiket {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .82rem;
+  font-weight: 600;
+  color: #7dd3fc;
+}
+.gunun-sorusu-kutu .gs-metin {
+  margin: 8px 0 12px !important;
+  color: #f1f6ff !important;
+  font-weight: 600;
+  font-size: .98rem;
+}
+.gunun-sorusu-kutu .gs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Instagram Tarzı İletişim Vitrini (IndieVerse Koyu Sualtı/Uzay Cam Teması) */
+.ig-iletisim {
+  max-width: 920px;
+  margin: 6px auto 12px;
+}
+.ig-profil-ust {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  margin-bottom: 32px;
+  padding: 24px;
+  border-radius: 20px;
+  background: rgba(8, 19, 44, .58);
+  border: 1px solid rgba(125, 211, 252, .22);
+}
+.ig-avatar-halka {
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, #4cc9ff, #7b6bff, #38bdf8, #c084fc);
+  box-shadow: 0 0 28px rgba(76, 201, 255, .28);
+  flex-shrink: 0;
+}
+.ig-avatar-halka img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #07132c;
+  background: #07132c;
+}
+.ig-profil-bilgi { flex: 1; min-width: 0; }
+.ig-profil-ust-satir {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.ig-kullanici {
+  margin: 0 8px 0 0 !important;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #f1f6ff;
+  letter-spacing: .2px;
+}
+.ig-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: .88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform .18s ease, background .2s ease, border-color .2s ease;
+}
+.ig-btn:hover { transform: translateY(-1px); }
+.ig-btn-birincil {
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, .28);
+}
+.ig-btn-birincil:hover { filter: brightness(1.08); }
+.ig-btn-ikincil {
+  background: rgba(125, 211, 252, .12);
+  color: #e6f2ff !important;
+  border-color: rgba(125, 211, 252, .32);
+}
+.ig-btn-ikincil:hover { background: rgba(125, 211, 252, .22); }
+.ig-tam-btn { width: 100%; padding: 11px 16px; }
+
+.ig-istatistik {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  font-size: .94rem;
+  color: #cbd5f5;
+}
+.ig-istatistik strong { color: #fff; font-weight: 700; }
+.ig-bio-ad { font-weight: 700; font-size: .96rem; color: #fff; }
+.ig-bio-metin {
+  font-size: .9rem;
+  color: #b8c9e8;
+  margin: 6px 0 8px !important;
+  line-height: 1.55;
+}
+.ig-bio-link {
+  display: inline-block;
+  color: #7dd3fc;
+  font-weight: 600;
+  font-size: .9rem;
+  text-decoration: none;
+}
+.ig-bio-link:hover { text-decoration: underline; }
+
+/* Öne Çıkanlar (Hızlı Kanallar) */
+.ig-one-cikanlar {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 4px 4px 24px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(125, 211, 252, .18);
+}
+.ig-one-cikan-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 78px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: #e6f2ff;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.ig-one-cikan-halka {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 2px solid rgba(76, 201, 255, .45);
+  background: radial-gradient(circle at 30% 30%, rgba(76, 201, 255, .22), rgba(10, 22, 52, .85));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7dd3fc;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.ig-one-cikan-item:hover .ig-one-cikan-halka {
+  transform: scale(1.06);
+  border-color: #7dd3fc;
+  box-shadow: 0 0 18px rgba(76, 201, 255, .32);
+}
+.ig-one-cikan-etiket { font-size: .78rem; font-weight: 600; color: #dbeafe; }
+
+/* Alt Sekme Çubuğu */
+.ig-sekmeler {
+  display: flex;
+  justify-content: center;
+  gap: 42px;
+  margin-bottom: 22px;
+}
+.ig-sekme-btn {
+  background: none;
+  border: none;
+  border-top: 2px solid transparent;
+  margin-top: -1px;
+  padding: 14px 4px;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #93afd6;
+  cursor: pointer;
+  border-radius: 0;
+  box-shadow: none;
+}
+.ig-sekme-btn:hover { color: #e6f2ff; transform: none; }
+.ig-sekme-btn.aktif {
+  border-top-color: #4cc9ff;
+  color: #fff;
+}
+
+/* Gönderi Izgarası Görünümlü İletişim Kartları */
+.ig-kart-izgara {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.ig-kart {
+  aspect-ratio: 1 / 1;
+  background: rgba(9, 22, 50, .64);
+  border: 1px solid rgba(125, 211, 252, .22);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #f1f6ff;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+.ig-kart:hover {
+  transform: translateY(-3px);
+  border-color: rgba(76, 201, 255, .55);
+  background: rgba(15, 34, 74, .78);
+}
+.ig-kart-ikon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(76, 201, 255, .14);
+  color: #7dd3fc;
+  margin-bottom: 4px;
+}
+.ig-kart h4 { margin: 0; font-size: 1rem; color: #fff; }
+.ig-kart p { margin: 0 !important; font-size: .83rem; color: #9db7dc; }
+
+/* DM Tarzı İletişim Formu */
+.ig-dm-kutu {
+  max-width: 540px;
+  margin: 0 auto;
+  border: 1px solid rgba(125, 211, 252, .25);
+  border-radius: 18px;
+  padding: 24px;
+  background: rgba(8, 19, 44, .68);
+}
+.ig-dm-kutu h4 { margin: 0 0 6px; font-size: 1.08rem; color: #fff; }
+.ig-dm-kutu form { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.ig-dm-kutu input,
+.ig-dm-kutu select,
+.ig-dm-kutu textarea {
+  width: 100%;
+  margin: 0;
+}
+.ig-gonderilenler { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.ig-gonderilenler h5 { margin: 0 0 4px; font-size: .88rem; color: #7dd3fc; }
+.ig-mesaj-kart {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(76, 201, 255, .08);
+  border: 1px solid rgba(125, 211, 252, .2);
+}
+.ig-mesaj-ust {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.ig-mesaj-ust small { margin-left: auto; color: #9db7dc; }
+.ig-mesaj-kart p { margin: 0 0 4px !important; font-size: .9rem; color: #eef5ff; }
+.ig-mesaj-eposta { color: #8cb2df; font-size: .78rem; }
+
+@media (max-width: 720px) {
+  .ig-profil-ust { flex-direction: column; gap: 20px; text-align: center; padding: 18px; }
+  .ig-profil-ust-satir, .ig-istatistik { justify-content: center; }
+  .ig-avatar-halka { width: 112px; height: 112px; }
+  .ig-kart-izgara { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .ig-kart { padding: 14px; }
+  .ig-sekmeler { gap: 22px; }
+}

@@ -31,7 +31,8 @@
   const modPaneller = {
     ilanlar: document.getElementById("agModIlanlar"),
     odalar: document.getElementById("agModOdalar"),
-    dm: document.getElementById("agModDm")
+    dm: document.getElementById("agModDm"),
+    iletisim: document.getElementById("agModIletisim")
   };
   const dmSayacRozet = document.getElementById("dmSayacRozet");
   const ilanSayacRozet = document.getElementById("ilanSayacRozet");
@@ -130,6 +131,7 @@
     modSekmeler.querySelectorAll(".sekme").forEach(b => b.classList.toggle("aktif", b.dataset.mod === mod));
     if (mod === "dm") { dmListeCiz(); dmAkisCiz(); }
     else if (mod === "ilanlar") { ilanCiz(); }
+    else if (mod === "iletisim") { iletisimCiz(); }
     else { okunduIsaretle("oda:" + aktifOda); sohbetCiz(); }
   }
   modSekmeler.addEventListener("click", e => {
@@ -665,6 +667,8 @@
         }).join("")
       : '<div class="bos-durum kucuk">' + IV.ikon("dm", 22) + '<p>Henüz özel görüşme yok.</p><small>Ekip ilanlarından veya yukarıdan bir geliştiriciyle sohbet başlatabilirsin.</small></div>';
     dmSayacGuncelle();
+  iletisimCiz();
+  hashKontrol();
   }
 
   function dmAkisCiz() {
@@ -764,6 +768,120 @@
     dmListeCiz(); dmAkisCiz();
   });
 
+
+  /* =====================================================================
+     4) INSTAGRAM TARZI İLETİŞİM VİTRİNİ & DM FORMU (v19)
+  ===================================================================== */
+  const ILETISIM_ANAHTAR = "indieverse_iletisim_mesajlari";
+  const igBolumKartlar = document.getElementById("igBolumKartlar");
+  const igBolumDm = document.getElementById("igBolumDm");
+  const igTabKartlar = document.getElementById("igTabKartlar");
+  const igTabDm = document.getElementById("igTabDm");
+  const igDmFormu = document.getElementById("igDmFormu");
+  const igDmAd = document.getElementById("igDmAd");
+  const igGonderilenler = document.getElementById("igGonderilenler");
+
+  document.querySelectorAll("[data-ig-ikon]").forEach(el => {
+    const ad = el.getAttribute("data-ig-ikon");
+    const boyut = el.classList.contains("ig-kart-ikon") ? 26 : 24;
+    el.innerHTML = IV.ikon(ad, boyut);
+  });
+
+  function igSekmeGec(sekme) {
+    if (!igBolumKartlar || !igBolumDm) return;
+    const dmMi = sekme === "dm";
+    igBolumKartlar.hidden = dmMi;
+    igBolumDm.hidden = !dmMi;
+    if (igTabKartlar) igTabKartlar.classList.toggle("aktif", !dmMi);
+    if (igTabDm) igTabDm.classList.toggle("aktif", dmMi);
+    if (dmMi && igDmFormu) {
+      const hedef = igDmAd && !igDmAd.readOnly && !igDmAd.value ? igDmAd : document.getElementById("igDmMesaj");
+      if (hedef) setTimeout(() => hedef.focus(), 60);
+    }
+  }
+
+  function iletisimMesajlariGetir() {
+    const liste = IV.oku(ILETISIM_ANAHTAR, []);
+    return Array.isArray(liste) ? liste : [];
+  }
+
+  function iletisimCiz() {
+    const oyunSayiEl = document.getElementById("igOyunSayi");
+    if (oyunSayiEl) oyunSayiEl.textContent = String(IV.oyunlariGetir().length);
+    adAlani(igDmAd);
+    if (!igGonderilenler) return;
+    const liste = iletisimMesajlariGetir();
+    if (!liste.length) {
+      igGonderilenler.innerHTML = "";
+      return;
+    }
+    igGonderilenler.innerHTML = '<h5>Gönderilen İletişim Mesajları (' + liste.length + ')</h5>' +
+      liste.slice().reverse().slice(0, 12).map(m => (
+        '<div class="ig-mesaj-kart">' +
+          '<div class="ig-mesaj-ust">' +
+            '<b>' + IV.temiz(m.ad) + '</b>' +
+            '<span class="etiket">' + IV.temiz(m.konu || "Mesaj") + '</span>' +
+            '<small>' + saat(m.tarih) + '</small>' +
+            '<button type="button" class="mesaj-btn" data-ig-sil="' + IV.temiz(m.id) + '" title="Sil">' + IV.ikon("sil", 13) + '</button>' +
+          '</div>' +
+          '<p>' + IV.temiz(m.mesaj) + '</p>' +
+          '<small class="ig-mesaj-eposta">' + IV.temiz(m.eposta || "") + '</small>' +
+        '</div>'
+      )).join("");
+  }
+
+  const agModIletisimEl = document.getElementById("agModIletisim");
+  if (agModIletisimEl) {
+    agModIletisimEl.addEventListener("click", e => {
+      const sekBtn = e.target.closest("[data-ig-sekme]");
+      if (sekBtn) { igSekmeGec(sekBtn.getAttribute("data-ig-sekme")); return; }
+      const aksBtn = e.target.closest("[data-ig-aksiyon]");
+      if (aksBtn) {
+        const a = aksBtn.getAttribute("data-ig-aksiyon");
+        if (a === "dmForm") igSekmeGec("dm");
+        else if (a === "agDm") modaGec("dm");
+        else if (a === "odalar") modaGec("odalar");
+        else if (a === "ilanlar") modaGec("ilanlar");
+        return;
+      }
+      const silBtn = e.target.closest("[data-ig-sil]");
+      if (silBtn) {
+        const sid = silBtn.getAttribute("data-ig-sil");
+        const yeni = iletisimMesajlariGetir().filter(x => x.id !== sid);
+        IV.yaz(ILETISIM_ANAHTAR, yeni);
+        iletisimCiz();
+      }
+    });
+  }
+
+  const igMesajAcBtn = document.getElementById("igMesajAcBtn");
+  if (igMesajAcBtn) igMesajAcBtn.addEventListener("click", () => igSekmeGec("dm"));
+
+  if (igDmFormu) {
+    igDmFormu.addEventListener("submit", e => {
+      e.preventDefault();
+      const ad = (kullanici() || igDmFormu.ad.value).trim();
+      const eposta = igDmFormu.eposta.value.trim();
+      const konu = igDmFormu.konu.value || "Mesaj";
+      const mesaj = igDmFormu.mesaj.value.trim();
+      if (!ad || !eposta || !mesaj) return;
+      if (!IV.hizSiniri("iletisim", 2000)) return;
+      const liste = iletisimMesajlariGetir();
+      liste.push({ id: "im" + Date.now(), ad, eposta, konu, mesaj, tarih: Date.now() });
+      IV.yaz(ILETISIM_ANAHTAR, liste.slice(-40));
+      if (IV.ses) IV.ses("bildirim");
+      IV.bildir("<b>Mesajın iletildi!</b><span>En kısa sürede dönüş yapılacak.</span>", "basari");
+      igDmFormu.mesaj.value = "";
+      iletisimCiz();
+    });
+  }
+
+  function hashKontrol() {
+    const h = (location.hash || "").replace("#", "").toLowerCase();
+    if (h === "iletisim" || h === "dm" || h === "odalar" || h === "ilanlar") modaGec(h);
+  }
+  window.addEventListener("hashchange", hashKontrol);
+
   adAlani(sohbetFormu.kisi);
   adAlani(ilanFormu.kisi);
   adAlani(dmBenInput);
@@ -779,6 +897,6 @@
   });
   document.addEventListener("oturumDegisti", () => {
     adAlani(sohbetFormu.kisi); adAlani(ilanFormu.kisi); adAlani(dmBenInput);
-    listeleriDoldur(); ilanCiz(); sohbetCiz(); dmListeCiz(); dmAkisCiz();
+    listeleriDoldur(); ilanCiz(); sohbetCiz(); dmListeCiz(); dmAkisCiz(); iletisimCiz();
   });
 })();

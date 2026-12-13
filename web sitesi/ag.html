@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/stil.css?v=180">
+  <link rel="stylesheet" href="css/stil.css?v=190">
   <link rel="icon" href="img/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="img/ikon-192.png">
   <link rel="apple-touch-icon" href="img/ikon-180.png">
@@ -52,6 +52,7 @@
           <button type="button" class="sekme aktif" data-mod="ilanlar" role="tab">Ekip &amp; Yetenek Eşleştirme <span id="ilanSayacRozet" class="mod-rozet" hidden>0</span></button>
           <button type="button" class="sekme" data-mod="odalar" role="tab">Geliştirici Atölyeleri</button>
           <button type="button" class="sekme" data-mod="dm" role="tab">Özel Mesaj (DM) <span id="dmSayacRozet" class="mod-rozet" hidden>0</span></button>
+          <button type="button" class="sekme" data-mod="iletisim" role="tab">İletişim</button>
         </div>
       </div>
 
@@ -171,6 +172,123 @@
           </div>
         </div>
       </div>
+
+      <!-- 4. SEKME: INSTAGRAM TARZI İLETİŞİM VİTRİNİ -->
+      <div id="agModIletisim" class="ag-mod-panel" hidden>
+        <div class="ig-iletisim">
+          <!-- Profil Üst Alanı -->
+          <div class="ig-profil-ust">
+            <div class="ig-avatar-halka">
+              <img src="img/logo.png" alt="IndieVerse Profil Logosu">
+            </div>
+            <div class="ig-profil-bilgi">
+              <div class="ig-profil-ust-satir">
+                <h3 class="ig-kullanici">reyyanilknur1309-jpg</h3>
+                <a href="https://github.com/reyyanilknur1309-jpg" target="_blank" rel="noopener" class="ig-btn ig-btn-birincil" id="igTakipBtn">GitHub'da Takip Et</a>
+                <button type="button" class="ig-btn ig-btn-ikincil" id="igMesajAcBtn">Mesaj Gönder</button>
+              </div>
+
+              <ul class="ig-istatistik">
+                <li><strong id="igOyunSayi">307</strong> oyun</li>
+                <li><strong>8</strong> evrim aşaması</li>
+                <li><strong>&lt;24s</strong> yanıt süresi</li>
+              </ul>
+
+              <div class="ig-bio">
+                <div class="ig-bio-ad">Reyyan İlknur Atalay &middot; IndieVerse</div>
+                <p class="ig-bio-metin">
+                  Bağımsız oyun geliştiricileri ve oyuncular için ağ tabanlı keşif ve topluluk platformu.
+                  İş birlikleri, proje soruları ve geri bildirimler için aşağıdaki kanallardan veya DM sekmesinden ulaşabilirsin.
+                </p>
+                <a href="https://github.com/reyyanilknur1309-jpg" target="_blank" rel="noopener" class="ig-bio-link">github.com/reyyanilknur1309-jpg</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Öne Çıkanlar (Hızlı İletişim Kanalları) -->
+          <div class="ig-one-cikanlar">
+            <a href="https://github.com/reyyanilknur1309-jpg" target="_blank" rel="noopener" class="ig-one-cikan-item">
+              <div class="ig-one-cikan-halka" data-ig-ikon="github"></div>
+              <span class="ig-one-cikan-etiket">GitHub</span>
+            </a>
+            <a href="https://drive.google.com/drive/folders/11aKFF8VyGJz0lx4Ghcxi_xlQ6jiqU5iL" target="_blank" rel="noopener" class="ig-one-cikan-item">
+              <div class="ig-one-cikan-halka" data-ig-ikon="baglanti"></div>
+              <span class="ig-one-cikan-etiket">Proje Drive</span>
+            </a>
+            <button type="button" class="ig-one-cikan-item" data-ig-aksiyon="dmForm">
+              <div class="ig-one-cikan-halka" data-ig-ikon="dm"></div>
+              <span class="ig-one-cikan-etiket">DM Yaz</span>
+            </button>
+            <button type="button" class="ig-one-cikan-item" data-ig-aksiyon="agDm">
+              <div class="ig-one-cikan-halka" data-ig-ikon="sohbet"></div>
+              <span class="ig-one-cikan-etiket">Geliştirici DM</span>
+            </button>
+            <button type="button" class="ig-one-cikan-item" data-ig-aksiyon="odalar">
+              <div class="ig-one-cikan-halka" data-ig-ikon="roket"></div>
+              <span class="ig-one-cikan-etiket">Atölyeler</span>
+            </button>
+          </div>
+
+          <!-- Alt Sekme Çubuğu -->
+          <div class="ig-sekmeler" role="tablist">
+            <button type="button" class="ig-sekme-btn aktif" id="igTabKartlar" data-ig-sekme="kartlar" role="tab">İLETİŞİM KARTLARI</button>
+            <button type="button" class="ig-sekme-btn" id="igTabDm" data-ig-sekme="dm" role="tab">MESAJ GÖNDER (DM)</button>
+          </div>
+
+          <!-- 1. Alt Sekme: Gönderi Izgarası Görünümlü İletişim Kartları -->
+          <div class="ig-kart-izgara" id="igBolumKartlar">
+            <a href="https://github.com/reyyanilknur1309-jpg" target="_blank" rel="noopener" class="ig-kart">
+              <span class="ig-kart-ikon" data-ig-ikon="github"></span>
+              <h4>GitHub Deposu</h4>
+              <p>@reyyanilknur1309-jpg</p>
+            </a>
+            <a href="https://drive.google.com/drive/folders/11aKFF8VyGJz0lx4Ghcxi_xlQ6jiqU5iL" target="_blank" rel="noopener" class="ig-kart">
+              <span class="ig-kart-ikon" data-ig-ikon="baglanti"></span>
+              <h4>Google Drive</h4>
+              <p>Proje belgeleri ve klasör</p>
+            </a>
+            <button type="button" class="ig-kart" data-ig-aksiyon="dmForm">
+              <span class="ig-kart-ikon" data-ig-ikon="dm"></span>
+              <h4>Hızlı Mesaj (DM)</h4>
+              <p>Siteden doğrudan yaz</p>
+            </button>
+            <button type="button" class="ig-kart" data-ig-aksiyon="ilanlar">
+              <span class="ig-kart-ikon" data-ig-ikon="ekip"></span>
+              <h4>Ekip &amp; Yetenek İlanı</h4>
+              <p>Proje ortağı bul</p>
+            </button>
+            <a href="gelistirici.html" class="ig-kart">
+              <span class="ig-kart-ikon" data-ig-ikon="oyun"></span>
+              <h4>Geliştirici Paneli</h4>
+              <p>Kendi oyununu vitrine ekle</p>
+            </a>
+            <a href="topluluk.html" class="ig-kart">
+              <span class="ig-kart-ikon" data-ig-ikon="parilti"></span>
+              <h4>Topluluk Akışı</h4>
+              <p>Öneriler ve sohbet odaları</p>
+            </a>
+          </div>
+
+          <!-- 2. Alt Sekme: DM Görünümlü İletişim Formu -->
+          <div class="ig-dm-kutu" id="igBolumDm" hidden>
+            <h4>Yeni İletişim Mesajı</h4>
+            <p class="kucuk-aciklama">Soruların, iş birliği tekliflerin veya geri bildirimlerin doğrudan IndieVerse iletişim kutuna kaydedilir.</p>
+            <form id="igDmFormu">
+              <input type="text" name="ad" id="igDmAd" placeholder="Adın Soyadın" required maxlength="50">
+              <input type="email" name="eposta" id="igDmEposta" placeholder="E-posta Adresin" required maxlength="80">
+              <select name="konu" id="igDmKonu" aria-label="Mesaj konusu">
+                <option value="İş Birliği">İş Birliği / Ekip Teklifi</option>
+                <option value="Proje Sorusu">Proje / Teknik Soru</option>
+                <option value="Geri Bildirim">Öneri &amp; Geri Bildirim</option>
+                <option value="Hata Bildirimi">Hata Bildirimi</option>
+              </select>
+              <textarea name="mesaj" id="igDmMesaj" rows="4" placeholder="Mesajını buraya yaz..." required maxlength="600"></textarea>
+              <button type="submit" class="ig-btn ig-btn-birincil ig-tam-btn">Gönder</button>
+            </form>
+            <div id="igGonderilenler" class="ig-gonderilenler"></div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -190,19 +308,20 @@
         <b>Geliştiriciler</b>
         <a href="gelistirici.html">Geliştirici Paneli</a>
         <a href="ag.html">Geliştirici Ağı</a>
+        <a href="ag.html#iletisim">İletişim</a>
         <a href="uye.html">Üye Ol</a>
       </div>
     </div>
     <p class="footer-alt">&copy; 2026 IndieVerse &middot; Ağ Tabanlı Programlama Projesi &middot; Yeterince hızlı yüzersen ejderhaya dönüşürsün</p>
   </footer>
 
-  <script src="js/ikon.js?v=180"></script>
-  <script src="js/katalog.js?v=180"></script>
-  <script src="js/ortak.js?v=180"></script>
-  <script src="js/api.js?v=180"></script>
-  <script src="js/ag.js?v=180"></script>
-  <script src="js/efekt.js?v=180"></script>
-  <script src="js/pro.js?v=180"></script>
-  <script src="js/peri.js?v=180"></script>
+  <script src="js/ikon.js?v=190"></script>
+  <script src="js/katalog.js?v=190"></script>
+  <script src="js/ortak.js?v=190"></script>
+  <script src="js/api.js?v=190"></script>
+  <script src="js/ag.js?v=190"></script>
+  <script src="js/efekt.js?v=190"></script>
+  <script src="js/pro.js?v=190"></script>
+  <script src="js/peri.js?v=190"></script>
 </body>
 </html>
