@@ -365,7 +365,7 @@ const IV = {
 
     const etiketler = [
       favori ? `<span class="etiket durum">${_I("kupa", 13)} Topluluk Favorisi</span>` : "",
-      `<span class="etiket">${this.temiz(this.turler[o.tur] || o.tur)}</span><span class="etiket kat-rozet ${(o.kat && o.kat !== "indie") ? "kult" : "indie"}">${(o.kat && o.kat !== "indie") ? "Popüler &amp; Kült" : "Bağımsız"}</span>${o.sure ? `<span class="etiket sure-rozet">${_I("saat", 12)} ~${Number(o.sure)} sa</span>` : ""}`,
+      `<span class="etiket">${this.temiz(this.turler[o.tur] || o.tur)}</span><span class="etiket kat-rozet ${(o.kat && o.kat !== "indie") ? "kult" : "indie"}">${(o.kat && o.kat !== "indie") ? "Popüler &amp; Kült" : "Bağımsız"}</span>${o.yerli ? `<span class="etiket yerli-rozet">${_I("bayrak", 12)} Yerli Yapım</span>` : ""}${o.sure ? `<span class="etiket sure-rozet">${_I("saat", 12)} ~${Number(o.sure)} sa</span>` : ""}`,
       `<span class="etiket">${this.temiz(this.atmosferler[o.atmosfer] || o.atmosfer)}</span>`,
       `<span class="etiket durum">${this.temiz(this.asamalar[o.asama] || o.asama)}</span>`,
       ...(o.platformlar || []).map(p => `<span class="etiket">${this.temiz(this.platformlar[p] || p)}</span>`)

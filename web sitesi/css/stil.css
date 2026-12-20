@@ -3083,3 +3083,265 @@ section {
   .ig-kart { padding: 14px; }
   .ig-sekmeler { gap: 22px; }
 }
+
+
+/* === v20: Yerli Rozeti, Mini Oyun, 3 Soruluk Sihirbaz, Profil Canvas Grafikleri, Changelog, Erişilebilirlik === */
+.yerli-rozet {
+  background: rgba(230, 57, 70, 0.22) !important;
+  border-color: rgba(255, 118, 128, 0.55) !important;
+  color: #ffd7dc !important;
+}
+.uyum-rozet {
+  background: rgba(76, 201, 255, 0.22) !important;
+  border-color: rgba(76, 201, 255, 0.65) !important;
+  color: #a8e8ff !important;
+  font-weight: 700;
+}
+.proje-ilerleme {
+  margin: 10px 0 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(138, 224, 255, 0.16);
+}
+.proje-yonetim-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.surum-hizli-form {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(6, 16, 46, 0.65);
+  border: 1px solid rgba(138, 224, 255, 0.24);
+}
+.devlog-zaman-cizelgesi {
+  position: relative;
+  padding-left: 18px;
+  border-left: 2px solid rgba(76, 201, 255, 0.35);
+}
+.devlog-zaman-cizelgesi .devlog-kart {
+  position: relative;
+}
+.devlog-zaman-cizelgesi .devlog-kart::before {
+  content: "";
+  position: absolute;
+  left: -25px;
+  top: 16px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4cc9ff;
+  box-shadow: 0 0 10px rgba(76, 201, 255, 0.75);
+}
+
+/* Mini Oyun */
+.mini-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(8, 19, 52, 0.72);
+  border: 1px solid rgba(138, 224, 255, 0.22);
+}
+.mini-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mini-stat span { font-size: 0.78rem; color: #9db4dd; }
+.mini-stat b { font-size: 1.15rem; color: #f1f5ff; }
+.mini-hud-aksiyon { display: flex; gap: 8px; }
+.mini-canvas-kap {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(138, 224, 255, 0.28);
+  box-shadow: 0 14px 36px rgba(2, 8, 28, 0.55);
+}
+#miniOyunCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.mini-kaplama {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 20px;
+  background: rgba(5, 11, 36, 0.68);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+}
+.mini-kaplama b { font-size: 1.25rem; color: #e8f4ff; }
+.mini-kaplama p { max-width: 520px; margin: 0; color: #c7d9f7; }
+
+/* 3 Soruluk Akıllı Oyun Bulucu Sihirbazı */
+.sihirbaz-soru { font-size: 1.05rem; margin-bottom: 12px; color: #eef5ff; }
+.sihirbaz-secenekler {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.sihirbaz-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(12, 26, 68, 0.7);
+  border: 1px solid rgba(138, 224, 255, 0.24);
+  color: #f1f5ff;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.sihirbaz-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(76, 201, 255, 0.75);
+  background: rgba(20, 44, 108, 0.85);
+}
+.sihirbaz-btn span { font-size: 0.84rem; color: #9db4dd; font-weight: 400; }
+.sihirbaz-sonuc-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+.sihirbaz-kart {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(10, 22, 58, 0.76);
+  border: 1px solid rgba(138, 224, 255, 0.24);
+}
+.sihirbaz-kart h3 { margin: 4px 0 0; font-size: 1.08rem; }
+
+/* Profilde Canlı Canvas İstatistik Grafikleri */
+.profil-grafik-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+.grafik-kart {
+  padding: 18px;
+  border-radius: 16px;
+  background: rgba(10, 22, 58, 0.68);
+  border: 1px solid rgba(138, 224, 255, 0.2);
+}
+.grafik-kart h3 { margin: 0 0 12px; font-size: 1rem; color: #dbeaff; }
+.donut-sarici {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+.donut-lejant { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 130px; }
+.lejant-satir { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+.lejant-satir i { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.lejant-satir span { flex: 1; color: #c7d9f7; }
+
+/* Erişilebilirlik Düğmesi & Popover */
+.erisim-kap { position: relative; display: flex; align-items: center; margin-left: auto; margin-right: 8px; }
+.erisim-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(138, 224, 255, 0.28);
+  color: #d8ebff;
+}
+.erisim-btn.aktif {
+  background: rgba(76, 201, 255, 0.28);
+  border-color: #4cc9ff;
+  color: #ffffff;
+}
+.erisim-panel {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  width: 210px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(7, 16, 44, 0.96);
+  border: 1px solid rgba(138, 224, 255, 0.35);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.erisim-panel b { font-size: 0.92rem; color: #ffffff; }
+.erisim-satir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #dbeaff;
+  cursor: pointer;
+}
+
+/* Hareketi Azalt Modu */
+body.az-hareket *,
+body.az-hareket *::before,
+body.az-hareket *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+body.az-hareket #imlecIsik,
+body.az-hareket #yildizKatman {
+  display: none !important;
+}
+
+/* Yüksek Kontrast Modu */
+body.yuksek-kontrast {
+  background: #030716 !important;
+  color: #ffffff !important;
+}
+body.yuksek-kontrast main > section,
+body.yuksek-kontrast .oyun-kart,
+body.yuksek-kontrast .yan-kutu,
+body.yuksek-kontrast .grafik-kart,
+body.yuksek-kontrast .sihirbaz-kart,
+body.yuksek-kontrast .devlog-kart,
+body.yuksek-kontrast .rol-kart {
+  background: #070f2b !important;
+  border-color: rgba(138, 224, 255, 0.68) !important;
+  box-shadow: none !important;
+}
+body.yuksek-kontrast p,
+body.yuksek-kontrast .puan-bilgi,
+body.yuksek-kontrast .studyo,
+body.yuksek-kontrast small {
+  color: #e6f0ff !important;
+}
+body.yuksek-kontrast a:focus-visible,
+body.yuksek-kontrast button:focus-visible,
+body.yuksek-kontrast input:focus-visible,
+body.yuksek-kontrast select:focus-visible,
+body.yuksek-kontrast textarea:focus-visible {
+  outline: 3px solid #ffd36b !important;
+  outline-offset: 2px;
+}

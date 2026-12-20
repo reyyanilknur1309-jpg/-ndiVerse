@@ -1,3 +1,68 @@
+/* ================= IndieVerse v20 - Erişilebilirlik Anahtarı ================= */
+window.IVErisim = (function () {
+  const KEY = "indieverse_erisilebilirlik";
+  function oku() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch { return {}; }
+  }
+  function uygula(d) {
+    document.body.classList.toggle("az-hareket", Boolean(d.azHareket));
+    document.body.classList.toggle("yuksek-kontrast", Boolean(d.yuksekKontrast));
+    document.dispatchEvent(new CustomEvent("erisimDegisti", { detail: d }));
+  }
+  function degistir(alan) {
+    const d = oku();
+    d[alan] = !d[alan];
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {}
+    uygula(d);
+    return d;
+  }
+  uygula(oku());
+
+  /* Header içine kompakt Erişilebilirlik düğmesi & menüsü ekle */
+  const header = document.querySelector("header");
+  const nav = header && header.querySelector("nav");
+  if (header && nav && !document.getElementById("erisimBtn")) {
+    const sar = document.createElement("div");
+    sar.className = "erisim-kap";
+    const ikonHtml = typeof IVIkon === "function" ? IVIkon("goz", 16) : "A";
+    sar.innerHTML =
+      '<button type="button" id="erisimBtn" class="erisim-btn" aria-expanded="false" aria-label="Erişilebilirlik ayarları" title="Erişilebilirlik (Hareketi Azalt / Yüksek Kontrast)">' + ikonHtml + '</button>' +
+      '<div id="erisimPanel" class="erisim-panel" hidden>' +
+        '<b>Erişilebilirlik</b>' +
+        '<label class="erisim-satir"><input type="checkbox" id="chkAzHareket"> Hareketi Azalt</label>' +
+        '<label class="erisim-satir"><input type="checkbox" id="chkKontrast"> Yüksek Kontrast</label>' +
+      '</div>';
+    header.insertBefore(sar, nav);
+    const btn = sar.querySelector("#erisimBtn");
+    const panel = sar.querySelector("#erisimPanel");
+    const c1 = sar.querySelector("#chkAzHareket");
+    const c2 = sar.querySelector("#chkKontrast");
+    function senkron() {
+      const d = oku();
+      c1.checked = Boolean(d.azHareket);
+      c2.checked = Boolean(d.yuksekKontrast);
+      btn.classList.toggle("aktif", Boolean(d.azHareket || d.yuksekKontrast));
+    }
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      panel.hidden = !panel.hidden;
+      btn.setAttribute("aria-expanded", String(!panel.hidden));
+      senkron();
+    });
+    c1.addEventListener("change", () => degistir("azHareket"));
+    c2.addEventListener("change", () => degistir("yuksekKontrast"));
+    document.addEventListener("click", e => {
+      if (!panel.hidden && !sar.contains(e.target)) {
+        panel.hidden = true;
+        btn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("erisimDegisti", senkron);
+    senkron();
+  }
+  return { oku, degistir };
+})();
+
 /* ================= IndieVerse - Görsel Efektler (v3) ================= */
 (function () {
 
@@ -55,6 +120,7 @@
  }
 
  function ciz(t) {
+ if (document.body.classList.contains("az-hareket")) { ctx.clearRect(0, 0, w, h); setTimeout(() => requestAnimationFrame(ciz), 500); return; }
  ctx.clearRect(0, 0, w, h);
  yildizlar.forEach(s => {
  s.y -= s.hiz;
@@ -134,6 +200,7 @@
  if (azHareket) return;
 
  document.addEventListener("click", e => {
+ if (document.body.classList.contains("az-hareket")) return;
  const b = e.target.closest("button, .buton, .rol-buton");
  if (!b || b.closest("#periKapsayici")) return;
  const st = getComputedStyle(b);
@@ -155,6 +222,7 @@
  const KARTLAR = ".oyun-kart, .ozellik, .rol-kart, .seviye-kart";
  let aktif = null;
  document.addEventListener("pointermove", e => {
+ if (document.body.classList.contains("az-hareket")) { if (aktif) { aktif.style.transform = ""; aktif = null; } return; }
  const k = e.target.closest ? e.target.closest(KARTLAR) : null;
  if (aktif && aktif !== k) { aktif.style.transform = ""; aktif = null; }
  if (!k) return;

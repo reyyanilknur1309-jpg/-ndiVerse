@@ -5,6 +5,9 @@
  const projelerim = document.getElementById("projelerim");
  const kapakInput = document.getElementById("kapakDosya");
  const kapakDurum = document.getElementById("kapakDurum");
+ const tamamSlider = document.getElementById("tamamlanmaYuzde");
+ const tamamDeger = document.getElementById("tamamlanmaDeger");
+ if (tamamSlider && tamamDeger) { tamamSlider.addEventListener("input", () => { tamamDeger.textContent = "%" + tamamSlider.value; }); }
  let secilenKapak = "";
 
  function studyoDoldur() {
@@ -43,7 +46,7 @@
  o.benim && (!o.sahip || !kul || IV.kucuk(o.sahip) === IV.kucuk(kul))
  );
  projelerim.innerHTML = benimkiler.length
- ? benimkiler.map(o => { const aday = IV.jamAdaylari().includes(o.id); return IV.kartHtml(o, { sil: true, yorumFormu: false }).replace("</article>", '<button type="button" class="ikincil" data-jam="' + o.id + '"' + (aday ? " disabled" : "") + '>' + (aday ? "Derin Su Jam Adayı ✓" : "Derin Su Jam\'e Aday Göster (+5 XP)") + '</button></article>'); }).join("")
+ ? benimkiler.map(o => { const aday = IV.jamAdaylari().includes(o.id); const yz = typeof o.tamamlanma === "number" ? o.tamamlanma : 50; const ek = '<div class="proje-yonetim-bar">' + '<button type="button" class="ikincil mini" data-jam="' + o.id + '"' + (aday ? " disabled" : "") + '>' + (aday ? "Derin Su Jam Adayı ✓" : "Derin Su Jam\'e Aday Göster (+5 XP)") + '</button>' + '<button type="button" class="ikincil mini" data-surum-ac="' + o.id + '">+ Sürüm Notu &amp; % Güncelle</button></div>' + '<form class="surum-hizli-form" data-surum-form="' + o.id + '" hidden>' + '<div class="form-izgara"><p><label>İlerleme (%):<input type="number" name="yuzde" min="0" max="100" value="' + yz + '"></label></p>' + '<p><label>Sürüm:<input type="text" name="surum" placeholder="v0.2" required maxlength="20"></label></p></div>' + '<p><input type="text" name="not" placeholder="Bu sürümde neler değişti?" required maxlength="240"></p>' + '<button type="submit" class="mini">Sürümü Kaydet (+XP)</button></form>'; return IV.kartHtml(o, { sil: true, yorumFormu: false }).replace("</article>", ek + "</article>"); }).join("")
  : `<div class="bos-mesaj">Henüz proje eklemedin. Yukarıdaki formu doldurarak ilk oyununu yayınla! (+8 XP ve Yapımcı başarımı)</div>`;
  IV.acikKartlariGeriYukle(projelerim, acik);
  }
@@ -72,6 +75,9 @@
  demo: form.demoLink.value.trim(),
  kapak: secilenKapak,
  beta: form.betaTest.checked,
+ yerli: !!(form.yerliProje && form.yerliProje.checked),
+ tamamlanma: tamamSlider ? Number(tamamSlider.value) : 50,
+ devlog: (form.ilkSurum && form.ilkSurum.value.trim()) ? [{ surum: form.ilkSurum.value.trim(), baslik: "İlk Yayın", metin: (form.ilkSurumNotu && form.ilkSurumNotu.value.trim()) || "Proje IndieVerse vitrininde yayınlandı.", zaman: Date.now() }] : [],
  benim: true,
  sahip: kul || "",
  oylar: {},
@@ -87,6 +93,7 @@
  if (kul) IV.basarimKontrol(kul);
 
  form.reset();
+ if (tamamDeger) tamamDeger.textContent = "%50";
  secilenKapak = "";
  if (kapakDurum) kapakDurum.textContent = "Boş bırakırsan türüne özel tematik kapak otomatik üretilir.";
  studyoDoldur();
@@ -96,7 +103,9 @@
  });
 
  projelerim.addEventListener("click", async e => {
- const jamBtn = e.target.closest("[data-jam]");
+ const surumAc = e.target.closest("[data-surum-ac]");
+    if (surumAc) { const f = projelerim.querySelector('[data-surum-form="' + surumAc.dataset.surumAc + '"]'); if (f) f.hidden = !f.hidden; return; }
+    const jamBtn = e.target.closest("[data-jam]");
     if (jamBtn) { if (IV.jamKatil(jamBtn.dataset.jam)) IV.xpKazan("gorev", "jam_" + jamBtn.dataset.jam); ciz(); return; }
     const btn = e.target.closest("[data-sil]");
  if (!btn) return;
@@ -107,6 +116,29 @@
  const liste = IV.oyunlariGetir().filter(o => o.id !== btn.dataset.sil);
  IV.oyunlariKaydet(liste);
  ciz();
+ });
+
+ 
+ projelerim.addEventListener("submit", e => {
+   const sf = e.target.closest("[data-surum-form]");
+   if (!sf) return;
+   e.preventDefault();
+   const oid = sf.dataset.surumForm;
+   const liste = IV.oyunlariGetir();
+   const hedef = liste.find(x => x.id === oid);
+   if (!hedef) return;
+   hedef.tamamlanma = Math.min(100, Math.max(0, Number(sf.yuzde.value) || 0));
+   hedef.devlog = Array.isArray(hedef.devlog) ? hedef.devlog : [];
+   hedef.devlog.unshift({
+     surum: sf.surum.value.trim(),
+     baslik: "Güncelleme (%" + hedef.tamamlanma + ")",
+     metin: sf.not.value.trim(),
+     zaman: Date.now()
+   });
+   IV.oyunlariKaydet(liste);
+   if (IV.xpKazan) IV.xpKazan("paylasim", "surum_" + oid + "_" + Date.now());
+   if (IV.bildir) IV.bildir("<b>Sürüm Notu Yayınlandı</b><span>" + IV.temiz(hedef.ad) + " %" + hedef.tamamlanma + " olarak güncellendi.</span>", "xp");
+   ciz();
  });
 
  IV.baglaKartOlaylari(projelerim, () => ciz());

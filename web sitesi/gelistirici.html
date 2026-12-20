@@ -7,7 +7,7 @@
    <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/stil.css?v=190">
+  <link rel="stylesheet" href="css/stil.css?v=200">
  <link rel="icon" href="img/favicon.ico" sizes="any">
  <link rel="icon" type="image/png" href="img/ikon-192.png">
  <link rel="apple-touch-icon" href="img/ikon-180.png">
@@ -121,6 +121,26 @@
  </p>
  </div>
 
+ 
+ <div class="form-izgara">
+ <p>
+ <label for="tamamlanmaYuzde">Geliştirme İlerlemesi: <b id="tamamlanmaDeger">%50</b></label><br>
+ <input type="range" id="tamamlanmaYuzde" name="tamamlanmaYuzde" min="0" max="100" step="5" value="50">
+ </p>
+ <p>
+ <label for="ilkSurum">İlk Sürüm Etiketi (isteğe bağlı):</label><br>
+ <input type="text" id="ilkSurum" name="ilkSurum" placeholder="Örn: v0.1 Demo" maxlength="20">
+ </p>
+ </div>
+ <p>
+ <label for="ilkSurumNotu">İlk Sürüm Notu (Changelog, isteğe bağlı):</label><br>
+ <input type="text" id="ilkSurumNotu" name="ilkSurumNotu" placeholder="Örn: İlk oynanabilir bölüm, temel savaş mekanikleri ve ses efektleri eklendi." maxlength="240">
+ </p>
+ <p>
+ <input type="checkbox" id="yerliProje" name="yerliProje" checked>
+ <label for="yerliProje">Yerli / Türk yapımı bağımsız proje olarak işaretle</label>
+ </p>
+
  <p>
  <input type="checkbox" id="betaTest" name="betaTest" checked>
  <label for="betaTest">Oyuncuların oyunumu test edip geri bildirim göndermesini istiyorum</label>
@@ -160,13 +180,13 @@
  <p class="footer-alt">&copy; 2026 IndieVerse &middot; Ağ Tabanlı Programlama Projesi &middot; Yeterince hızlı yüzersen ejderhaya dönüşürsün </p>
  </footer>
 
- <script src="js/ikon.js?v=190"></script>
- <script src="js/katalog.js?v=190"></script>
- <script src="js/ortak.js?v=190"></script>
-  <script src="js/api.js?v=190"></script>
- <script src="js/gelistirici.js?v=190"></script>
- <script src="js/efekt.js?v=190"></script>
- <script src="js/pro.js?v=190"></script>
- <script src="js/peri.js?v=190"></script>
+ <script src="js/ikon.js?v=200"></script>
+ <script src="js/katalog.js?v=200"></script>
+ <script src="js/ortak.js?v=200"></script>
+  <script src="js/api.js?v=200"></script>
+ <script src="js/gelistirici.js?v=200"></script>
+ <script src="js/efekt.js?v=200"></script>
+ <script src="js/pro.js?v=200"></script>
+ <script src="js/peri.js?v=200"></script>
 </body>
 </html>

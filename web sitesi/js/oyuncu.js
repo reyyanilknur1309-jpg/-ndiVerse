@@ -45,6 +45,7 @@
  if (tur !== "tumu" && o.tur !== tur) return false;
  if (kat === "indie" && o.kat && o.kat !== "indie") return false;
  if (kat === "kult" && (!o.kat || o.kat === "indie")) return false;
+ if (kat === "yerli" && !o.yerli) return false;
  const s = Number(o.sure || 0);
  if (sure === "kisa" && (!s || s > 5)) return false;
  if (sure === "orta" && (!s || s <= 5 || s > 20)) return false;
@@ -159,6 +160,8 @@
  const qs = new URLSearchParams(location.search);
  const qTur = qs.get("tur");
  const qAtm = qs.get("atmosfer");
+ const qKat = qs.get("kat");
+ if (qKat && form.katFiltre && form.katFiltre.querySelector('option[value="' + qKat + '"]')) form.katFiltre.value = qKat;
  if (qTur && form.anaTur.querySelector('option[value="' + qTur + '"]')) form.anaTur.value = qTur;
  if (qAtm) {
    const r = form.querySelector('input[name="atmosfer"][value="' + qAtm + '"]');
@@ -197,6 +200,7 @@
       if (!o || yoksay.has(o.id)) return false;
       if (kMod === "indie") return !o.kat || o.kat === "indie";
       if (kMod === "kult") return o.kat && o.kat !== "indie";
+      if (kMod === "yerli") return Boolean(o.yerli);
       return true;
     });
   }
@@ -223,6 +227,7 @@
           '<div class="etiketler">' +
             '<span class="etiket">' + IV.temiz(IV.turler[o.tur] || o.tur) + '</span>' +
             '<span class="etiket kat-rozet ' + ((o.kat && o.kat !== "indie") ? 'kult' : 'indie') + '">' + ((o.kat && o.kat !== "indie") ? 'Popüler &amp; Kült' : 'Bağımsız') + '</span>' +
+            (o.yerli ? '<span class="etiket yerli-rozet">' + IV.ikon("bayrak", 12) + ' Yerli Yapım</span>' : '') +
             (o.sure ? '<span class="etiket sure-rozet">' + IV.ikon("saat", 12) + ' ~' + Number(o.sure) + ' sa</span>' : '') +
             '<span class="etiket durum">' + (kIndex + 1) + ' / ' + havuz.length + '</span>' +
           '</div>' +
@@ -269,4 +274,139 @@
     });
   }
   kuyrukCiz();
+
+  /* ---------- v20: 3 Soruluk Akıllı Oyun Bulucu Sihirbazı ---------- */
+  const sihirbazKutu = document.getElementById("oyunSihirbaz");
+  const adimRozet = document.getElementById("sihirbazAdimRozet");
+  if (sihirbazKutu) {
+    const SORULAR = [
+      {
+        anahtar: "mod",
+        soru: "1. Şu an nasıl bir deneyim arıyorsun?",
+        secenekler: [
+          { v: "aksiyon", baslik: "Adrenalin & Aksiyon", alt: "Hızlı platform, refleks, dövüş veya roguelike" },
+          { v: "rahat",   baslik: "Sakin & Huzurlu",     alt: "Cozy, stressiz keşif, çiftlik veya rahat bulmaca" },
+          { v: "karanlik",baslik: "Karanlık & Gizem",    alt: "Korku, psikolojik gerilim veya dedektiflik" },
+          { v: "derin",   baslik: "Derin Hikâye & Strateji", alt: "RPG, taktik, şehir kurma veya seçim odaklı" }
+        ]
+      },
+      {
+        anahtar: "sure",
+        soru: "2. Bu oyuna ne kadar vakit ayırmak istiyorsun?",
+        secenekler: [
+          { v: "kisa",  baslik: "Kısa Mola (1–5 saat)",     alt: "Tek oturuşta veya bir hafta sonunda bitsin" },
+          { v: "orta",  baslik: "Orta Soluklu (6–20 saat)", alt: "Dengeli tempolu tam bir macera" },
+          { v: "uzun",  baslik: "Uzun Yolculuk (20+ saat)", alt: "Haftalarca içine dalacağım büyük dünya" },
+          { v: "hepsi", baslik: "Süre Fark Etmez",          alt: "Yeter ki bana uysun" }
+        ]
+      },
+      {
+        anahtar: "tarz",
+        soru: "3. Önceliğin hangisi?",
+        secenekler: [
+          { v: "indie",  baslik: "Özgün Bağımsız (Indie)",  alt: "Yaratıcı fikirli bağımsız cevherler" },
+          { v: "yerli",  baslik: "Yerli / Türk Yapımı",     alt: "Türkiye'den çıkmış başarılı yapımlar" },
+          { v: "piksel", baslik: "Piksel & Retro Sanat",    alt: "Nostaljik 2D piksel estetiği" },
+          { v: "kult",   baslik: "Popüler & Kült Klasik",   alt: "Herkesin övdüğü zamansız efsaneler" }
+        ]
+      }
+    ];
+
+    let sAdim = 0;
+    const cevaplar = {};
+
+    function sihirbazPuanla(o) {
+      let p = 40;
+      const nedenler = [];
+      const s = Number(o.sure || 12);
+      if (cevaplar.mod === "aksiyon" && (o.tur === "platform" || (o.anahtar || []).some(k => /aksiyon|roguelike|dovus|fps/.test(k)))) { p += 28; nedenler.push("Aksiyon temposu"); }
+      if (cevaplar.mod === "rahat" && (o.atmosfer === "rahat" || (o.anahtar || []).some(k => /cozy|rahat|ciftlik/.test(k)))) { p += 28; nedenler.push("Sakin atmosfer"); }
+      if (cevaplar.mod === "karanlik" && (o.tur === "korku" || o.atmosfer === "psikolojik" || (o.anahtar || []).some(k => /gizem|dedektif|korku/.test(k)))) { p += 28; nedenler.push("Karanlık/gizem tonu"); }
+      if (cevaplar.mod === "derin" && (o.tur === "rpg" || o.tur === "strateji")) { p += 28; nedenler.push("Derin RPG/strateji"); }
+
+      if (cevaplar.sure === "kisa" && s <= 5) { p += 16; nedenler.push("~" + s + " saat kısa süre"); }
+      else if (cevaplar.sure === "orta" && s > 5 && s <= 20) { p += 16; nedenler.push("~" + s + " saat ideal süre"); }
+      else if (cevaplar.sure === "uzun" && s > 20) { p += 16; nedenler.push("~" + s + " saat uzun içerik"); }
+      else if (cevaplar.sure === "hepsi") { p += 12; }
+
+      if (cevaplar.tarz === "yerli" && o.yerli) { p += 26; nedenler.push("Yerli Türk yapımı"); }
+      else if (cevaplar.tarz === "indie" && (!o.kat || o.kat === "indie")) { p += 15; nedenler.push("Bağımsız yapım"); }
+      else if (cevaplar.tarz === "piksel" && o.atmosfer === "piksel") { p += 16; nedenler.push("Piksel sanat"); }
+      else if (cevaplar.tarz === "kult" && o.kat && o.kat !== "indie") { p += 15; nedenler.push("Kült/Popüler"); }
+
+      return { o, uyum: Math.min(99, p), neden: nedenler.slice(0, 3).join(" · ") || "Katalog önerisi" };
+    }
+
+    function sihirbazCiz() {
+      if (sAdim < SORULAR.length) {
+        if (adimRozet) adimRozet.textContent = "Adım " + (sAdim + 1) + " / 3";
+        const q = SORULAR[sAdim];
+        sihirbazKutu.innerHTML =
+          '<p class="sihirbaz-soru"><b>' + q.soru + '</b></p>' +
+          '<div class="sihirbaz-secenekler">' +
+            q.secenekler.map(sec =>
+              '<button type="button" class="sihirbaz-btn" data-val="' + sec.v + '">' +
+                '<b>' + sec.baslik + '</b><span>' + sec.alt + '</span>' +
+              '</button>'
+            ).join("") +
+          '</div>' +
+          (sAdim > 0 ? '<p style="margin-top:10px;"><button type="button" class="ikincil mini" id="sihirbazGeri">← Önceki Soru</button></p>' : '');
+
+        sihirbazKutu.querySelectorAll(".sihirbaz-btn").forEach(btn => {
+          btn.onclick = () => {
+            cevaplar[q.anahtar] = btn.dataset.val;
+            sAdim++;
+            if (IV.ses) IV.ses("tik");
+            sihirbazCiz();
+          };
+        });
+        const geri = sihirbazKutu.querySelector("#sihirbazGeri");
+        if (geri) geri.onclick = () => { sAdim--; sihirbazCiz(); };
+      } else {
+        if (adimRozet) adimRozet.textContent = "Senin İçin En İyi 3 Oyun";
+        const havuz = IV.oyunlariGetir().map(sihirbazPuanla);
+        // Aynı puandakileri hafifçe karıştırarak her denemede taze öneri sun
+        havuz.sort((a, b) => (b.uyum - a.uyum) || (Math.random() - 0.5));
+        const ilk3 = havuz.slice(0, 3);
+        sihirbazKutu.innerHTML =
+          '<div class="sihirbaz-sonuc-izgara">' +
+            ilk3.map(item => {
+              const o = item.o;
+              return '<article class="sihirbaz-kart">' +
+                '<div class="etiketler">' +
+                  '<span class="etiket uyum-rozet">%' + item.uyum + ' Uyum</span>' +
+                  '<span class="etiket">' + IV.temiz(IV.turler[o.tur] || o.tur) + '</span>' +
+                  (o.yerli ? '<span class="etiket yerli-rozet">Yerli</span>' : '') +
+                  (o.sure ? '<span class="etiket sure-rozet">~' + Number(o.sure) + ' sa</span>' : '') +
+                '</div>' +
+                '<h3><a class="oyun-baslik-link" href="oyun.html?id=' + encodeURIComponent(o.id) + '">' + IV.temiz(o.ad) + '</a></h3>' +
+                '<p class="studyo">' + IV.temiz(o.studyo || "") + '</p>' +
+                '<p class="puan-bilgi">' + IV.temiz(item.neden) + '</p>' +
+                '<p>' + IV.temiz(o.amac || o.aciklama || "") + '</p>' +
+                '<div class="kuyruk-butonlar" style="margin-top:auto;">' +
+                  '<a class="buton mini" href="oyun.html?id=' + encodeURIComponent(o.id) + '">Detaya Git</a>' +
+                  '<button type="button" class="ikincil mini" data-sihir-istek="' + IV.temiz(o.id) + '">İstek Listesi</button>' +
+                '</div>' +
+              '</article>';
+            }).join("") +
+          '</div>' +
+          '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">' +
+            '<button type="button" class="ikincil" id="sihirbazYenile">Farklı 3 Öneri Göster</button>' +
+            '<button type="button" class="ikincil" id="sihirbazSifirla">Baştan Başla</button>' +
+          '</div>';
+
+        sihirbazKutu.querySelectorAll("[data-sihir-istek]").forEach(b => {
+          b.onclick = () => {
+            if (IV.rafAyarla) IV.rafAyarla(b.dataset.sihirIstek, "istek");
+            b.textContent = "Eklendi ✓";
+            b.disabled = true;
+            if (IV.ses) IV.ses("basari");
+          };
+        });
+        sihirbazKutu.querySelector("#sihirbazYenile").onclick = () => sihirbazCiz();
+        sihirbazKutu.querySelector("#sihirbazSifirla").onclick = () => { sAdim = 0; sihirbazCiz(); };
+      }
+    }
+    sihirbazCiz();
+  }
 })();

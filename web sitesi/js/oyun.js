@@ -200,7 +200,7 @@
         <h2>${IV.ikon("kalem", 20)} Geliştirici Günlüğü (Devlog)</h2>
         <p>Oyunun sürüm notları ve geliştirme adımları.</p>
         ${formHtml}
-        <div class="devlog-liste">
+        <div class="devlog-liste devlog-zaman-cizelgesi">
           ${notlar.length ? notlar.map(n => `
             <article class="devlog-kart">
               <div class="devlog-ust"><span class="etiket durum">${IV.temiz(n.surum)}</span><b>${IV.temiz(n.baslik)}</b><small>${new Date(n.zaman).toLocaleDateString("tr-TR")}</small></div>

@@ -27,7 +27,8 @@
  hedef.insertAdjacentElement(konum, s);
  return s;
  }
- const yolAlan = yeniBolum("yolculuk-alan", profilAlan, "afterend");
+ const grafikAlan = yeniBolum("istatistik-grafik-alan", profilAlan, "afterend");
+ const yolAlan = yeniBolum("yolculuk-alan", grafikAlan, "afterend");
  const ayricalikAlan = yeniBolum("ayricalik-alan", yolAlan, "afterend");
  const gorevAlan = yeniBolum("gorev-alan", ayricalikAlan, "afterend");
 
@@ -77,7 +78,9 @@
  <label class="buton ikincil-buton" for="veriYukleInput" style="cursor:pointer;">⬆ JSON Yedek Yükle</label>
  <input type="file" id="veriYukleInput" accept=".json,application/json" hidden>
  <button type="button" id="ozetPngBtn">Özet Kartımı PNG İndir</button>
-      <button type="button" class="ikincil" id="profilTurBtn"> Site Turunu Başlat</button>
+      <button type="button" class="ikincil" id="profilTurBtn">Site Turunu Başlat</button>
+      <button type="button" class="ikincil" id="profilAzHareketBtn">Hareketi Azalt: Kapalı</button>
+      <button type="button" class="ikincil" id="profilKontrastBtn">Yüksek Kontrast: Kapalı</button>
  </div>`;
  yedekAlan.querySelector("#veriIndirBtn").addEventListener("click", () => IV.veriIndir && IV.veriIndir());
  yedekAlan.querySelector("#veriYukleInput").addEventListener("change", e => {
@@ -183,6 +186,162 @@
 
   yedekAlan.querySelector("#ozetPngBtn").addEventListener("click", ozetKartIndir);
   yedekAlan.querySelector("#profilTurBtn").addEventListener("click", () => IV.turBaslat && IV.turBaslat());
+
+  /* ---------- v20: Profilde Canlı Canvas 2D İstatistik Grafikleri ---------- */
+  function grafiklerCiz() {
+    if (!grafikAlan) return;
+    const tum = IV.oyunlariGetir();
+    const kim = "u:" + IV.kucuk(kullanici);
+    const ben = IV.benKimim ? IV.benKimim() : "";
+    const raf = IV.rafGetir ? IV.rafGetir() : {};
+    const favlar = IV.favoriler ? IV.favoriler() : [];
+    const favSet = new Set(favlar);
+
+    const ilgiliOyunlar = [];
+    const turSayac = {};
+    const krToplam = { hikaye: 0, gorsel: 0, oynanis: 0, atmosfer: 0 };
+    const krAdet = { hikaye: 0, gorsel: 0, oynanis: 0, atmosfer: 0 };
+    let toplamSaat = 0;
+    let puanlananAdet = 0;
+
+    tum.forEach(o => {
+      const oyVar = (o.oylar && (o.oylar[kim] || o.oylar[ben]));
+      const d = (o.detaylar && (o.detaylar[kim] || o.detaylar[ben])) || null;
+      const rafta = Boolean(raf[o.id]);
+      const favoride = favSet.has(o.id);
+      if (oyVar) puanlananAdet++;
+      if (d) {
+        ["hikaye", "gorsel", "oynanis", "atmosfer"].forEach(k => {
+          if (Number(d[k]) > 0) { krToplam[k] += Number(d[k]); krAdet[k]++; }
+        });
+      }
+      if (oyVar || rafta || favoride) {
+        ilgiliOyunlar.push(o);
+        const t = o.tur || "diger";
+        turSayac[t] = (turSayac[t] || 0) + 1;
+        toplamSaat += Number(o.sure || 0);
+      }
+    });
+
+    const miniRekor = Number(localStorage.getItem("indieverse_mini_rekor") || 0) || 0;
+    const turlerSirali = Object.entries(turSayac).sort((a, b) => b[1] - a[1]);
+    const RENKLER = ["#4cc9ff", "#8b6bff", "#7dffb0", "#ffd36b", "#ff7aa2", "#5ef2d6"];
+
+    grafikAlan.innerHTML =
+      '<h2>' + IV.ikon("grafik", 20) + ' Oyun İstatistiklerim (Canlı Canvas)</h2>' +
+      '<p>Gerçek favori, raf ve puanlamalarından anlık hesaplanan kişisel oyuncu profilin.</p>' +
+      '<div class="playtest-ozet">' +
+        '<div class="pt-stat"><b>' + ilgiliOyunlar.length + '</b><small>Etkileşimli Oyun</small></div>' +
+        '<div class="pt-stat"><b>~' + Math.round(toplamSaat) + ' sa</b><small>Tahmini Oyun Süresi</small></div>' +
+        '<div class="pt-stat"><b>' + puanlananAdet + '</b><small>Puanlanan Oyun</small></div>' +
+        '<div class="pt-stat"><b>' + miniRekor + '</b><small>Mini Oyun Rekoru</small></div>' +
+      '</div>' +
+      (ilgiliOyunlar.length === 0
+        ? '<div class="bos-mesaj">Henüz favori eklemedin veya oyun puanlamadın. <a href="oyuncu.html">Oyun Keşfet</a> sayfasından birkaç oyun seçtiğinde canlı Canvas grafiklerin burada oluşur.</div>'
+        : '<div class="profil-grafik-izgara">' +
+            '<div class="grafik-kart">' +
+              '<h3>Tür Dağılımı</h3>' +
+              '<div class="donut-sarici">' +
+                '<canvas id="turDonutCanvas" width="210" height="210"></canvas>' +
+                '<div class="donut-lejant">' +
+                  turlerSirali.map((item, idx) =>
+                    '<div class="lejant-satir"><i style="background:' + RENKLER[idx % RENKLER.length] + '"></i><span>' +
+                    IV.temiz(IV.turler[item[0]] || item[0]) + '</span><b>' + item[1] + '</b></div>'
+                  ).join("") +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="grafik-kart">' +
+              '<h3>4 Kriter Puan Ortalamam</h3>' +
+              '<canvas id="kriterBarCanvas" width="340" height="210"></canvas>' +
+            '</div>' +
+          '</div>');
+
+    if (ilgiliOyunlar.length === 0) return;
+
+    // 1) Donut Chart (Retina Canvas 2D)
+    const dc = document.getElementById("turDonutCanvas");
+    if (dc) {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      dc.width = 210 * dpr; dc.height = 210 * dpr;
+      dc.style.width = "210px"; dc.style.height = "210px";
+      const ctx = dc.getContext("2d");
+      ctx.scale(dpr, dpr);
+      const cx = 105, cy = 105, r = 82, icR = 50;
+      const toplam = turlerSirali.reduce((s, x) => s + x[1], 0);
+      let aci = -Math.PI / 2;
+      turlerSirali.forEach((item, idx) => {
+        const pay = (item[1] / toplam) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, aci, aci + pay);
+        ctx.arc(cx, cy, icR, aci + pay, aci, true);
+        ctx.closePath();
+        ctx.fillStyle = RENKLER[idx % RENKLER.length];
+        ctx.fill();
+        aci += pay;
+      });
+      ctx.fillStyle = "#f1f5ff";
+      ctx.font = "700 24px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(String(toplam), cx, cy + 4);
+      ctx.fillStyle = "#9db4dd";
+      ctx.font = "500 11px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("oyun", cx, cy + 20);
+    }
+
+    // 2) 4-Criteria Bar Chart (Retina Canvas 2D)
+    const bc = document.getElementById("kriterBarCanvas");
+    if (bc) {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      bc.width = 340 * dpr; bc.height = 210 * dpr;
+      bc.style.width = "100%"; bc.style.maxWidth = "340px"; bc.style.height = "210px";
+      const ctx = bc.getContext("2d");
+      ctx.scale(dpr, dpr);
+      const etiketler = [
+        { k: "hikaye",   ad: "Hikâye",   c: "#4cc9ff" },
+        { k: "gorsel",   ad: "Görsel",   c: "#8b6bff" },
+        { k: "oynanis",  ad: "Oynanış",  c: "#7dffb0" },
+        { k: "atmosfer", ad: "Atmosfer", c: "#ffd36b" }
+      ];
+      const maxW = 195;
+      etiketler.forEach((e, i) => {
+        const y = 26 + i * 44;
+        const ort = krAdet[e.k] ? krToplam[e.k] / krAdet[e.k] : 0;
+        ctx.fillStyle = "#dce8ff";
+        ctx.font = "600 13px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText(e.ad, 8, y + 14);
+        ctx.fillStyle = "rgba(255,255,255,0.1)";
+        ctx.fillRect(92, y, maxW, 18);
+        if (ort > 0) {
+          ctx.fillStyle = e.c;
+          ctx.fillRect(92, y, Math.max(6, (ort / 5) * maxW), 18);
+        }
+        ctx.fillStyle = "#f1f5ff";
+        ctx.font = "700 13px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(ort > 0 ? ort.toFixed(1) + " / 5" : "—", 334, y + 14);
+      });
+    }
+  }
+
+  function erisimButonlariYenile() {
+    const b1 = yedekAlan.querySelector("#profilAzHareketBtn");
+    const b2 = yedekAlan.querySelector("#profilKontrastBtn");
+    if (b1) b1.textContent = "Hareketi Azalt: " + (document.body.classList.contains("az-hareket") ? "Açık" : "Kapalı");
+    if (b2) b2.textContent = "Yüksek Kontrast: " + (document.body.classList.contains("yuksek-kontrast") ? "Açık" : "Kapalı");
+  }
+  yedekAlan.querySelector("#profilAzHareketBtn").addEventListener("click", () => {
+    if (window.IVErisim) window.IVErisim.degistir("azHareket");
+    erisimButonlariYenile();
+  });
+  yedekAlan.querySelector("#profilKontrastBtn").addEventListener("click", () => {
+    if (window.IVErisim) window.IVErisim.degistir("yuksekKontrast");
+    erisimButonlariYenile();
+  });
+  document.addEventListener("erisimDegisti", erisimButonlariYenile);
+  erisimButonlariYenile();
+
 
  function renk(ad) {
  let h = 0;
@@ -448,7 +607,8 @@
     });
   }
 
-  function hepsiniCiz() { profilCiz(); yolCiz(); ayricalikCiz(); gorevCiz(); basarimCiz(); rafCiz(); ozelListeCiz(); favoriCiz(); liderCiz(); gecmisCiz(); }
+  function hepsiniCiz() { profilCiz(); grafiklerCiz();
+ yolCiz(); ayricalikCiz(); gorevCiz(); basarimCiz(); rafCiz(); ozelListeCiz(); favoriCiz(); liderCiz(); gecmisCiz(); }
 
  profil.addEventListener("click", e => {
  if (!e.target.closest("#cikisBtn")) return;
