@@ -87,5 +87,8 @@ Sunucu başladıktan sonra tarayıcıdan `http://localhost:3000` adresini açın
 
 ## Sürüm Geçmişi (Özet)
 
+- **v25:** Büyütülmüş parlayan logo + alt marka başlığı ve göksel motifli `Cinzel` üst panel, gelişmiş **Profilim** vitrini ve **Profili Düzenle** (fotoğraf yükleme / suluboya avatar seçici, bio, durum, kapak rengi, sosyal linkler), 3 raflı **Oyun Kütüphanesi** (*Oynuyorum / Bitirdim / Oynayacağım*), başkalarının profilini görüntüleme (Public Profile), **Takip Et** sistemi, üst panelde **Bildirim Çanı** ve **Son Aktivitelerim** zaman çizelgesi (`?v=250` / `indieverse-v250`).
+- **v23:** Birleşik tek satır üst panel (çift arama ikonu kaldırıldı, sağ kapsülde `Ara · DM · Ses · Ambiyans · Erişilebilirlik · Profil/Üye Ol`), her sayfadan açılan Instagram tarzı hızlı DM çekmecesi, **639 oyunluk** genişletilmiş katalog + tüm oyunlara otomatik **Steam Mağaza** bağlantısı, tür renkli kart şeritleri ve Önizle/VS alan adı düzeltmesi (`?v=230` / `indieverse-v230`).
+- **v22:** Sadeleştirilmiş tek satır yapışkan cam üst menü (gereksiz üst `İletişim` linki kaldırıldı), `Ctrl+K` küresel arama modalı, Günün Bağımsız Oyunu vitrini, Hızlı Önizleme & 2 oyunluk VS karşılaştırma paneli, ızgara/liste görünüm seçici, Kristal Görevler, indirilebilir PNG Oyuncu Kartı, mobil alt gezinme barı, yukarı çık butonu ve 5 yeni mavi suluboya atmosfer görseli (`?v=220` / `indieverse-v220`).
 - **v20:** 614 oyunluk katalog (27 Yerli Yapım), Canvas 2D mini oyun, 3 soruluk oyun bulucu sihirbazı, profilde Canvas 2D istatistik grafikleri, geliştirici sürüm notları/ilerleme çubuğu, Hareketi Azalt & Yüksek Kontrast erişilebilirlik modları, `?v=200` / `indieverse-v200` önbellek güncellemesi.
 - **v19:** Instagram tarzı `ag.html` iletişim sayfası uyarlaması ve arayüz iyileştirmeleri.

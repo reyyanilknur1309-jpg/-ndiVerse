@@ -1,5 +1,5 @@
 /* ================= IndieVerse Service Worker (PWA) ================= */
-const ONBELLEK = "indieverse-v210";
+const ONBELLEK = "indieverse-v250";
 const DOSYALAR = [
   "./",
   "./index.html",
@@ -21,6 +21,11 @@ const DOSYALAR = [
   "./js/peri.js",
   "./js/ana.js",
   "./js/mini-oyun.js",
+  "./img/buyulu-pusula.png",
+  "./img/dalga-ayirici.png",
+  "./img/gece-ejderha.jpg",
+  "./js/pro22.js",
+  "./js/profil-pro.js",
   "./js/oyuncu.js",
   "./js/oyun.js",
   "./js/gelistirici.js",

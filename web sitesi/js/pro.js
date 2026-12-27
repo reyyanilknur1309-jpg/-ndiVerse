@@ -512,20 +512,35 @@
  };
 
  /* ---------- 6) Üst Menüye Hızlı Ara () ve Ses (/) Butonu Ekle ---------- */
- const ul = document.querySelector("header nav ul");
- if (ul) {
- const aracLi = document.createElement("li");
- aracLi.className = "nav-araclar";
- aracLi.innerHTML =
- '<button type="button" class="nav-ikon-btn" id="navAraBtn" title="Hızlı Arama (Ctrl+K)" aria-label="Hızlı Arama">' + IV.ikon("arama", 16) + '</button>' +
- '<button type="button" class="nav-ikon-btn" id="navSesBtn" title="' + (sesAcik ? "Ses efektlerini kapat" : "Ses efektlerini aç") +
- '" aria-label="Ses efektleri" aria-pressed="' + sesAcik + '">' + IV.ikon(sesAcik ? "sesAcik" : "sesKapali", 16) + '</button>' +
-      '<button type="button" class="nav-ikon-btn" id="navAmbiyansBtn" title="Sualtı Ambiyans Sesi" aria-label="Sualtı Ambiyansı" aria-pressed="false">' + IV.ikon("dalga", 16) + '</button>';
- ul.appendChild(aracLi);
+ const header = document.querySelector("header");
+ if (header && !document.getElementById("navSesBtn")) {
+ let sagKap = header.querySelector(".header-aksiyon");
+ if (!sagKap) {
+ sagKap = document.createElement("div");
+ sagKap.className = "header-aksiyon";
+ header.appendChild(sagKap);
+ }
+ const sesBtn = document.createElement("button");
+ sesBtn.type = "button";
+ sesBtn.className = "nav-ikon-btn";
+ sesBtn.id = "navSesBtn";
+ sesBtn.title = sesAcik ? "Ses efektlerini kapat" : "Ses efektlerini aç";
+ sesBtn.setAttribute("aria-label", "Ses efektleri");
+ sesBtn.setAttribute("aria-pressed", String(sesAcik));
+ sesBtn.innerHTML = IV.ikon(sesAcik ? "sesAcik" : "sesKapali", 16);
+ sesBtn.addEventListener("click", () => IV.sesDegistir());
+ sagKap.appendChild(sesBtn);
 
- aracLi.querySelector("#navAraBtn").addEventListener("click", () => IV.hizliAramaAc());
- aracLi.querySelector("#navSesBtn").addEventListener("click", () => IV.sesDegistir());
-    aracLi.querySelector("#navAmbiyansBtn").addEventListener("click", () => IV.ambiyansDegistir());
+ const ambBtn = document.createElement("button");
+ ambBtn.type = "button";
+ ambBtn.className = "nav-ikon-btn";
+ ambBtn.id = "navAmbiyansBtn";
+ ambBtn.title = "Sualtı Ambiyans Sesi";
+ ambBtn.setAttribute("aria-label", "Sualtı Ambiyansı");
+ ambBtn.setAttribute("aria-pressed", "false");
+ ambBtn.innerHTML = IV.ikon("dalga", 16);
+ ambBtn.addEventListener("click", () => IV.ambiyansDegistir());
+ sagKap.appendChild(ambBtn);
  }
 
  
